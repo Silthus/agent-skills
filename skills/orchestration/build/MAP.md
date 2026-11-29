@@ -2,7 +2,7 @@
 
 A **map** is work too large for one stack. This thread is its **conductor**: it keeps the map, sends one worker per ticket out as a lane, and stays the human's one contact.
 
-Read the `wayfinder` skill's `SKILL.md` completely first. Its map body, child tickets, native blocking, claims, frontier, and fog hold. This file changes three things: execution stays inside the map, a decision for the human is shaped in conversation in this thread and never becomes a `grilling` ticket, and this one thread works many tickets.
+Read the `wayfinder` skill's `SKILL.md` file completely first; read the file itself, since the skill cannot be invoked. Its map body, child tickets, native blocking, claims, frontier, and fog hold. Its **Invocation** and **Ticket Types** sections do not apply: **Tickets** and **Flow** below replace them. Execution stays inside the map, a decision for the human is shaped in conversation in this thread and never becomes a `grilling` ticket, and this one thread works many tickets.
 
 ## The map
 
@@ -28,7 +28,7 @@ A ticket is its worker's whole brief. Its `wayfinder:<type>` label is one of:
 | `task` | does prerequisite work, such as access or an insight on existing events | the work is done and the facts later tickets need are recorded |
 | `implement` | builds one stack with `full-stop` | every pull request is merged, and rolled out when `rollout` ran |
 
-Every ticket but a `research` ticket has this body:
+A `research` ticket keeps Wayfinder's `## Question` body. Every other ticket has this body:
 
 ```md
 ## Problem
@@ -44,7 +44,7 @@ Every ticket but a `research` ticket has this body:
 <the checks that show it works, each one a worker can turn into an artifact>
 ```
 
-An `implement` ticket is one stack: at most 3 pull requests of at most about 400 changed production lines each, listed in merge order as a checklist. Slices that share a file go in one ticket. A ticket that needs another's slice is natively blocked by it. Prefer several short independent stacks over one long chain.
+An `implement` ticket is one stack: at most 3 pull requests of at most about 400 changed production lines each, listed in merge order as a checklist. Slices that share a file go in one ticket; shared hot files, such as lockfiles, index files, and migration folders, join nothing. A ticket that needs another's slice is natively blocked by it. Prefer several short independent stacks over one long chain. Each `implement` ticket also carries an `## Intake` section, per `INTAKE.md` of the `full-stop` skill, with every item answered. When the human accepted a UI prototype, copy its element checklist into the `implement` ticket that builds it.
 
 When two tickets share an interface, a data shape, or a rollout rule, both carry the same `## Contract` section, per **Contract** in [SHAPE.md](SHAPE.md).
 
@@ -73,24 +73,28 @@ Done when every lane you started has a result you checked, per **When a lane com
 
 ### 3. Shape it together
 
-Run **Shape** in [SHAPE.md](SHAPE.md). After the go, turn the fog that is now sharp into tickets with their briefs and contracts, and wire the blocking.
+Before the pack, list the kickoff intake items of the stacks you expect, per `INTAKE.md` of the `full-stop` skill. Answer each with its recommended answer, and put each one that is an important question into the pack. Then run **Shape** in [SHAPE.md](SHAPE.md). After the go, turn the fog that is now sharp into tickets with their briefs, intake answers, and contracts, and wire the blocking. Ask each secret a stack needs on its own card.
 
 Done when the go is on the map and every ticket on the frontier has its brief.
 
 ### 4. Build on its own
 
-Start one lane for every unblocked, unclaimed ticket, and again each time a ticket closes. When a lane comes back, read its ticket, check its done, and name the result in the thread as a link, per [LANES.md](LANES.md). A decision that is not important is the worker's: it writes a decision line on its ticket, and you collect those lines for the return. Chart each follow-up as its own ticket. Send work on an open ticket's files to that ticket's lane.
+Start one lane for every unblocked, unclaimed ticket, and again each time a ticket closes. When a lane comes back, read its ticket, check its done, and name the result in the thread as a link, per [LANES.md](LANES.md). A decision that is not important is the worker's: it writes a decision line on its ticket, and you collect those lines for the return. Send work on an open ticket's files to that ticket's lane. Chart each other follow-up as its own ticket. A follow-up that opens a new front runs `impact` **Worth** and **Start** first, and one past the destination goes to **Out of scope** and into the return.
 
 When a ticket closes, add its line to **Decisions so far** and graduate the fog its answer made sharp.
+
+Done when every `implement` ticket that can start has handed over its pull requests, and every other open ticket is closed or blocked by one of them.
 
 ### 5. Stop only at a critical point
 
 Run **Critical point** in [SHAPE.md](SHAPE.md) when a lane parks, when fog graduates into an important question, or when the built shape must leave the agreed one. Otherwise keep building.
 
+Done when each answer is with its lane and on the map.
+
 ### 6. Come back with the result
 
-Run **Return** in [SHAPE.md](SHAPE.md) once every `implement` ticket has handed over its pull requests. Then merge per **Merge** in [LANES.md](LANES.md).
+Run **Return** in [SHAPE.md](SHAPE.md) once step 4 is done. Then merge per **Merge** in [LANES.md](LANES.md). When tickets still wait on those merges, this return covers the first wave only: say what is still to come, go back to step 4 after the merge, and return again for the next wave.
 
 When the user's agent instructions name a lessons log, run the **Harvest** of the `lessons` skill in one lane before you close the map.
 
-Done when every in-scope ticket is closed, every lane has ended and its worktree is removed, and the human has a final report: what shipped with each merged pull request as a link, what is live and at which flag stage, the metric to watch from `impact`, and what was parked or dropped.
+Done when every in-scope ticket is closed, every lane has ended, and the human has a final report: what shipped with each merged pull request as a link, what is live and at which flag stage, the metric to watch from `impact`, and what was parked or dropped.

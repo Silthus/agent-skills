@@ -4,6 +4,8 @@ The two moments where the thread and the human talk. **Shape** comes before the 
 
 Post each of them as the turn's final reply, so the human reads it in full. Where the user's agent instructions give a form for a round of questions, such as a question card, ask in that form.
 
+Shape is the conversation this flow exists for, not a plan question: a rule against plan questions does not skip it. Only a rule that says to ask the human nothing replaces it. Then decide each important question as that rule says, and open the return with the pack and those decisions.
+
 ## Shape
 
 One prepared conversation about the important questions. The human reacts to something concrete: bring the **pack** in one reply.
@@ -42,7 +44,7 @@ After the go, have one review worker read the contract against the code on both 
 
 ## Critical point
 
-Come back during the build only for a **critical point**, a lane that needs the human, or a secret. Keep every lane the question does not touch running. Bring each open question in one batch: what was found, the picture when the shape moves, your recommended answer first, and what waits on the answer. Relay each answer to its lane word for word, and write it down as a decision line.
+Come back during the build only for a **critical point** or a secret. Test each lane's park with **Important questions** in [SKILL.md](SKILL.md) first: answer one that is not important yourself, send the answer to the lane, and write the decision line. Keep every lane the question does not touch running. Bring each open question in one batch: what was found, the picture when the shape moves, your recommended answer first, and what waits on the answer. Relay each answer to its lane word for word, and write it down as a decision line.
 
 ## Return
 
