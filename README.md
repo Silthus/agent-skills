@@ -1,8 +1,8 @@
 # Agent skills
 
 These are the agent skills I use every day with Claude Code, Codex, and T3 Code.
-The core is [`orchestration-wayfinder`](skills/orchestration/orchestration-wayfinder/SKILL.md).
-It drives a whole planning map, from the first open question to reviewed pull requests, with one agent per ticket.
+The core is [`build`](skills/orchestration/build/SKILL.md).
+It takes a request of any size to reviewed pull requests in one thread: it sizes the work, shapes it with you in conversation, and builds a large change as a map with one agent per ticket.
 The other skills take the pull requests from there to merged, and help me share and explain the work.
 
 The skills build on [Matt Pocock's skills](https://github.com/mattpocock/skills), which you install separately and unchanged.
@@ -11,7 +11,7 @@ The skills build on [Matt Pocock's skills](https://github.com/mattpocock/skills)
 
 | Theme | Skills |
 | --- | --- |
-| [Orchestration](skills/orchestration/README.md) | `orchestration-wayfinder`, `t3-kickoff`, `architecture`, `impact`, `usage-brief`, `lessons` |
+| [Orchestration](skills/orchestration/README.md) | `build`, `t3-kickoff`, `impact`, `usage-brief`, `lessons` |
 | [Pull requests](skills/pull-requests/README.md) | `pr-description`, `merge-risk`, `qa-swarm`, `full-stop`, `full-send`, `stamp-pr`, `babysit-pr`, `rollout`, `modernize-pr`, `leaving-pr-comments`, `review-pr`, `review-pr-setup`, `audit-prs`, `slack-pr-update` |
 | [Communication](skills/communication/README.md) | `explain-diff`, `explainer`, `share-plan`, `share-preview`, `writing-voice`, `writing-runbooks`, `responding-to-alerts`, `incident` |
 

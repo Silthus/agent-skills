@@ -30,9 +30,9 @@ PR ready, merge, and roll out do not apply. The overrides below take precedence.
 
 ## Kickoff intake
 
-A lane that a map's conductor started reads its stack ticket's `## Intake`
-section when it has one: its intake ran at the build-plan park, and its lane
-key is that ticket. Any other lane runs the kickoff intake in
+A lane that a map started reads its stack ticket's `## Intake` section when
+it has one: its intake was written with the ticket, and its lane key is that
+ticket. Any other lane runs the kickoff intake in
 [INTAKE.md](INTAKE.md) before its first change. After intake, a lane puts a
 secret only per **Late puts** there. Once each PR exists, run
 `fleet proof require` with each proof the user named in the proof plan. When

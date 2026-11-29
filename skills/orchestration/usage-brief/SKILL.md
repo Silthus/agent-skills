@@ -11,7 +11,7 @@ A **usage brief** is the evidence of how people and agents use a product surface
 
 The caller names the scope, the surface, and the analytics project. When no project is named, take it from the user's agent instructions. When they name none either, report `not available: no analytics project named` for every source.
 
-- **Map scope**: the feature, its scenes, and the data under them. `orchestration-wayfinder` runs it while charting.
+- **Map scope**: the feature, its scenes, and the data under them. `build` runs it while it prepares the shaping of a map.
 - **Element scope**: the controls and flows that a prototype moves, hides, renames, or removes. Start from the map's brief and its confirmed bars when they exist. Refresh Interactions, Paths, Errors, and Replays for the elements; another row may read `see map brief`.
 
 For a new surface, brief the host surface it lands in and the flows next to it.

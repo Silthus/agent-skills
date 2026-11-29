@@ -10,9 +10,10 @@ Decision lines record what a map chose. Lessons record what it tried and
 dropped, so the next agent does not try it again. A log of decisions alone
 repeats its mistakes.
 
-`orchestration-wayfinder` runs this skill on its own: workers write ❌ lines
-while they work, the conductor harvests them into the log when a map closes,
-and the next charting reads the log first. `retro` stays a manual review of
+`build` runs this skill for a map when the user's agent instructions name a
+lessons log: workers write ❌ lines while they work, the thread that conducts
+the map harvests them into the log when the map closes, and the next map
+reads the log while it prepares its shaping. `retro` stays a manual review of
 one session that the user starts.
 
 ## The log
@@ -74,7 +75,7 @@ links.
 
 ## Harvest
 
-The conductor of a map runs the harvest before it declares the map done, and
+The thread that conducts a map runs the harvest before it declares the map done, and
 when the map closes early, such as abandoned or replaced. It dispatches one
 worker for it: a survey of the map's record that writes a summary, cast with
 the model selection policy in the user's agent instructions. Outside a map,
@@ -145,9 +146,9 @@ deleted, any entry is pushed, and on a map, the map comment is posted.
 
 Lessons pay off only when the next agent reads them:
 
-- **Charting.** Before the first grilling question of a new map, pull the
+- **Charting.** Before the shaping round of a new map, pull the
   lessons log, then search it for entries of the code repo and for causes
-  that the destination touches. Raise each rule at the grilling question it bears on. Record the
+  that the destination touches. Raise each rule at the question it bears on. Record the
   rules that apply in the map's **Notes** as
   `Lessons: <rule> (<entry link>); ...`. Every lane prompt carries that line.
 - **Asked.** When the user asks what went wrong before, or why a rule exists,
