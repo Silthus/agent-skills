@@ -44,9 +44,12 @@ Runtime: <T3 Code, Claude Code, or Codex>
 Child thread: <child thread id or worker name>
 Task: <task id, when the harness gives one>
 Title: <type> #<n>: <ticket title>
+PR: <full pull request URL>
 ```
 
-**In T3 Code**, a lane is a `delegate_task` subthread: `mode: "async"`, `isolation: "worktree"` for a writer, and `target` with the provider, model, and effort that `orchestrator_capabilities` resolves. Call `orchestrator_capabilities` once per thread. Its completion wakes this thread, so arm no waiter and never poll `task_status`. A subthread runs in this thread's T3 project. Build a ticket of another repository in this thread, in a worktree of that repository, one ticket at a time, after the other lanes are started. While it builds that ticket, this thread handles no lane and answers the human only between steps; tell the human so once.
+The record has one `PR:` line for each pull request of the ticket, and none until the lane hands one over. Write each as the bare, full URL with nothing else on the line: `hedge lessons` reads a map's pull requests from these lines, not from prose.
+
+**In T3 Code**, a lane is a `delegate_task` subthread: `mode: "async"`, `isolation: "worktree"` for a writer, and `target` with the provider, model, and effort that `orchestrator_capabilities` resolves. Call `orchestrator_capabilities` once per thread. Its completion wakes this thread, so arm no waiter and never poll `task_status`. A subthread runs in this thread's T3 project. Build a ticket of another repository in this thread, in a worktree of that repository, one ticket at a time, after the other lanes are started. Record its pull requests on the ticket too, in a lane record that holds only the marker, the `Title:` line, and the `PR:` lines; a `Child thread:` line would make `hedge lanes` read this thread as a lane. While it builds that ticket, this thread handles no lane and answers the human only between steps; tell the human so once.
 
 **Elsewhere**, use the harness's background agents with worktree isolation.
 
@@ -63,7 +66,7 @@ Read the ticket first, then check its **done** before you name the result in the
 Send a done that fails this check back to the same lane with what is missing. Then act on the ticket's state:
 
 - **Closed** → add its line to the map, and start the tickets it unblocked. For an `implement` ticket, run `hedge secret drop --lane <owner/repo#n>` when the `hedge` CLI is installed.
-- **Open, with a pull request** → link and watch the pull request from this thread; in T3 Code, `link_pull_request` and `watch_pull_request` with `until: "merged"`, since a subthread cannot hold a watch. When a watch wakes you with a failed check, a review, or a conflict, send the event with the head and the pull request link to the lane's child thread with `t3_thread_send`. A send to a finished child thread starts a new task in the same worktree.
+- **Open, with a pull request** → link and watch the pull request from this thread; in T3 Code, `link_pull_request` and `watch_pull_request` with `until: "merged"`, since a subthread cannot hold a watch. Post the lane record again with a `PR:` line for each pull request you checked, and carry those lines into each later record of the ticket. When a watch wakes you with a failed check, a review, or a conflict, send the event with the head and the pull request link to the lane's child thread with `t3_thread_send`. A send to a finished child thread starts a new task in the same worktree.
 - **Open, `wayfinder:awaiting-human`** → a **critical point**, per [SHAPE.md](SHAPE.md).
 - **Open, and the lane failed or is silent** → read it once with `task_status`. After a usage limit, send it `Continue where you left off.` once the provider is back. Stop a stalled lane with `task_cancel` and start a successor from its pushed branch and ticket comments. Write one ❌ line on the map for each lane you lose.
 
