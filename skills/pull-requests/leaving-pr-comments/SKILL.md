@@ -52,9 +52,9 @@ subagent or a loop too, acts without approval when you are confident the
 finding is fixed or the reason is correct:
 
 - **Fixed finding**: push the fix, then resolve the thread with no reply.
-  The push and the resolved thread say it. When the `fleet` CLI is available
-  (on `PATH` or at `~/dev/fleet/fleet`), run
-  `fleet pr bot-threads --repo <owner/repo> --pr <number> --fixed <thread URL>`,
+  The push and the resolved thread say it. When the `hedge` CLI is available
+  (on `PATH` or at `~/.local/share/hedge/engine/hedge`), run
+  `hedge pr bot-threads --repo <owner/repo> --pr <number> --fixed <thread URL>`,
   one `--fixed` per thread, with the URL the command lists. It refuses a
   person's thread. Otherwise use the GitHub GraphQL `resolveReviewThread`
   mutation through `gh api graphql`.

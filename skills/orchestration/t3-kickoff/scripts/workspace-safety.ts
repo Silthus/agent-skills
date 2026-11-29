@@ -2,7 +2,7 @@ import { existsSync, readFileSync, realpathSync } from "node:fs";
 import { homedir } from "node:os";
 import { isAbsolute, join, relative, resolve, sep } from "node:path";
 
-const POLICY_PATHS = [".config/t3-kickoff/workspace-safety.json", ".config/fleet/workspace-safety.json"];
+const POLICY_PATHS = [".config/t3-kickoff/workspace-safety.json", ".config/hedge/workspace-safety.json"];
 
 export function assertWorkspaceSafe(workspace: string, home = homedir()): void {
   const policyPath = POLICY_PATHS.map((path) => join(home, path)).find((path) => existsSync(path));

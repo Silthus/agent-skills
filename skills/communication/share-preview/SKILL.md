@@ -38,25 +38,25 @@ CLI is signed in. Step 3 reads the Coder token there.
 
 ## Steps
 
-Fleet is available when the `fleet` CLI is on `PATH` or at `~/dev/fleet/fleet`;
-below, `fleet` means whichever exists. The preview runs on the machine where
-this agent runs, a Fleet box included.
+Hedge is available when the `hedge` CLI is on `PATH` or at `~/.local/share/hedge/engine/hedge`;
+below, `hedge` means whichever exists. The preview runs on the machine where
+this agent runs, a Hedge box included.
 
 1. Pick a short lowercase name that is unique to this preview, such as the
    branch name with `/` replaced by `-` plus what it serves
-   (`<branch>-storybook`): Fleet replaces a running preview of the same name.
+   (`<branch>-storybook`): Hedge replaces a running preview of the same name.
    Pick a free port: `ss -ltn` does not list it.
 2. Serve the work on `127.0.0.1:<port>` as a systemd user service, so it
    outlives this session. If `systemd-run` cannot reach the user manager, run
    `export XDG_RUNTIME_DIR=/run/user/$(id -u)` first.
-   - **With Fleet:** run `fleet heavy --service preview-<name> -- <command>`
-     from the project. Fleet starts the service in its heavy slice and ends with
-     `Fleet heavy: preview-<name> serves from <workspace>.`. Use that workspace,
+   - **With Hedge:** run `hedge heavy --service preview-<name> -- <command>`
+     from the project. Hedge starts the service in its heavy slice and ends with
+     `Hedge heavy: preview-<name> serves from <workspace>.`. Use that workspace,
      without the final period, for `<workspace>` in the link. The agent and
-     owner stay the ones from Settings. On a Fleet box, the preview keeps the
+     owner stay the ones from Settings. On a Hedge box, the preview keeps the
      box up for 24 hours after the box's last T3 activity, and stops with
      the box.
-   - **Without Fleet:** run
+   - **Without Hedge:** run
      `systemd-run --user --unit=preview-<name> --working-directory="$PWD" <command>`
      from the project.
 
@@ -69,7 +69,7 @@ this agent runs, a Fleet box included.
      `journalctl --user -u preview-<name> -n 20`.
    - **Static build** (Storybook, `vite build`): build into a directory inside
      the project, because `/tmp` is cleared when the workspace restarts. With
-     Fleet, build with `fleet heavy -- <build command>`. Serve it with
+     Hedge, build with `hedge heavy -- <build command>`. Serve it with
      `python3 -m http.server <port> --bind 127.0.0.1 --directory <build-dir>`,
      with `<build-dir>` relative to the project.
    - **App with its own server:** the project's production mode, such as
@@ -119,6 +119,6 @@ this agent runs, a Fleet box included.
    the link in the final reply of the turn.
 
 Keep the port private: change no port sharing in Coder. Stop previews that are
-no longer needed: `fleet heavy --stop preview-<name>` with Fleet, else
+no longer needed: `hedge heavy --stop preview-<name>` with Hedge, else
 `systemctl --user stop preview-<name>`. A stop that reports the unit is not
 loaded found the preview already stopped.

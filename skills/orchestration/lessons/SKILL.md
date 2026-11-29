@@ -50,7 +50,7 @@ work: a ticket's park, handback, or resolution comment, or a map comment.
 ```
 
 Name the attempt concretely. Say what you observed and its cause, or "cause
-unknown". `fleet lessons` collects these lines, so keep the shape: a list
+unknown". `hedge lessons` collects these lines, so keep the shape: a list
 item, ❌, the attempt in bold, then the outcome on the same line.
 
 Write a ❌ line for:
@@ -59,7 +59,7 @@ Write a ❌ line for:
   human rejected, with the reason;
 - a review loop past its second round, an arbiter escalation, and a finding
   that came back after its fix;
-- a fix that did not fix, such as an exit 3 of `fleet pr blockers`;
+- a fix that did not fix, such as an exit 3 of `hedge pr blockers`;
 - a revert, a rollback, or a rollout hold;
 - a proof that could not be produced, and a gap the human accepted because of
   it;
@@ -85,8 +85,8 @@ rollout settles.
 Pull the repositories of the lessons log and the rollout log before you
 start, so you read what other machines wrote.
 
-1. **Collect.** With the `fleet` CLI (on `PATH` or at `~/dev/fleet/fleet`),
-   run `fleet lessons <map URL>`. It lists every ❌ line of the map and its
+1. **Collect.** With the `hedge` CLI (on `PATH` or at `~/.local/share/hedge/engine/hedge`),
+   run `hedge lessons <map URL>`. It lists every ❌ line of the map and its
    tickets, and each stack PR's review rounds past two, arbiter escalations,
    reviewer misses, holds, and rollbacks. Without the CLI, read the map body,
    the comments of the map and each ticket, and the review ledgers and the

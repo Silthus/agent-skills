@@ -33,11 +33,11 @@ test("a protected checkout refuses launches in it, keeps its edits, and lets lin
   expect(() => assertWorkspaceSafe(worktree, home)).not.toThrow();
 });
 
-test("the Fleet policy path applies when no t3-kickoff policy exists", () => {
+test("the Hedge policy path applies when no t3-kickoff policy exists", () => {
   const home = mkdtempSync(join(tmpdir(), "workspace-safety-"));
   fixtures.push(home);
-  mkdirSync(join(home, ".config/fleet"), { recursive: true });
-  writeFileSync(join(home, ".config/fleet/workspace-safety.json"), JSON.stringify({ protectedRoots: ["app"] }));
+  mkdirSync(join(home, ".config/hedge"), { recursive: true });
+  writeFileSync(join(home, ".config/hedge/workspace-safety.json"), JSON.stringify({ protectedRoots: ["app"] }));
   mkdirSync(join(home, "app"));
   expect(() => assertWorkspaceSafe(join(home, "app"), home)).toThrow("protected workspace");
 });

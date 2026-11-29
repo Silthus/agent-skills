@@ -57,7 +57,7 @@ For a draft spec, run the [spec pass](SPEC.md) instead of the steps below.
   for review.
 - **Comments.** Panel findings stay in the ledger. Every GitHub comment goes
   through the `leaving-pr-comments` skill.
-- **Fleet.** The `fleet` CLI is on `PATH` or at `~/dev/fleet/fleet`. When it is
+- **Hedge.** The `hedge` CLI is on `PATH` or at `~/.local/share/hedge/engine/hedge`. When it is
   available, it holds the proof, counts the rounds, and runs the arbiter.
   Otherwise, the ledger holds them.
 
@@ -109,15 +109,15 @@ Done when all six are written down.
    cannot run.
 4. Push. When no PR exists, open a draft with `gh pr create --draft` and write
    the description with the `pr-description` skill. Once the PR number exists,
-   register the owed proofs with `fleet proof require`, or `--none` with the
+   register the owed proofs with `hedge proof require`, or `--none` with the
    reason when the PR owes none, then save the evidence
    and gaps from step 3 under it, as [Record](PROOF.md#record) describes.
 5. Keep the proof and the ledger in storage that outlives the worktree and
    stays out of source history. The **ledger** holds every finding, thread,
    and check failure with its source, location, bucket, and evidence. With the
-   `fleet` CLI, get the commit proof directory with
-   `fleet proof path --repo <owner/repo> --pr <number> --commit <full SHA>`
-   and save the verification output and captures there with `fleet proof save`.
+   `hedge` CLI, get the commit proof directory with
+   `hedge proof path --repo <owner/repo> --pr <number> --commit <full SHA>`
+   and save the verification output and captures there with `hedge proof save`.
    Keep the canonical ledger in its parent PR directory as `ledger.md`. Copy an
    existing Git-metadata ledger there once and keep its findings. Without the
    CLI, keep an existing durable ledger location, or create one directory per
@@ -130,8 +130,8 @@ the observed behavior and any verification gaps.
 
 A round works on one HEAD. Run its steps in order.
 
-1. **Review.** With the `fleet` CLI, start round one on HEAD without naming
-   lenses: `fleet proof review --repo <owner/repo> --pr <number> --commit <full SHA>`.
+1. **Review.** With the `hedge` CLI, start round one on HEAD without naming
+   lenses: `hedge proof review --repo <owner/repo> --pr <number> --commit <full SHA>`.
    The CLI picks the [tier](PANEL.md#tiers) from the merge-risk grade in the
    PR body and the authored production lines, prints `tier: <name> (<reason>)`,
    and runs the tier's lenses. Add `--lens security` when the diff has a hunk
@@ -142,8 +142,8 @@ A round works on one HEAD. Run its steps in order.
    you fixed.
    The CLI reserves the round, so a resumed session cannot reset the count,
    starts one reviewer per lens in the background, and returns. Then wait in
-   one call with `fleet proof review --wait`, and call it again while it exits
-   2. `fleet proof show` prints each lens with its model and raw answer. Exit 1
+   one call with `hedge proof review --wait`, and call it again while it exits
+   2. `hedge proof show` prints each lens with its model and raw answer. Exit 1
    names a lens that failed twice: run the same `review --lens` command, which
    reruns only the failed lenses. The same command resumes an unfinished
    round. The CLI saves the joined answers as the round's findings; keep your
@@ -154,11 +154,11 @@ A round works on one HEAD. Run its steps in order.
    finished after the panel, and count the rounds from the ledger on resume.
    The **budget** is three reviews, panels and final reads together: the
    panel, the read of its fixes, and a last read. The Read tier's budget is
-   two. Within the budget, `fleet proof review` asks the arbiter, a cheap
+   two. Within the budget, `hedge proof review` asks the arbiter, a cheap
    model, before a later review; it refuses when a later finding contradicts
    an earlier one or the same finding keeps coming back after its fix. Decide
    that refusal yourself under the user's agent instructions when they let
-   you, with `--agent "<reason>"`. At the budget, `fleet proof` asks nothing
+   you, with `--agent "<reason>"`. At the budget, `hedge proof` asks nothing
    and `--agent` no longer passes: revert the fix behind each open blocker or
    major, or list it under `## Known issues` in the PR body and answer it
    `known`. An open blocker holds the merge. Only the user's
@@ -173,9 +173,9 @@ A round works on one HEAD. Run its steps in order.
    repo marks none as required.
 2. **Triage** every panel finding, unresolved review thread, bot comment on
    HEAD, and failed check per [`TRIAGE.md`](TRIAGE.md). Done when each one is
-   in the ledger with exactly one bucket. With the `fleet` CLI, also record
+   in the ledger with exactly one bucket. With the `hedge` CLI, also record
    your answer to each finding of the round with
-   `fleet proof respond ... --round <number> <responses file>`, one numbered
+   `hedge proof respond ... --round <number> <responses file>`, one numbered
    item per finding in the findings' order, as [`PROOF.md`](PROOF.md) says:
    `1. fixed in <sha>: <how>`, `2. rejected: <why>`. Blockers, majors,
    findings without a severity, and `TESTS` items need an answer; minors and
@@ -202,10 +202,10 @@ Round two is the last planned panel. Fix what it finds and push. Every commit af
 the last reviewed one then gets a **final read**: one fresh reviewer from the
 review lane reads the fix diff since that commit,
 `git diff <last reviewed SHA>...HEAD`, in place of the full diff, with the
-lens brief of the findings those fixes close. With the `fleet` CLI, run it
-with `fleet proof review ... --scope final --base <last reviewed SHA>`: the CLI
+lens brief of the findings those fixes close. With the `hedge` CLI, run it
+with `hedge proof review ... --scope final --base <last reviewed SHA>`: the CLI
 runs the other family's reviewer on the fix diff, records its findings, and
-prints them; answer them with `fleet proof respond ... --round final`. A final read
+prints them; answer them with `hedge proof respond ... --round final-<n>`. A final read
 counts toward the budget. A fix from a final read is a new commit, so it gets
 its own final read while the budget lasts; at the budget, the rule above
 applies. The last read of the review phase covers every fix since the first
@@ -226,7 +226,7 @@ that as a gap.
    [UI evidence](../pr-description/references/ui-evidence.md).
    Keep the evidence for the final reviewed commit in the proof storage from
    step 2. Evidence you reuse from an earlier commit gets
-   `fleet proof save ... --kind <kind> --reuse-from <sha> --reason "<why>"`.
+   `hedge proof save ... --kind <kind> --reuse-from <sha> --reason "<why>"`.
 2. A failed proof is a Fix item in the ledger, and its fix gets a final read
    like any other. An unresolved proof blocks the handoff.
 3. Update the description with `pr-description`. Its evidence and gaps
@@ -237,8 +237,8 @@ that as a gap.
 Behavior that only production can show belongs to the post-deploy watch,
 which the handoff names. Done when the description carries the final
 evidence and gaps, a merge risk that matches the final diff, and the
-Decisions block. With the `fleet` CLI, `fleet proof gate` also exits 0 or 3,
-and `fleet proof receipt` then exits 0 on HEAD.
+Decisions block. With the `hedge` CLI, `hedge proof gate` also exits 0 or 3,
+and `hedge proof receipt` then exits 0 on HEAD.
 
 ## 5. Hand off
 
@@ -248,8 +248,8 @@ Report to the user, then stop:
   rejected on `<short sha>`, the lane gate is green locally, the full gate is
   green (in CI, or the full local gate when the repo has no CI), every owed
   proof has evidence or an accepted gap, and no Decision is open. Report them
-  in that order: lane gate, full gate, proofs. With the `fleet` CLI, quote the
-  verdict line of `fleet proof gate` for the proofs, with its `judge` lines.
+  in that order: lane gate, full gate, proofs. With the `hedge` CLI, quote the
+  verdict line of `hedge proof gate` for the proofs, with its `judge` lines.
   A judge fail is a Fix item; `judge: unavailable` blocks until a rerun passes.
   **Blocked**: anything else, with what blocks it: the open
   Decisions, the unaccepted gaps, or a red check.

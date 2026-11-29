@@ -32,8 +32,8 @@ when it is BEHIND or DIRTY, or when base commits that landed after the last
 green run touch this PR's files. Rebase, push, and wait for green again.
 
 Right before every merge or queue entry, run the **deploy-order check** when
-the `fleet` CLI is available:
-`fleet pr deploy-order --repo <owner/repo> --pr <number>`. Exit 0 lets the
+the `hedge` CLI is available:
+`hedge pr deploy-order --repo <owner/repo> --pr <number>`. Exit 0 lets the
 PR enter. Exit 1 refuses it and prints the PR to wait for: a migration this
 PR reads that is not live in every production region yet, or a migration
 mixed with another deploy unit in this PR. Exit 2 means the deploy state is
@@ -55,8 +55,8 @@ Agent settings may allow exactly that form. Stay until GitHub reports the PR as 
 nothing while the queue holds the PR. Trunk reports queue state only by
 editing one comment, and an edit wakes no PR watch, so never report a PR as
 queued from one read of it. Right after `/trunk merge` in `PostHog/posthog`,
-run `fleet pr queue-wait --repo <owner/repo> --pr <number>` (on `PATH` or at
-`~/dev/fleet/fleet`) in the background and wait on it. Exit 1 prints why the
+run `hedge pr queue-wait --repo <owner/repo> --pr <number>` (on `PATH` or at
+`~/.local/share/hedge/engine/hedge`) in the background and wait on it. Exit 1 prints why the
 queue dropped the PR; for a merge conflict, merge the base forward. Exit 2 is
 a timeout: read the queue's comment and wait again. A failed queue run is a failed check:
 triage it and queue the PR once more. Never use `--admin` or other bypasses.
@@ -120,8 +120,8 @@ without any, ask.
 The default cadence, unless the user names another:
 
 1. **Deploy.** Find when the merge commit reached production. In
-   `PostHog/posthog`, run `fleet deploy wait <pr>` (on `PATH` or at
-   `~/dev/fleet/fleet`) as one background command whose timeout is longer than
+   `PostHog/posthog`, run `hedge deploy wait <pr>` (on `PATH` or at
+   `~/.local/share/hedge/engine/hedge`) as one background command whose timeout is longer than
    its `--timeout`, 120 minutes by default. It blocks until the deploy bot's
    PR comment shows prod-us and prod-eu deployed. It prints each region's
    deploy time, the minutes since the merge, and the workflow links, and when
@@ -206,9 +206,9 @@ metrics and logs behind the alert. When the tool is out of reach, record that
 as a gap and go on.
 
 Save each check's queries and results with
-`fleet proof save ... --kind post-deploy-watch` when the `fleet` CLI is
-available (on `PATH` or at `~/dev/fleet/fleet`), else in the ledger. Every
-`fleet proof` command here takes `--commit <the PR's final head SHA>`, never
+`hedge proof save ... --kind post-deploy-watch` when the `hedge` CLI is
+available (on `PATH` or at `~/.local/share/hedge/engine/hedge`), else in the ledger. Every
+`hedge proof` command here takes `--commit <the PR's final head SHA>`, never
 the merge commit.
 
 Each check ends in one verdict:
@@ -231,7 +231,7 @@ check finds one, schedule the confirming check 30 minutes later. Delivery
 failures, data loss, and security problems roll back at once. To roll back,
 set the flag to its previous stage. A rollback or a revert of a reviewed PR is
 a reviewer miss: once the cause is known, record it with
-`fleet proof miss --commit <final head SHA> --source rollback|revert --finding "<the cause the review should have flagged>"`. A runtime change without a flag, a
+`hedge proof miss --commit <final head SHA> --source rollback|revert --finding "<the cause the review should have flagged>"`. A runtime change without a flag, a
 flag-off hunk included, cannot roll back with the flag: prepare a revert and
 ask.
 
@@ -300,7 +300,7 @@ Done, or once the user decides the rollback.
 
 ## Finish
 
-1. At Done, run `fleet proof gate ... --landed`. Exit 0 ends the watch. Exit 3
+1. At Done, run `hedge proof gate ... --landed`. Exit 0 ends the watch. Exit 3
    means gaps wait for acceptance: accept or ask, per **Gaps** in `PROOF.md`
    of `qa-swarm`. Exit 1 names a missing proof,
    an unreviewed head, CI not green on the head, or a failed judge: fix a
@@ -308,7 +308,7 @@ Done, or once the user decides the rollback.
 2. At Done, schedule a check two weeks after 100% that starts a `full-stop`
    thread to remove the flag from the code. When a merged PR removes a flag
    from the code, delete the flag at that PR's Done.
-3. Record a gap with `fleet proof gap ... --kind post-deploy-watch --reason
+3. Record a gap with `hedge proof gap ... --kind post-deploy-watch --reason
    "<reason>"` when the deploy signal or a project is unreachable, or no
    deploy shows up in time. Then accept it yourself, as a `post-deploy-watch`
    gap, per **Gaps** in `PROOF.md` of `qa-swarm`.

@@ -82,9 +82,9 @@ used up, the REST limit is separate and usually still has room. Use
 Before you watch, close the review-bot threads that already exist:
 
 1. List every unresolved review thread as bot or human, answered or
-   unanswered. When the `fleet` CLI is available (on `PATH` or at
-   `~/dev/fleet/fleet`), run
-   `fleet pr bot-threads --repo <owner/repo> --pr <number>`. It exits 1 while
+   unanswered. When the `hedge` CLI is available (on `PATH` or at
+   `~/.local/share/hedge/engine/hedge`), run
+   `hedge pr bot-threads --repo <owner/repo> --pr <number>`. It exits 1 while
    an unanswered bot thread remains. Otherwise read `reviewThreads` through
    `gh api graphql`.
 2. Triage and answer each one as in Reviews.
@@ -122,24 +122,24 @@ PR did not introduce is a Park or a Follow-up by its **Worth** verdict, as
 
 Every push gets a final read of its diff: one review from the other model
 family for a fix that changes behavior, and your own `git range-diff` check
-for a rebase or a reworded fix. With the `fleet` CLI, run
-`fleet proof review ... --scope final --base <last reviewed SHA> --phase babysit`
-and answer it with `fleet proof respond ... --round final <responses file>`,
+for a rebase or a reworded fix. With the `hedge` CLI, run
+`hedge proof review ... --scope final --base <last reviewed SHA> --phase babysit`
+and answer it with `hedge proof respond ... --round final-<n> <responses file>`,
 one numbered item per finding as
 [`PROOF.md`](../qa-swarm/PROOF.md) says: `1. fixed in <sha>: <how>`,
-`2. rejected: <why>`. After each push, run `fleet proof gate`, then
-`fleet proof receipt` as `pr-description` says under Proof, so the body's
+`2. rejected: <why>`. After each push, run `hedge proof gate`, then
+`hedge proof receipt` as `pr-description` says under Proof, so the body's
 receipt names HEAD.
 Record a `range-diff` check with `review-start` and `review-finish` in the
 same phase. Without the CLI, record both in the ledger. From the third final
-read, `fleet proof` asks its arbiter first, as in `qa-swarm`. Its refusal, or
+read, `hedge proof` asks its arbiter first, as in `qa-swarm`. Its refusal, or
 the ceiling of six final reads, stops the push and is a question for the user.
 
 ## Progress
 
 Stop a fix loop when it stops moving, not after a count of tries. When the
-`fleet` CLI is available, run
-`fleet pr blockers --repo <owner/repo> --pr <number> --record` once on the
+`hedge` CLI is available, run
+`hedge pr blockers --repo <owner/repo> --pr <number> --record` once on the
 first settled head, and again on each head that carries a fix for a failing
 check or a conflict, after its checks finish. Do not record a head that only
 rebased.

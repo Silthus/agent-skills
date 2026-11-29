@@ -51,9 +51,9 @@ older `gh` first.
 `attaching files requires write access to the repository`, as for a PR from
 your fork into a protected repository:
 
-- When the `fleet` CLI is available (on `PATH` or at `~/dev/fleet/fleet`),
+- When the `hedge` CLI is available (on `PATH` or at `~/.local/share/hedge/engine/hedge`),
   publish each screenshot to your own public fork and embed the returned URL:
-  `fleet proof publish --repo <owner/repo> --pr <number> --commit <full SHA> --asset-repo <your public fork> <image>`.
+  `hedge proof publish --repo <owner/repo> --pr <number> --commit <full SHA> --asset-repo <your public fork> <image>`.
   It publishes images only, not recordings.
 - Otherwise, ask the user to drag the files into the PR description in the
   browser. Until they do, name the missing media as a gap.

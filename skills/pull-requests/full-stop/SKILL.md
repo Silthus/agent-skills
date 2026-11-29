@@ -35,7 +35,7 @@ it has one: its intake was written with the ticket, and its lane key is that
 ticket. Any other lane runs the kickoff intake in
 [INTAKE.md](INTAKE.md) before its first change. After intake, a lane puts a
 secret only per **Late puts** there. Once each PR exists, run
-`fleet proof require` with each proof the user named in the proof plan. When
+`hedge proof require` with each proof the user named in the proof plan. When
 one cannot be produced, ask about that gap in a question that names the PR,
 and record the answer with `--keep-owed`, per `PROOF.md` of `qa-swarm`.
 
@@ -57,7 +57,7 @@ cannot prevent automatic merging, report the blocker before proceeding.
 When the user's agent instructions name an approval bot for this repo, as
 `stamp-pr` uses, run this right after the draft PR opens:
 
-`fleet pr forecast --repo <owner/repo> --pr <number> --request`
+`hedge pr forecast --repo <owner/repo> --pr <number> --request`
 
 It matches the changed paths and size against the bot's own policy files. On
 a likely refusal it requests the owning teams from CODEOWNERS and owners.yaml,
@@ -91,12 +91,12 @@ their ready gate is marked ready by the agent. A draft then means agents are
 still working on it, and ready means ready for a person. The instructions
 name the gate; it adds to the merge gate above and never replaces it.
 
-Ready is a check, not a claim. When the `fleet` CLI is available, the gate
-passes only when `fleet proof gate` exits 0 on the final head. That needs a
-finished panel round on the PR (`fleet proof review --lens ...`, as
+Ready is a check, not a claim. When the `hedge` CLI is available, the gate
+passes only when `hedge proof gate` exits 0 on the final head. That needs a
+finished panel round on the PR (`hedge proof review --lens ...`, as
 `qa-swarm` runs it), with the head covered by that panel or by a final read
 after it. A single-reviewer round does not count. After each
-`fleet proof gate` on a new head, run `fleet proof receipt` as
+`hedge proof gate` on a new head, run `hedge proof receipt` as
 `pr-description` says under Proof. Ready also needs a receipt run on the
 final head that exits 0 and prints `receipt current` or `receipt written`,
 with no warning for a missing line, caption or screenshot URL. Never mark,
@@ -125,7 +125,7 @@ user's agent instructions name an approval bot for this repo, as `stamp-pr`
 uses, forecast its verdict on the final head. The bot refuses drafts, and a passing run posts a real approval,
 so never run it here. Predict the verdict instead:
 
-- Run `fleet pr forecast --repo <owner/repo> --pr <number>` on the final
+- Run `hedge pr forecast --repo <owner/repo> --pr <number>` on the final
   head, and check `stamp-pr`'s Qualify rules against the final diff.
 - Name every team other than the user's that owns a changed path, per
   `stamp-pr`'s "Other teams' code". A stamp will ask the user about them.
@@ -144,8 +144,8 @@ stamp forecast, and remaining risks. Label the forecast as a prediction, not
 the bot's verdict. State whether the PR is still a draft or marked ready, and
 that it is unmerged.
 
-With the `fleet` CLI, the handoff carries the end-of-run report: run
-`fleet decision report --pr <owner/repo#n>... --lane <lane key>` with every
+With the `hedge` CLI, the handoff carries the end-of-run report: run
+`hedge decision report --pr <owner/repo#n>... --lane <lane key>` with every
 PR of the lane, put its output after the lines above, and post it once as a
 comment on the bottom PR. `--lane` adds the revoke link of each lane secret
 and the lane's late puts. In a public repo, check it against the public-repo
@@ -154,7 +154,7 @@ rules post it on the ticket instead. After the user reverses a decision, run
 the report again and edit that comment. End the handoff with the merge-word
 line below.
 
-A lane started on its own runs `fleet secret drop --lane <lane key>` once
+A lane started on its own runs `hedge secret drop --lane <lane key>` once
 its last PR merges or closes, or the user ends the lane; the nightly sweep
 deletes what a stalled lane leaves within 7 days. In a map, the conductor
 drops a stack's lane secrets when its ticket closes.
