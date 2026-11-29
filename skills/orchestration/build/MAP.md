@@ -44,7 +44,7 @@ A `research` ticket keeps Wayfinder's `## Question` body. Every other ticket has
 <the checks that show it works, each one a worker can turn into an artifact>
 ```
 
-An `implement` ticket is one stack: at most 3 pull requests of at most about 400 changed production lines each, listed in merge order as a checklist. Slices that share a file go in one ticket; shared hot files, such as lockfiles, index files, and migration folders, join nothing. A ticket that needs another's slice is natively blocked by it. Prefer several short independent stacks over one long chain. Each `implement` ticket also carries an `## Intake` section, per `INTAKE.md` of the `full-stop` skill, with every item answered. When the human accepted a UI prototype, copy its element checklist into the `implement` ticket that builds it.
+An `implement` ticket is one stack: at most 3 pull requests of at most about 400 changed production lines each, listed in merge order as a checklist. Slices that share a file go in one ticket. A shared hot file, such as a lockfile, an index file, or a migration folder, does not put two slices in one ticket. A ticket that needs another's slice is natively blocked by it. Prefer several short independent stacks over one long chain. Each `implement` ticket also carries an `## Intake` section, per `INTAKE.md` of the `full-stop` skill, with every item answered. When the human accepted a UI prototype, copy its element checklist into the `implement` ticket that builds it.
 
 When two tickets share an interface, a data shape, or a rollout rule, both carry the same `## Contract` section, per **Contract** in [SHAPE.md](SHAPE.md).
 
@@ -73,7 +73,7 @@ Done when every lane you started has a result you checked, per **When a lane com
 
 ### 3. Shape it together
 
-Before the pack, list the kickoff intake items of the stacks you expect, per `INTAKE.md` of the `full-stop` skill. Answer each with its recommended answer, and put each one that is an important question into the pack. Then run **Shape** in [SHAPE.md](SHAPE.md). After the go, turn the fog that is now sharp into tickets with their briefs, intake answers, and contracts, and wire the blocking. Ask each secret a stack needs on its own card.
+Before the pack, list the kickoff intake items of the stacks you expect, per `INTAKE.md` of the `full-stop` skill. Answer each with its recommended answer, and put each one that is an important question into the pack. Then run **Shape** in [SHAPE.md](SHAPE.md). After the go, close each `prototype` ticket the human accepted, turn the fog that is now sharp into tickets with their briefs, intake answers, and contracts, and wire the blocking. Ask each secret a stack needs on its own card.
 
 Done when the go is on the map and every ticket on the frontier has its brief.
 
@@ -93,7 +93,7 @@ Done when each answer is with its lane and on the map.
 
 ### 6. Come back with the result
 
-Run **Return** in [SHAPE.md](SHAPE.md) once step 4 is done. Then merge per **Merge** in [LANES.md](LANES.md). When tickets still wait on those merges, this return covers the first wave only: say what is still to come, go back to step 4 after the merge, and return again for the next wave.
+Run **Return** in [SHAPE.md](SHAPE.md) once step 4 is done. Then merge per **Merge** in [LANES.md](LANES.md). When tickets are still blocked by the stacks you return, this return covers one wave: say what is still to come, go back to step 4 when the merged tickets close, and return again for the wave they unblock.
 
 When the user's agent instructions name a lessons log, run the **Harvest** of the `lessons` skill in one lane before you close the map.
 

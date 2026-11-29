@@ -40,7 +40,7 @@ An **important question** is one that the human answers. Every other decision is
 
 Yours are, for example, names, file layout, test shape, and the fix for a review finding.
 
-An important question that comes up during the build is a **critical point**. The user's agent instructions can move this line, such as a mode that asks at more points or at none. Where they do, they win.
+An important question that comes up during the build is a **critical point**. The user's agent instructions can move this line, such as a mode that asks at more points or at none. Where they do, they win. A rule against plan questions does not move it, per [SHAPE.md](SHAPE.md).
 
 ## Judge again
 

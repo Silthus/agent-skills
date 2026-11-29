@@ -28,7 +28,7 @@ A preparation, review, or harvest worker without a ticket gets a short prompt of
 - Run every gate unpiped and read its exit code before you push.
 - Before a production action that fans out and cannot be undone, give the job a kill switch it checks before each unit, run it on one unit, and park.
 - Never merge, and hold no pull request watch. Open each pull request as a draft with `full-stop`, link it to the ticket, and hand over with the last line `PR <url>, head <full sha>, <state>` for each one. The thread that started you watches the pull request and wakes you.
-- When **Done when** holds, post a resolution comment with your decision lines and links, and close the ticket. An `implement` ticket closes after its last merge and rollout.
+- When **Done when** holds, post a resolution comment with your decision lines and links, and close the ticket. An `implement` ticket closes after its last merge and rollout. A `prototype` ticket stays open: the thread that started you closes it when the human accepts it.
 - Record each thing that did not work as a ❌ line in your ticket comments, per the `lessons` skill.
 - Wait for an event, never poll, and leave nothing running when your turn ends.
 ```
@@ -46,7 +46,7 @@ Task: <task id, when the harness gives one>
 Title: <type> #<n>: <ticket title>
 ```
 
-**In T3 Code**, a lane is a `delegate_task` subthread: `mode: "async"`, `isolation: "worktree"` for a writer, and `target` with the provider, model, and effort that `orchestrator_capabilities` resolves. Call `orchestrator_capabilities` once per thread. Its completion wakes this thread, so arm no waiter and never poll `task_status`. A subthread runs in this thread's T3 project. Build a ticket of another repository in this thread, in a worktree of that repository, one ticket at a time, after the other lanes are started.
+**In T3 Code**, a lane is a `delegate_task` subthread: `mode: "async"`, `isolation: "worktree"` for a writer, and `target` with the provider, model, and effort that `orchestrator_capabilities` resolves. Call `orchestrator_capabilities` once per thread. Its completion wakes this thread, so arm no waiter and never poll `task_status`. A subthread runs in this thread's T3 project. Build a ticket of another repository in this thread, in a worktree of that repository, one ticket at a time, after the other lanes are started. While it builds that ticket, this thread handles no lane and answers the human only between steps; tell the human so once.
 
 **Elsewhere**, use the harness's background agents with worktree isolation.
 
@@ -67,11 +67,11 @@ Send a done that fails this check back to the same lane with what is missing. Th
 - **Open, `wayfinder:awaiting-human`** → a **critical point**, per [SHAPE.md](SHAPE.md).
 - **Open, and the lane failed or is silent** → read it once with `task_status`. After a usage limit, send it `Continue where you left off.` once the provider is back. Stop a stalled lane with `task_cancel` and start a successor from its pushed branch and ticket comments. Write one ❌ line on the map for each lane you lose.
 
-A hung lane never comes back. On every wake and every message of the human, run `hedge lanes <map URL>` when the `hedge` CLI is installed, and act on each line it prints as above; a finished lane whose open pull requests you watch needs nothing. Without it, read each lane that has been silent for 30 minutes once with `task_status`. Send each message to a lane with `t3_thread_send` to its child thread.
+A hung lane never comes back. On every wake and every message of the human, run `hedge lanes <map URL>` when the `hedge` CLI is installed, and act on each line it prints as above; a finished lane whose open pull requests you watch needs nothing, and a lane that needs the human goes through **Critical point** in [SHAPE.md](SHAPE.md) first. Read each worker without a ticket, and, without `hedge`, each lane, once with `task_status` after 30 silent minutes. When you end a turn with lanes running and no pull request watch armed, schedule one check of the lanes 30 minutes out; in T3 Code, one `schedule_task` bound to this thread. Send each message to a lane with `t3_thread_send` to its child thread.
 
 ## Merge
 
-This thread merges; a lane never does. Merge after the human's steer at the **Return**, per **Merge** in the `rollout` skill, for the pull requests and heads the human saw. A pull request whose head moved goes back to its lane. After each merge, send the lane `merged <owner/repo#n> <merge sha>`: it runs `rollout` from Deploy, resolves its ticket once the stack is done, and ends.
+This thread merges; a lane never does. Merge when the steer at the **Return**, or the user's agent instructions, allow it, per **Merge** in the `rollout` skill, for the pull requests at the heads the return named. A pull request whose head moved goes back to its lane. After each merge, send the lane `merged <owner/repo#n> <merge sha>`: it runs `rollout` from Deploy, resolves its ticket once the stack is done, and ends.
 
 ## After a compaction or a restart
 

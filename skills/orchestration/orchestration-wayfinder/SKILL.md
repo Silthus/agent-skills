@@ -15,10 +15,11 @@ Bring an open map into the new flow once, when you take it over:
 - **`wayfinder:spec` ticket.** A published spec stays the brief that its `implement` tickets link. For a spec that is not published, close the ticket and write the briefs and contracts onto the tickets, per **Tickets** in `MAP.md`.
 - **Architecture `prototype` ticket, open.** Its questions join the same **Shape** round. A design file it already captured stays as a finding.
 - **A build plan.** An approved one is the go: write it on the map with its date. One that waits for approval joins the same **Shape** round.
+- **An `implement` ticket without an `## Intake` section.** Answer its items per step 3 of `MAP.md`, and write the section before its lane starts.
 - **The 2-hour sweep.** Delete the map's scheduled sweep; in T3 Code, `list_scheduled_tasks` and `delete_scheduled_task`.
 - **Stacks board and `Conductor:` line in the map body.** Set the `Conductor:` line to this thread, since old lanes read it. Leave the board as it is and stop updating it.
 - **Lanes that are still running.** Let each finish its ticket, in its own top-level thread or as a subthread of the old conductor. Continue a finished one from its pushed branch, per **Start a lane** in `LANES.md`. A `stack <name>: <state>` notice from one of them is a lane that comes back, per `LANES.md`.
 
 Then go on per **After a compaction or a restart** in `LANES.md`.
 
-Done when the map has no open `grilling` or unpublished `spec` ticket, no scheduled sweep, and every open ticket has a brief or a published spec.
+Done when the map has no open `grilling` or unpublished `spec` ticket, no scheduled sweep, every open ticket has a brief or a published spec, and every open `implement` ticket has an `## Intake` section.
