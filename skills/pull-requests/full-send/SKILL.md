@@ -70,7 +70,7 @@ or an open PR. Skip the steps that are already done, and check them.
    **Slice to the stamp** when the user's agent instructions name an approval
    bot for this repo, as `stamp-pr` uses: before you write code, list the
    planned paths in a file, one per line with its estimated changed lines,
-   and run `fleet pr forecast --repo <owner/repo> --paths <file>`. Once the
+   and run `hedge pr forecast --repo <owner/repo> --paths <file>`. Once the
    branch has commits, run it again with `--branch <name>`. Exit 1 means the
    bot would refuse the work as one PR: cut it into the slices it prints.
    Each migration is its own PR, the deny-listed hunks go in the smallest PR,
@@ -122,7 +122,7 @@ reproduction, a screenshot. Use the most direct proof the change allows:
   PR when they help and you have a way to upload them.
 
 Record the proof the way the user's PR workflow says, such as
-`fleet proof require` and `fleet proof save`.
+`hedge proof require` and `hedge proof save`.
 
 When you cannot find a way to prove a change, you do not have full confidence.
 Record a gap; who accepts it follows **Gaps** in `PROOF.md` of `qa-swarm`.
@@ -167,7 +167,7 @@ Ask only when you cannot continue alone:
 - You cannot prove the change, and **Gaps** in `PROOF.md` of `qa-swarm`
   leaves the gap to the user.
 - The merge gate cannot pass, and you cannot fix that yourself: the same check
-  fails twice for the same cause (`fleet pr blockers --record` exits 3, see
+  fails twice for the same cause (`hedge pr blockers --record` exits 3, see
   **Progress** in `babysit-pr`), or the review arbiter refuses another round and the user's agent
   instructions keep that decision.
 - `merge-risk` grades the PR high, or calls it a one-way door. Ask before the

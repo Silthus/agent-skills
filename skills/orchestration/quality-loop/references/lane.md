@@ -36,7 +36,7 @@ A change that needs two types becomes two lanes. Every PR stays inside the line 
 
 1. **Branch.** Fetch `origin` and create a branch from `origin/<default>` (`delegate_task` worktrees start from the parent commit). Before the first test, check each `predicted:` line of the brief with grep or a read on that branch, and list in your final reply each one that was wrong and what is true. When the work rests on a wrong one, re-plan from what you found, or end with outcome `abandoned: brief claim wrong`. Read the module from its callers inward, and write its seam into the PR body, one line per entry point. For a `fix`, reproduce the signal first. When you cannot reproduce it, end with outcome `abandoned: cannot reproduce` and list what you tried.
 2. **Change.** Make the change. Done when `git diff --stat` shows only the files the type allows and the type's proof passes.
-3. **Prove.** Prove the change as `full-send` defines proof, and record it with `fleet proof` when the Fleet CLI is installed. Each type adds its own proof:
+3. **Prove.** Prove the change as `full-send` defines proof, and record it with `hedge proof` when the Hedge CLI is installed. Each type adds its own proof:
    - `test` and `refactor`: the output of the same test command on the base and on the head;
    - `prune` and `refactor`: mutation results before and after;
    - `fix`: the failing run before the fix and the passing run after it.

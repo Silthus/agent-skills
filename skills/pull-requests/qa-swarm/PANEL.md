@@ -23,7 +23,7 @@ agent instructions, or with the runtime defaults when there is no policy:
 
 ## Lanes
 
-With the `fleet` CLI, `fleet proof review --lens <name>` runs each lens: the
+With the `hedge` CLI, `hedge proof review --lens <name>` runs each lens: the
 names are the headings under [Lenses](#lenses) in lower case, such as
 `fresh-eyes` or `anti-overengineering`. It fills the [Brief](#brief) itself
 and casts each lens on its lane's family; `:same` or `:other` after the name
@@ -78,7 +78,7 @@ the missing family in one brief, and report the outage as a gap.
 Before dispatch, collect the repository's own review material, its memory of
 how it broke before: review skills such as `qa-team` with its incident
 patterns and personas, or `security-audit`, and the security or review docs
-that the repo's agent docs point to. With the `fleet` CLI, every `REVIEW.md`
+that the repo's agent docs point to. With the `hedge` CLI, every `REVIEW.md`
 above the changed files reaches every lens on its own; pass only the rest. Each brief carries the material for its
 lens after the lens text: incident patterns to Correctness and Risk, the
 security audit and security docs to Risk and Security, personas to Fresh eyes. The hunting
@@ -173,14 +173,14 @@ block. Triage each finding per [`TRIAGE.md`](TRIAGE.md), fix the Fix and Call
 items, and keep the findings in a ledger file outside the repository. When
 the PR opens, copy them into its ledger, so the first review sees them as
 settled. The pass runs once, before and outside the round count and
-`fleet proof`; the review that follows reads its fixes. Done when every
+`hedge proof`; the review that follows reads its fixes. Done when every
 finding has a bucket and every Fix and Call item is committed.
 
 ### Size contract
 
 After the design pass, compare the branch with the Cost that its spec or
 `impact` worth line states: production lines and new concepts. Run
-`fleet pr size --base <base> --lines <n> --concepts <n>`. Without the CLI,
+`hedge pr size --base <base> --lines <n> --concepts <n>`. Without the CLI,
 count the added non-test lines, and the new flags, env vars, config keys, and
 files, with `git diff`.
 
@@ -196,7 +196,7 @@ files, with `git diff`.
 
 ## Tiers
 
-Round one runs the lenses of the PR's tier. With the `fleet` CLI, the CLI picks
+Round one runs the lenses of the PR's tier. With the `hedge` CLI, the CLI picks
 the tier from the merge-risk grade and the authored production lines, the
 lines outside tests, docs, lockfiles, and generated files. Without it, pick the
 tier by the same rule and name it in the ledger.

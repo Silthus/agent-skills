@@ -52,8 +52,8 @@ decisions: ask each as its own question, not as an intake item.
 ## Steps
 
 1. **List the secrets.** For each lane, name every secret it will use.
-   `fleet secret list` shows the declared names. Run
-   `fleet secret list --need <declared names>`: it prints the card text of
+   `hedge secret list` shows the declared names. Run
+   `hedge secret list --need <declared names>`: it prints the card text of
    each one that is missing or fails its live check, or one `Nothing to ask`
    line. It refuses a name that is not declared, and refuses while the store
    is off. A lane secret that no row declares gets a card you write: its
@@ -66,9 +66,9 @@ decisions: ask each as its own question, not as an intake item.
    asks the expiry date the user will set (within 90 days), or none.
 3. **Ask each secret.** One `request_secret` card with `delivery: "file"` per
    secret from step 1, with its card text. After each answer, follow the card
-   text; a `fleet secret put` gets `--expires <date>` from step 2 when the
+   text; a `hedge secret put` gets `--expires <date>` from step 2 when the
    user set one. For a lane secret with a card you wrote, run
-   `fleet secret put <name> --file <file> --lane <lane key> --env <VAR>
+   `hedge secret put <name> --file <file> --lane <lane key> --env <VAR>
    --why intake` with `--expires <date>` or `--revoke <link>`. When a put
    refuses, ask again with its reason: that is still intake.
 4. **Write the answers down.** A map writes each stack's answers into its
@@ -93,7 +93,7 @@ decisions: ask each as its own question, not as an intake item.
 Done when every lane's items are answered, every secret is stored or marked
 as a live handoff, and each stack ticket has its `## Intake` section.
 
-Without the `fleet` CLI or `request_secret`, the card asks the non-secret
+Without the `hedge` CLI or `request_secret`, the card asks the non-secret
 items only, and each secret is asked when its step needs it.
 
 ## Late puts

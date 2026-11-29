@@ -38,12 +38,12 @@ problem, changes, test, and known-issues sections answer, and adds four
    every image, link, and ticked box it already holds, and the fact of each
    note, shortened as the word budget says.
 4. Add each insert in the place it names.
-5. Push the body. With the `fleet` CLI, once `fleet proof gate` has run on
-   HEAD, run `fleet proof receipt` as Proof says. Read the body back. Done
+5. Push the body. With the `hedge` CLI, once `hedge proof gate` has run on
+   HEAD, run `hedge proof receipt` as Proof says. Read the body back. Done
    when the live body answers each reviewer section and holds the
    merge-risk block, the Impact section unless `impact` leaves it out, the
    proof receipt of HEAD when the gate has run on HEAD (or, without the
-   `fleet` CLI, a line for each owed proof), and the latest decision line
+   `hedge` CLI, a line for each owed proof), and the latest decision line
    for every decided question, within the word budget.
 
 Each time work continues on the PR, refresh the sections and the inserts in
@@ -204,9 +204,9 @@ the map.
 ## Proof
 
 When the work ran proofs per [`PROOF.md`](../qa-swarm/PROOF.md) of the
-`qa-swarm` skill and the `fleet` CLI is available, do not list the proofs by
-hand. After `fleet proof gate` on a new head, run
-`fleet proof receipt --repo <owner/repo> --pr <number> --commit <full SHA>`.
+`qa-swarm` skill and the `hedge` CLI is available, do not list the proofs by
+hand. After `hedge proof gate` on a new head, run
+`hedge proof receipt --repo <owner/repo> --pr <number> --commit <full SHA>`.
 It writes the receipt into the template's testing section, between its
 `fleet-proof-receipt` (or `hedge-proof-receipt`) markers: a row per owed proof, the review and judge
 rows, what was not checked, the gaps, and the link to the full receipt.
@@ -216,7 +216,7 @@ has one). Never edit between the markers, and never remove the block, an
 older one included: run the receipt again at HEAD. The receipt prints each
 kind's `--ran` and `--result` in its cells as they were saved, so save each
 as one clause. When a cell is longer, save the kind again with
-`fleet proof save --kind <kind> --ran '<clause>' --result '<clause>'`: it
+`hedge proof save --kind <kind> --ran '<clause>' --result '<clause>'`: it
 replaces both lines, which the gate and the judge never read. Then run the
 receipt again. The receipt goes under a "How did you test this code?" heading, and
 adds that heading at the end of the body when the body has none. Name what the proofs did not check with
@@ -232,25 +232,25 @@ body edit, never before.
   address, or an HTML entity. Rewrite that field without it: save the kind's
   `--ran` and `--result` again, or pass the whole `--not-checked` list
   again, and put the detail in an evidence note. For a gap reason, record
-  the gap again with `fleet proof gap`. Then run the receipt again.
+  the gap again with `hedge proof gap`. Then run the receipt again.
 - Exit 1: publishing, GitHub, or the body failed, and the message names the
-  fix: repair broken markers by hand, connect a gateway with
-  `./fleet mcphub connect <machine>`, or shorten the evidence notes and lens
+  fix: repair broken markers by hand, pull the gateway key with
+  `hedge apply`, or shorten the evidence notes and lens
   answers of a page over the budget. Apply it and run the receipt again; a
   rerun repairs a half-written receipt. When the same message comes back,
   stop and report it.
 - Exit 3: the hub ledger cannot be reached, and nothing was written. Run the
   receipt again once the hub answers.
 
-Without the `fleet` CLI, put each owed proof in the "What was proven, and
+Without the `hedge` CLI, put each owed proof in the "What was proven, and
 what not" list: a ✅ bullet with its evidence link, or a ❌ bullet with its
 gap. A receipt block already in the body stays as it is; the word count
 leaves it out. State CI as CI says.
 
 Store proof files outside the checkout, so they outlive the worktree. When
-the `fleet` CLI is available (on `PATH` or at `~/dev/fleet/fleet`), save
+the `hedge` CLI is available (on `PATH` or at `~/.local/share/hedge/engine/hedge`), save
 them with
-`fleet proof save --repo <owner/repo> --pr <number> --commit <full SHA> <files>`.
+`hedge proof save --repo <owner/repo> --pr <number> --commit <full SHA> <files>`.
 When the repository's skill names no upload route for images and videos,
 use [Upload media](references/ui-evidence.md#upload-media).
 
@@ -296,12 +296,12 @@ comment, or reads `pending approval` until it is posted. A later line for
 the same question replaces the earlier one, and its row replaces the
 earlier row.
 
-When the `fleet` CLI is available, `fleet decisions <map URL>` collects a
+When the `hedge` CLI is available, `hedge decisions <map URL>` collects a
 Wayfinder map's decision lines into the table, and
-`fleet decision list --pr <owner/repo#n>` prints the PR's decisions from the
+`hedge decision list --pr <owner/repo#n>` prints the PR's decisions from the
 decision ledger as decision lines; add the rows for the PR comment's lines. A decision without a line gets one in the PR comment,
 classified from its transcript. With no row, leave the table out, and the
-`No load-bearing decisions.` line that `fleet decisions` prints for it.
+`No load-bearing decisions.` line that `hedge decisions` prints for it.
 
 Put the table and one **Involvement** line under it inside the template's
 collapsed agent-context block when it has one; otherwise in a Decisions

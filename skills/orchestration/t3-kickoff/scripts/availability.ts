@@ -23,20 +23,20 @@ export function readAvailability(path: string, now = Date.now()): Availability {
   catch { return unknown(); }
 }
 
-function fleetCli(home = homedir()): string | undefined {
-  const local = join(home, "dev/fleet/fleet");
-  return Bun.which("fleet") ?? (existsSync(local) ? local : undefined);
+function hedgeCli(home = homedir()): string | undefined {
+  const local = join(home, ".local/share/hedge/engine/hedge");
+  return Bun.which("hedge", { PATH: process.env.PATH ?? "" }) ?? (existsSync(local) ? local : undefined);
 }
 
-function fleetAvailability(fleet: string): Availability {
-  const result = spawnSync(fleet, ["availability"], { encoding: "utf8", timeout: 15_000 });
+function hedgeAvailability(hedge: string): Availability {
+  const result = spawnSync(hedge, ["providers", "--json"], { encoding: "utf8", timeout: 15_000 });
   return result.status === 0 ? parseAvailability(result.stdout) : unknown();
 }
 
 export function sharedAvailability(settings: Settings = readSettings(), home = homedir()): Availability {
   if (settings.availabilityFile) return readAvailability(settings.availabilityFile);
-  const fleet = fleetCli(home);
-  return fleet ? fleetAvailability(fleet) : unknown();
+  const hedge = hedgeCli(home);
+  return hedge ? hedgeAvailability(hedge) : unknown();
 }
 
 export function assertProviderAvailable(model: string, availability = sharedAvailability()) {

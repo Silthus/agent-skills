@@ -28,12 +28,12 @@ test("a stale or missing report blocks nothing", () => {
   expect(missing.providers).toEqual({ claude: "unknown", codex: "unknown" });
 });
 
-test("without a report file, the fleet CLI in ~/dev/fleet supplies the report", () => {
+test("without a report file, hedge providers --json from the Hedge engine supplies the report", () => {
   const home = mkdtempSync(join(tmpdir(), "availability-"));
   fixtures.push(home);
-  mkdirSync(join(home, "dev/fleet"), { recursive: true });
+  mkdirSync(join(home, ".local/share/hedge/engine"), { recursive: true });
   const checkedAt = new Date().toISOString();
-  writeFileSync(join(home, "dev/fleet/fleet"), `#!/bin/sh\necho '{"checkedAt":"${checkedAt}","providers":{"claude":"available","codex":"exhausted"}}'\n`, { mode: 0o755 });
+  writeFileSync(join(home, ".local/share/hedge/engine/hedge"), `#!/bin/sh\n[ "$*" = "providers --json" ] || exit 2\necho '{"checkedAt":"${checkedAt}","providers":{"claude":"available","codex":"exhausted"}}'\n`, { mode: 0o755 });
   const path = process.env.PATH;
   try {
     process.env.PATH = "/usr/bin:/bin";

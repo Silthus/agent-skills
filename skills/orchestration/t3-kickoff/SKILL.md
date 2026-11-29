@@ -27,8 +27,8 @@ Settings live in `~/.config/t3-kickoff/settings.json`, a JSON object of strings.
 `kickoff` reads only these files, and only when they exist:
 
 - `~/.config/t3-kickoff/settings.json`: the settings above.
-- `~/.config/t3-kickoff/workspace-safety.json`, else `~/.config/fleet/workspace-safety.json`: the workspace safety policy.
-- The `availabilityFile` report, or, without that setting, the output of `fleet availability` when the `fleet` CLI is available (on `PATH` or at `~/dev/fleet/fleet`; the one on `PATH` wins).
+- `~/.config/t3-kickoff/workspace-safety.json`, else `~/.config/hedge/workspace-safety.json`: the workspace safety policy.
+- The `availabilityFile` report, or, without that setting, the output of `hedge providers --json` when the `hedge` CLI is available (on `PATH` or at `~/.local/share/hedge/engine/hedge`; the one on `PATH` wins).
 
 Without any of them, `kickoff` makes no workspace or quota check.
 

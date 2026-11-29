@@ -119,7 +119,7 @@ Every other gap is a Decision for the user, and the handoff stays Blocked
 until the user accepts it in answer to that gap. Fix a failing required CI
 check; a gap never covers it. A proof the user named stays owed at any tier:
 record their words with `--keep-owed`. Before you ask, look the gap up with
-`fleet decision list --pr <owner/repo#n> --live`: a live decision in scope
+`hedge decision list --pr <owner/repo#n> --live`: a live decision in scope
 answers it. When a head turns the PR critical, your own acceptances on it
 lapse; decide or ask again. The user's agent instructions may hold a standing
 rule that accepts every gap of one kind; that rule is the acceptance,
@@ -127,17 +127,17 @@ recorded as a standing rule, never as the user's words.
 
 ## Record
 
-When the `fleet` CLI is available (on `PATH` or at `~/dev/fleet/fleet`), the
+When the `hedge` CLI is available (on `PATH` or at `~/.local/share/hedge/engine/hedge`), the
 proof storage enforces this file:
 
-- `fleet proof require --repo <owner/repo> --pr <number> --commit <full SHA> --kinds <kinds>`
+- `hedge proof require --repo <owner/repo> --pr <number> --commit <full SHA> --kinds <kinds>`
   records the owed kinds: `live-run`, `ui-walk`, `prod-shape`,
   `cross-version`, `shadow-diff`, `post-deploy-watch`. A PR whose conditions
   above all fail records `--none --reason "<why>"` instead.
-- `fleet proof run [--repo <owner/repo> --pr <number>] --kind <kind> -- <command> [argument...]`
+- `hedge proof run [--repo <owner/repo> --pr <number>] --kind <kind> -- <command> [argument...]`
   runs a shell proof on the local HEAD and saves its output as evidence. It
   takes no `--commit`, and `ui-walk` takes no runs. The judge marks its files
-  as captured by the Fleet runner, so use it for every proof a command can
+  as captured by the Hedge runner, so use it for every proof a command can
   show. Commit first: it refuses modified files and untracked files that Git
   does not ignore. It saves only a run that exits 0 with text output while
   HEAD and the tree stay unchanged.
@@ -148,41 +148,41 @@ proof storage enforces this file:
   status so the run exits 0 and saves: `sh -c '<command>; echo "exit=$?"'`.
   On a worktree with a worktree box, such as a PostHog worktree, run the
   command on the box, so its mirror check lands in the evidence. Use the same
-  `fleet` path for both calls:
-  `~/dev/fleet/fleet proof run --kind live-run -- ~/dev/fleet/fleet worktree-box run -- '<command>'`.
-- `fleet proof save ... --kind <kind> <files>` saves what the runner cannot
+  `hedge` path for both calls:
+  `~/.local/share/hedge/engine/hedge proof run --kind live-run -- ~/.local/share/hedge/engine/hedge worktree-box run -- '<command>'`.
+- `hedge proof save ... --kind <kind> <files>` saves what the runner cannot
   capture, such as screenshots, binary output, MCP results, and notes, as
   evidence for HEAD, and takes only screenshots for `ui-walk`. Evidence proves
   its own commit; after a new commit, run or save new evidence, or record
   `--reuse-from <sha> --reason "<why it still proves HEAD>"`.
 - For the proof receipt, give each kind one line of what ran and one of what
-  it showed: `fleet proof save ... --kind <kind> --ran '<what ran>' --result '<what it showed>'`,
-  with its files or, after `fleet proof run`, without files. Save each
+  it showed: `hedge proof save ... --kind <kind> --ran '<what ran>' --result '<what it showed>'`,
+  with its files or, after `hedge proof run`, without files. Save each
   screenshot with its own caption:
-  `fleet proof save ... --kind ui-walk --caption '<what it shows>' <screenshot>`.
+  `hedge proof save ... --kind ui-walk --caption '<what it shows>' <screenshot>`.
   The receipt lists screenshots in the order of their first caption. The body
   is public: the receipt refuses a number of four or more digits, a
   percentage, a thousands separator, an email address, or an HTML entity in
   these lines, in gap reasons, and in not-checked items. Put such detail in
   notes saved as Markdown evidence, which show only in the team-visible full
   receipt.
-- `fleet proof respond ... --round <number> <responses.md>` saves your answers
+- `hedge proof respond ... --round <number> <responses.md>` saves your answers
   to a review round. Write one numbered item per finding, in the findings'
   order, that starts with `fixed` or `rejected`: `1. fixed in <sha>: <how>`,
   `2. rejected: <why>`. The receipt counts only that format; any other answer
   shows as written and counts as unknown.
-- `fleet proof gap ... --kind <kind> --reason "<reason>"` records a gap's
+- `hedge proof gap ... --kind <kind> --reason "<reason>"` records a gap's
   reason; run it again to change the reason. Record your own acceptance with
-  `fleet decision record --mark 🤖 --class proof-gap --kind <kind> --pr <owner/repo#n> --question '<q>' --answer '<a>' --rejected '<option>' --reason '<why>'`,
+  `hedge decision record --mark 🤖 --class proof-gap --kind <kind> --pr <owner/repo#n> --question '<q>' --answer '<a>' --rejected '<option>' --reason '<why>'`,
   and the user's answer to your question tool with
-  `fleet decision record --mark 👤 --class proof-gap --kind <kind> --pr <owner/repo#n>`:
+  `hedge decision record --mark 👤 --class proof-gap --kind <kind> --pr <owner/repo#n>`:
   `--mark 👍` when they picked your recommendation, one `--pr` for each PR
   the answer covers, which the question names, and `--keep-owed` for a proof
   they named. For words the user typed in a T3 thread, add
   `--words '<date> "<their words>"' --thread <T3 thread id>`. A standing rule of the agent instructions is recorded once
   with
-  `fleet proof standing --kind <kind> --until <date> --rule "<the rule, word for word>"`.
-- `fleet proof gate ...` exits 0 when the owed proofs are recorded, each has
+  `hedge proof standing --kind <kind> --until <date> --rule "<the rule, word for word>"`.
+- `hedge proof gate ...` exits 0 when the owed proofs are recorded, each has
   evidence or an accepted gap, HEAD is reviewed, CI on HEAD is green or has an
   accepted `ci` gap, and then the **judge** passes HEAD. The judge is the
   other model family: it weighs the evidence, the owed kinds, the review and
