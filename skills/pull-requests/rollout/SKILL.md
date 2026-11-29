@@ -78,8 +78,8 @@ An **approved bottom** merges as soon as it is approved: the layers from the
 base up that are approved, green, and safe to deploy without the layers
 above. Do not wait for the layers above or for a review deadline. Under a
 merge grant that covers it, queue it on its top layer. Otherwise offer it to
-the user at once: in a map, on the conductor's card (`orchestration-wayfinder`
-**Merge**); elsewhere on the daily merge decision when the user's agent
+the user at once: in a map, through the thread that conducts it (**Merge** in
+`LANES.md` of `build`); elsewhere on the daily merge decision when the user's agent
 instructions have one. Merge the rest the same way once it is approved.
 
 ### Deploy order
@@ -269,9 +269,9 @@ carries the rule: the PR, the flag, the stage, the check to run, and "Run the
 check, schedule the next one, settle this thread, and end with the stage and
 the next check. Otherwise ask with the question tool."
 
-A lane of a conductor settles the same way and sends the conductor its state
-notices; for a problem it parks with the conductor, per `orchestration-wayfinder`,
-instead of asking.
+A lane of a map settles the same way and reports its state to the thread that
+started it; for a problem it parks, per the lane rules in `LANES.md` of
+`build`, instead of asking.
 
 ## Before you ask
 

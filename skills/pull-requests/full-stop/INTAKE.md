@@ -7,10 +7,11 @@ puts** below. Full-send's **Asking the user** applies after the intake.
 
 Who runs it, and the **lane key** that owns its lane secrets:
 
-- **A map**: the conductor, at the **Build-plan park** of
-  `orchestration-wayfinder`, for every stack of the spec at once. The lane
-  key is each stack ticket, `owner/repo#n`, since its lane does not exist
-  yet.
+- **A map**: the thread that conducts it with `build`, when it writes each
+  stack's ticket. It takes step 2 itself: it answers each item with its
+  recommended answer, and an item that is an important question, per
+  `build`, joins its shaping round. The lane key is each stack ticket, `owner/repo#n`, since its lane
+  does not exist yet.
 - **A lane started on its own**, or an `implement` ticket without a
   `## Intake` section: the lane, at its kickoff (`full-stop`). The lane key
   is its ticket when it has one, else its own thread id; in T3 Code,
@@ -33,8 +34,8 @@ instructions already answer.
   whose agent docs demand approval in the current conversation for the named
   PR, full send takes the PR straight to the user's merge decision, such as
   their daily merge card or a map conductor's card, without a proof review. A
-  map's stacks always merge through the conductor (`orchestration-wayfinder`
-  **Merge**).
+  map's stacks always merge through the thread that conducts it (**Merge**
+  in `LANES.md` of `build`).
 - **SDK sends**: backend prerequisites and deploy order; the SDK branch and
   head matrix; region, test project, and sender; the recipient inbox and read
   access to it; the project key with its send scope; what "delivered" means;

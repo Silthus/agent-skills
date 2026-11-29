@@ -1,0 +1,72 @@
+# Build: lanes
+
+A **lane** is one worker on one ticket, started from the thread and reporting back to it. Read this before you start the first lane of a map.
+
+## Brief
+
+A lane's prompt is context pointers and the lane rules, never a restatement of the ticket:
+
+- the ticket link, which is the brief, and the map link;
+- links to the findings and the contract it needs;
+- the skill for its type, per **Tickets** in [MAP.md](MAP.md);
+- its model and effort, from the model selection policy in the user's agent instructions, when one exists;
+- the **lane rules** below, verbatim.
+
+Mark each code fact you did not read at the current base, such as a path or where a bug lives, as `predicted:`.
+
+```md
+- You work one ticket. Read it and its map first. Change only this ticket, its branches, and its pull requests.
+- Work in your own worktree. Fetch `origin` and branch from `origin/<default branch>`, or from the pushed branch you continue.
+- Check each fact marked `predicted:` with a read on your branch before your first test, and name each wrong one in your first ticket comment.
+- Ask the human nothing. Take each decision that does not change the shape, is easy to undo, and needs nothing only the human has, and write it on the ticket as a decision line, per `pr-description`, with the option you rejected.
+- For any other decision, park: post a ticket comment with what you found, the question, and your recommended answer first, add the label `wayfinder:awaiting-human`, and make the last line of your final message `NEEDS_HUMAN: <the question>`. The thread that started you asks for you and sends you the answer.
+- Every claim is an artifact linked from the ticket: for a behavior change, the test failing before the change and the same test passing after it; the repository's gate green on the pull request head; for a browser UI change, the `ui-walk` proof of the `qa-swarm` skill. An artifact you cannot produce is a park.
+- Run every gate unpiped and read its exit code before you push.
+- Before a production action that fans out and cannot be undone, give the job a kill switch it checks before each unit, run it on one unit, and park.
+- Never merge. Open each pull request as a draft with `full-stop`, link it to the ticket, and hand over with the last line `PR <url>, head <full sha>, <state>` for each one.
+- Record each thing that did not work as a ❌ line in your ticket comments, per the `lessons` skill.
+- Wait for an event, never poll, and leave nothing running when your turn ends.
+```
+
+## Start a lane
+
+Give every lane that writes files its own worktree. Record the lane on its ticket at once, so a later session finds it:
+
+```md
+<!-- orchestration-wayfinder-dispatch -->
+
+Runtime: <T3 Code, Claude Code, or Codex>
+Child thread: <child thread id or worker name>
+Title: <type> #<n>: <ticket title>
+```
+
+**In T3 Code**, a lane is a `delegate_task` subthread: `mode: "async"`, `isolation: "worktree"` for a writer, and `target` with the provider, model, and effort that `orchestrator_capabilities` resolves. Call `orchestrator_capabilities` once per thread. Its completion wakes this thread, so arm no waiter and never poll `task_status`. A subthread runs in this thread's T3 project. Work a ticket of another repository in this thread, in a worktree of that repository.
+
+**Elsewhere**, use the harness's background agents with worktree isolation.
+
+Before a lane that creates a worktree, run `hedge disk` when the `hedge` CLI is installed; `Disk is critical` means start only lanes that need no new worktree, and tell the human once.
+
+## When a lane comes back
+
+Read the ticket first, then check its **done** before you name the result in the thread:
+
+- Each **Done when** item of the ticket has an artifact you opened.
+- Each pull request exists at the head the lane reported, and its checks are in the state the lane named.
+- Each research claim the shaping will rest on has a source you opened.
+
+Send a done that fails this check back to the same lane with what is missing. Then act on the ticket's state:
+
+- **Closed** → add its line to the map, and start the tickets it unblocked. For an `implement` ticket, run `hedge secret drop --lane <owner/repo#n>` when the `hedge` CLI is installed.
+- **Open, with a pull request** → link and watch the pull request from this thread; in T3 Code, `link_pull_request` and `watch_pull_request` with `until: "merged"`, since a subthread cannot hold a watch. When a watch wakes you with a failed check, a review, or a conflict, send the event with the head and the pull request link to the lane's child thread with `t3_thread_send`. A send to a finished child thread starts a new task in the same worktree.
+- **Open, `wayfinder:awaiting-human`** → a **critical point**, per [SHAPE.md](SHAPE.md).
+- **Open, and the lane failed or is silent** → read it once with `task_status`. After a usage limit, send it `Continue where you left off.` once the provider is back. Stop a stalled lane with `task_cancel` and start a successor from its pushed branch and ticket comments. Write one ❌ line on the map for each lane you lose.
+
+`hedge lanes <map URL>`, when installed, lists each lane that finished, needs the human, stalled, or is gone.
+
+## Merge
+
+This thread merges; a lane never does. Merge after the human's steer at the **Return**, per **Merge** in the `rollout` skill, for the pull requests and heads the human saw. A pull request whose head moved goes back to its lane. After each merge, send the lane `merged <owner/repo#n> <merge sha>`: it runs `rollout` from Deploy, resolves its ticket once the stack is done, and ends.
+
+## After a compaction
+
+Reload the map and its **Notes**, read the frontier, and read each open ticket's lane record. Watch every open pull request of the map again. Then go on at the flow step in [MAP.md](MAP.md) that the map's state shows.
