@@ -21,7 +21,7 @@ Targets and revenue or usage numbers from a private source stay in that source. 
 A user whose instructions name no goals source has set no goals. Ask nothing about goals, and park nothing for that reason:
 
 - **Work the user asked for starts now.** Its verdict line is `Start: your request, no goals set`, with the attention cost. A fix the user asked for still gets its **Worth** line, as a record: its verdict does not park the request.
-- **Work you thought of yourself**, such as a side fix or a new front, runs **Worth** and **Start** as written. Without a goal, only rule 1 of the verdict starts it.
+- **Work you thought of yourself**, such as a side fix or a new front, runs **Worth** and **Start** as written. Without a goal, rule 3 of the verdict never holds; rules 1 and 2 still start it.
 - **Push back** and **Ask** are skipped. A feature or a large feature gets the no-metric line.
 - Without an ideas list or a worth log, a park line and a worth line go into your final reply.
 
