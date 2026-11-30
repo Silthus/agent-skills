@@ -9,12 +9,23 @@ Every PR that can move a number links the insight that will show it. Fourteen da
 
 ## Find the goals
 
-Read the goals sources and exemptions that the user's agent instructions name. Usually that is a public team goals page and a private goals file with the targets, the leading metrics, and the insights that measure them. When the instructions name no goals source, ask the user for the goal once. The instructions may also name a **focus list**, the few items that count until a date, an **ideas list** for parked work, and where the **pressure** numbers come from.
+Read the goals sources and exemptions that the user's agent instructions name. Usually that is a public team goals page and a private goals file with the targets, the leading metrics, and the insights that measure them. When the instructions name no goals source, follow **No goals yet**. The instructions may also name a **focus list**, the few items that count until a date, an **ideas list** for parked work, and where the **pressure** numbers come from.
 
 - **Exempt** work skips the goal check and gets no Impact section.
 - **Pushback-exempt** work skips **Push back** and asks nothing.
 
 Targets and revenue or usage numbers from a private source stay in that source. The linked insight carries the numbers, so the Impact section never quotes them.
+
+### No goals yet
+
+A user whose instructions name no goals source has set no goals. Ask nothing about goals, and park nothing for that reason:
+
+- **Work the user asked for starts now.** Its verdict line is `Start: your request, no goals set`, with the attention cost. A fix the user asked for still gets its **Worth** line, as a record: its verdict does not park the request.
+- **Work you thought of yourself**, such as a side fix or a new front, runs **Worth** and **Start** as written. Without a goal, only rule 1 of the verdict starts it.
+- **Push back** and **Ask** are skipped. A feature or a large feature gets the no-metric line.
+- Without an ideas list or a worth log, a park line and a worth line go into your final reply.
+
+Say once in the thread, in one line, that no goals are set, and that a goals file named in their agent instructions turns these checks on.
 
 ## Start
 
