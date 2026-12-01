@@ -43,10 +43,10 @@ problem, changes, test, and known-issues sections answer, and adds four
    when the live body answers each reviewer section and holds the
    merge-risk block, the Impact section unless `impact` leaves it out, the
    proof receipt of HEAD when the gate has run on HEAD (or, without the
-   `hedge` CLI, a line for each owed proof), the Decisions table with the
-   latest decision line for every decided question (or the
-   `No load-bearing decisions.` line when none is on record), within the
-   word budget.
+   `hedge` CLI, a line for each owed proof), the Decisions table with every
+   row Decisions names (after fold step 3, the kept rows and the link to
+   the rest), or the no-decisions line when the table has no row, within
+   the word budget.
 
 Each time work continues on the PR, refresh the sections and the inserts in
 the same edit as the rest of the body.
@@ -60,7 +60,7 @@ write `unknown` where the fact belongs, such as
 `Blocks: the enforcement PR, number unknown.` `unknown` is for these facts,
 which a reviewer needs. Leave out a line that would hold only `unknown` and
 that no reviewer needs, such as a Decisions row with no record or an
-Involvement count.
+Involvement count. The table, or the no-decisions line, still stays.
 
 - **Who met the problem** and what they saw, or that nobody has met it yet.
 - **The PRs it depends on, and the PRs that wait on it**, by number.
@@ -153,7 +153,7 @@ merge-risk block or Rollout is not repeated in the ❌ list or Known issues.
 | Receipt | each "What ran" and "Result" cell one clause of at most twelve words, saved as Proof says | the evidence file |
 | What was proven | no ✅ bullet that repeats a receipt row; every ❌ bullet stays | the receipt |
 | Test rationale | two sentences | the tests |
-| Decisions | the rows Decisions names; at the last fold step, the load-bearing rows | the decisions comment |
+| Decisions | the rows Decisions names; after fold step 3, the rows it keeps | the target of fold step 3 |
 
 The block cap is hard: the proof judge in `hedge proof gate` fails a
 category with more than two gap bullets. Keep the gaps that raise the risk
@@ -164,9 +164,10 @@ When the body still passes its cap, fold in this order until it fits:
 
 1. **Known issues**: one sentence each, without a file and line prefix.
 2. **Changes**: the `(mechanical)` bullets merge into one line.
-3. **Decisions**: keep the table, and cut it to its load-bearing rows:
-   every 👤 and 👍 row, and each 🤖 row that changes what a reviewer
-   checks. Under the table, link the rest:
+3. **Decisions**: keep the table, and drop rows from it. Keep every 👤
+   and 👍 row. Keep a 🤖 row only when it sets a value, a limit, an
+   accepted gap, or a rejected design that a reviewer must check. Keep at
+   least one row. Under the table, link the rest:
    `<n> more lines in [<target>](<link>).` The target is the first that
    holds every row: the PR's decisions comment, posted first as Decisions
    says when you may post it; the full receipt, when its decision ledger
@@ -175,7 +176,7 @@ When the body still passes its cap, fold in this order until it fits:
 
 Never cut an element to fit: the picture, Read yourself, a ❌ bullet, the
 merge-risk categories, the Tier and Switch-off lines, the receipt block,
-and the Decisions table stay. Never replace the table with a link: the
+and the Decisions table stay (fold step 3 drops rows, never the table). Never replace the table with a link: the
 reviewer reads it in the body, and `hedge proof gate` fails a body without
 it. When every block
 is folded and the body still passes 800, the PR is too large to review from
@@ -270,7 +271,14 @@ decision line, a ledger entry, or a comment. Never restate the change as a
 decision. Mechanical choices, rows per ticket or slice, and process calls,
 such as another review round or how a gate ran, stay out; the decisions
 comment and the receipt hold them. The table has the columns Question, Answer, Who, and Where,
-sorted 👤, 👍, 🤖:
+in that order and with those names, sorted 👤, 👍, 🤖. It starts with
+these two rows, which `hedge proof gate` looks for:
+
+```markdown
+| Question | Answer | Who | Where |
+| --- | --- | --- | --- |
+```
+
 
 - **Question**: the question the decision settled, in a few words.
 - **Answer**: one clause. When the user changed the recommendation, name
@@ -306,14 +314,16 @@ When the `hedge` CLI is available, `hedge decisions <map URL>` collects a
 Wayfinder map's decision lines into the table, and
 `hedge decision list --pr <owner/repo#n>` prints the PR's decisions from the
 decision ledger as decision lines; add the rows for the PR comment's lines. A decision without a line gets one in the PR comment,
-classified from its transcript. With no row, write the
-`No load-bearing decisions.` line that `hedge decisions` prints in place of
-the table. Every body holds the table or that line, also when the
+classified from its transcript. When the table has no row, write the
+**no-decisions line** that `hedge decisions` prints in place of the table:
+the words No load-bearing decisions. as plain text on a line of their own,
+with the period, and without backticks, bold, or a bullet. Every body holds
+the table or that line, also when the
 repository's own description skill or template has no place for it:
 `hedge proof gate` fails a PR body with neither, outside code blocks and
 HTML comments.
 
-Put the table and one **Involvement** line under it inside the template's
+Put the table, or the no-decisions line, and one **Involvement** line under it inside the template's
 collapsed agent-context block when it has one; otherwise in a Decisions
 section after the evidence. The Involvement line names the grilling rounds
 answered, the prototypes iterated with their round counts, the reviews run
