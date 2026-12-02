@@ -15,7 +15,11 @@ only for the clock.
 
 Merge only under a clear grant: `full-send`, `stamp-pr`, or the user's own
 words asking to roll out or merge this PR, such as "babysit and roll out the
-PR". Without one, start at Deploy on a PR that is already merged, or stop. On a
+PR". When the user's agent instructions require an exact merge question
+before a direct merge (`gh pr merge`, the REST API, or an MCP or app merge
+tool), a typed word is not enough: ask that question and record the answer as
+they say before the merge; the word only makes you ask it. Without a grant,
+start at Deploy on a PR that is already merged, or stop. On a
 PR that is not ready, babysit it with `babysit-pr` until full-send's merge gate
 passes. If it is a draft, or only approval remains and no grant covers marking
 it ready, stop and report what remains.
@@ -48,7 +52,8 @@ full-send's merge gate, even under a merge grant with every check green: ask
 the user first. For a stack, check every layer.
 
 Merge with the method the repo uses. Check the allowed methods and recent
-merged PRs. In a repo with a merge queue, enter the queue, for example with a
+merged PRs. A direct merge waits for the recorded answer to the exact merge
+question when the user's instructions require one. In a repo with a merge queue, enter the queue, for example with a
 bare `/trunk merge` comment: `gh pr comment <number> --repo <owner/repo>
 --body '/trunk merge'`, alone in its call and with nothing else in the body.
 Agent settings may allow exactly that form. Stay until GitHub reports the PR as merged. Push
