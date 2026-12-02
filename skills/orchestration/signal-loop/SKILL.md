@@ -13,7 +13,7 @@ This loop shares its ledger, its lane contract, and its weekly ritual with the `
 
 ## Settings
 
-Read the `quality-loop` settings in the user's agent instructions. This loop uses the same scope, critical paths, ledger, and approval bot, and adds the **signal sources**, the Inbox filters, whether the Inbox accepts filed reports, and the switch-over bar. When they are missing, stop and ask the user once.
+Read the `quality-loop` settings in the user's agent instructions, with your loop entry for this project as that skill's **Settings** says. This loop uses the same scope, critical paths, ledger, and approval bot, and adds the **signal sources**, from your entry's `signalSource` when it has one, the Inbox filters, whether the Inbox accepts filed reports, and the switch-over bar. When they are missing, stop and ask the user once.
 
 ## Coordinator run
 

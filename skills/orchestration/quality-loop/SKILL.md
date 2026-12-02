@@ -11,7 +11,7 @@ The `signal-loop` skill runs the same coordinator over production signals. Its l
 
 ## Settings
 
-The user's agent instructions name the code repository, the **scope** paths, the **critical paths**, the ledger directory, the analytics project, the approval bot, the machine the coordinator runs on, and the schedule. When they are missing, stop and ask the user once.
+The user's agent instructions name the code repository, the **scope** paths, the **critical paths**, the ledger directory, the analytics project, the approval bot, the machine the coordinator runs on, and the schedule. A user can run the loop on several repositories, with one **loop entry** for each. Use your entry for this project: the entry that the scheduled task's prompt ends with, else the entry whose project is this thread's repository. Its `project` is the code repository, `qualityArea` the scope paths, `criticalPaths` the critical paths, and `ledger` the ledger directory; without a `ledger`, use the ledger directory of the agent instructions. Every other entry belongs to another coordinator: never read or change its ledger or its lanes. When a value is missing, stop and ask the user once.
 
 ## Ledger
 
