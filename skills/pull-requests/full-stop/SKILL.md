@@ -115,8 +115,13 @@ When the gate passes on the final head:
    after every push.
 
 Every push after the flip goes back through the gate and then the receipt,
-as above. If the gate fails after the flip, convert the PR back to a draft, fix it, and
-start again. Report the bot's verdict in place of the forecast below.
+as above. Keep the PR ready while you fix a check failure or bot finding that
+lands after the flip: batch the fixes locally, push them once, and run the
+gate and the receipt on the new head. Each flip from draft to ready starts
+every ready-only check and bot review again, so a draft round trip costs a
+full CI run. Convert the PR back to a draft only when you abandon it or start
+rework that takes several pushes. Report the bot's verdict in place of the
+forecast below.
 
 ## Forecast the stamp
 
