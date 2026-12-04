@@ -202,8 +202,8 @@ deploy, whether this change worked. Leave the section out when the skill
 says so, as it does for most fixes.
 
 A PR from a Wayfinder map copies the map's Impact section and narrows it to
-this change. When the map's metric breaks a rule of **Pick the metric** in
-`impact`, such as a month interval, pick one that keeps them, or follow
+this change. When `impact` is installed and the map's metric breaks a rule
+of its **Pick the metric**, such as a month interval, pick one that keeps them, or follow
 `impact` for work without a metric. Pushback happened while the map was charted, so ask nothing.
 When the map is private and this repository is public, everything copied
 from the map, its Impact section and its decision lines alike, keeps only
