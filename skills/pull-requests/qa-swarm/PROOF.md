@@ -8,9 +8,11 @@ gap.
 
 ## Kinds
 
-For a Live run or a UI walk, follow the repo's verify skill when it has one,
-such as a recipe that the nearest `REVIEW.md` above the changed files links.
-The steps below are the fallback.
+For a Live run or a UI walk, drive the product with the repo's verify skill
+when it has one, such as a recipe that the nearest `REVIEW.md` above the
+changed files links, and use the steps below when it has none. Either way,
+each kind's Done line below holds: run what the verify skill skips, or
+record a gap for it.
 
 ### Live run
 

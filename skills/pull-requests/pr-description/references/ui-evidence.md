@@ -54,8 +54,8 @@ your fork into a protected repository:
 - Publish each screenshot to your own public fork and embed the returned URL:
   `hedge proof publish --repo <owner/repo> --pr <number> --commit <full SHA> --asset-repo <your public fork> <image>`.
   It publishes images only, not recordings.
-- When that fails too, ask the user to drag the files into the PR
-  description in the browser. Until they do, name the missing media as a gap.
+- When it refuses, do what it prints, and name the missing media as a gap
+  until a route records its URL.
 
 Host media only through these routes, never in releases, gists, or other
 branches or repositories.

@@ -3,7 +3,8 @@
 The panel is one brief per lens. Each reviewer works alone and never learns of
 the others. The lenses run on four lanes:
 
-- **Review lane**: the other model family. It runs Correctness, Risk, Design,
+- **Review lane**: the review row of the model table, the other family when
+  the plan has both. It runs Correctness, Risk, Design,
   Anti-Overengineering, Systems, and Sweep when asked for.
 - **Fresh-eyes lane**: the author's family. It runs Fresh eyes and UI.
 - **Security lane**: the security row of the model table. It runs Security,
@@ -26,8 +27,9 @@ picks the family. Pass the repo knowledge of a lens with
 `hedge proof review` casts each lens, runs Sweep last with the other
 lenses' findings, and applies the lane failure rules in its `--help`. When a
 lens stops on spent quota, rerun it with `:same` or
-`:other` to move it to the family that is up, and report the outage as a
-gap.
+`:other` to move it to the family that is up, keep that suffix on the lens in
+every later round of the swarm while the outage lasts, and report the outage
+as a gap.
 
 ## Repo knowledge
 
@@ -56,7 +58,13 @@ Before a PR opens, one reviewer reads the branch with the Design and
 Anti-Overengineering lenses, so the design is settled before a person reads
 it. Cast it on the Review lane and
 give it the brief above for the branch diff against the base: fill each
-`<placeholder>` yourself, with no Context block. Triage each finding per [`TRIAGE.md`](TRIAGE.md), fix the Fix and Call
+`<placeholder>` yourself, with no Context block, and write it to a file next
+to the ledger. Start the reviewer read-only. From Claude Code, use one
+foreground `Agent` with `codex:codex-rescue`, which only forwards its prompt,
+so give it the path: `--fresh --wait Read-only review. Read <brief file> and
+follow it.` From Codex, run
+`claude -p --model <review model> --allowedTools "Read,Grep,Glob" < <brief file>`
+from the repo root. Triage each finding per [`TRIAGE.md`](TRIAGE.md), fix the Fix and Call
 items, and keep the findings in a ledger file outside the repository. When
 the PR opens, copy them into its ledger, so the first review sees them as
 settled. The pass runs once, before and outside the round count and
