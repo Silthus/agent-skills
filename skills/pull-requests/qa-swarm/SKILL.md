@@ -57,9 +57,10 @@ For a draft spec, run the [spec pass](SPEC.md) instead of the steps below.
   for review.
 - **Comments.** Panel findings stay in the ledger. Every GitHub comment goes
   through the `leaving-pr-comments` skill.
-- **Hedge.** The `hedge` CLI is on `PATH` or at `~/.local/share/hedge/engine/hedge`. When it is
-  available, it holds the proof, prints the review level, and counts the
-  reads. Otherwise, the ledger holds them.
+- **Hedge.** The `hedge` CLI, on `PATH` or at
+  `~/.local/share/hedge/engine/hedge`, holds the proof, prints the review
+  level, and counts the reads. Its `--help` is the policy; this skill never
+  copies it.
 
 ## 1. Frame
 
@@ -114,14 +115,12 @@ Done when all six are written down.
    and gaps from step 3 under it, as [Record](PROOF.md#record) describes.
 5. Keep the proof and the ledger in storage that outlives the worktree and
    stays out of source history. The **ledger** holds every finding, thread,
-   and check failure with its source, location, bucket, and evidence. With the
-   `hedge` CLI, get the commit proof directory with
+   and check failure with its source, location, bucket, and evidence. Get the
+   commit proof directory with
    `hedge proof path --repo <owner/repo> --pr <number> --commit <full SHA>`
    and save the verification output and captures there with `hedge proof save`.
    Keep the canonical ledger in its parent PR directory as `ledger.md`. Copy an
-   existing Git-metadata ledger there once and keep its findings. Without the
-   CLI, keep an existing durable ledger location, or create one directory per
-   PR outside the repository.
+   existing Git-metadata ledger there once and keep its findings.
 
 Done when the PR exists, its head is your HEAD, and the description carries
 the observed behavior and any verification gaps.
@@ -130,7 +129,7 @@ the observed behavior and any verification gaps.
 
 A round works on one HEAD. Run its steps in order.
 
-1. **Review.** With the `hedge` CLI, run `hedge proof level` before round
+1. **Review.** Run `hedge proof level` before round
    one, and set another level now when the user's PR workflow says, since
    the first read pins it. The user's own request for a QA swarm in the
    thread takes level high. Then start round one on HEAD without naming lenses:
@@ -151,22 +150,14 @@ A round works on one HEAD. Run its steps in order.
    round. The CLI saves the joined answers as the round's findings; keep your
    triage in the ledger. Do not edit the files under review while the panel
    runs. A timeout, an error, or no reply is not approval.
-   Without the CLI, write the round number, scope, and HEAD to the ledger,
-   dispatch the panel per the Lanes of [`PANEL.md`](PANEL.md), mark the round
-   finished after the panel, and count the rounds from the ledger on resume.
-   The level sets the base **budget** (3 reads at low, 4 at medium, 5 at high):
-   every read counts, panels and final reads, clean reads too. When
-   `hedge proof review` refuses a read, do what the refusal prints. Past the
-   base budget, in mode auto or full, `--agent "<reason>"` runs up to 2 narrow
-   `--scope final` reads (for fixes from a review bot, StampHog, the judge, or
-   a proof failure) and never another full or fixes panel; three failing final
-   reads in a row trigger the scope-cut brake. In mode supervised or auto, the
-   user's `--override` runs a read past the ceiling. Otherwise list each
-   non-blocking major under `## Known issues` in the PR body and answer it
-   `known`; an open blocker still holds the merge. Never close and recreate a
-   PR or split a small fix into a stack to reset a spent read budget: recreate
-   or split only when the design itself changes. Without the CLI, keep the
-   level's budget in the ledger.
+   The level sets the read **budget**, and `hedge proof review --help` has
+   it: the base reads, the `--agent` and `--override` reads past them, and
+   the scope-cut brake. When `hedge proof review` refuses a read, do what
+   the refusal prints. When no read is left, list each non-blocking major
+   under `## Known issues` in the PR body and answer it `known`, per
+   [`TRIAGE.md`](TRIAGE.md). Never close and recreate a PR or split a small
+   fix into a stack to reset a spent read budget: recreate or split only
+   when the design itself changes.
    While the panel runs,
    wait at most 15 minutes until the review bots of the repo's recent PRs have
    reviewed HEAD and the **gating checks** on HEAD have finished. Record a bot
@@ -175,16 +166,13 @@ A round works on one HEAD. Run its steps in order.
    repo marks none as required.
 2. **Triage** every panel finding, unresolved review thread, bot comment on
    HEAD, and failed check per [`TRIAGE.md`](TRIAGE.md). Done when each one is
-   in the ledger with exactly one bucket. With the `hedge` CLI, also record
+   in the ledger with exactly one bucket. Also record
    your answer to each finding of the round with
    `hedge proof respond ... --round <number> <responses file>`, one numbered
    item per finding in the findings' order, as [`PROOF.md`](PROOF.md) says:
-   `1. fixed in <sha>: <how>`, `2. rejected: <why>`. Blockers, majors,
-   findings without a severity, and `TESTS` items need an answer; minors and
-   nits are noted and need none. When round one returns zero blockers, zero
-   majors, and zero `TESTS` items, leave minor and nit findings unfixed and go
-   straight to proof refresh and `hedge proof gate` rather than spending a read
-   on optional polish. The gate's judge checks each answer against HEAD.
+   `1. fixed in <sha>: <how>`, `2. rejected: <why>`. [`TRIAGE.md`](TRIAGE.md)
+   says which findings need an answer and when minors and nits stay unfixed.
+   The gate's judge checks each answer against HEAD.
 3. **Fix** every Fix and Call item. Fix a bug red first with the `tdd` skill:
    a test that fails on the bug, then the fix. Close the sibling sites a
    finding names in the same commit. Run the lane gate, verify the behavior
@@ -195,9 +183,8 @@ A round works on one HEAD. Run its steps in order.
 The round is clean when it produced no Fix or Call item. A clean first round
 ends the rounds.
 
-At level low, fixes after round one get narrow final reads within the level's
-budget (3 base reads, plus up to 2 `--scope final` reads with `--agent`). At
-medium and high, after a first round with fixes, run round two on the new HEAD.
+At level low, fixes after round one get final reads within the level's
+budget. At medium and high, after a first round with fixes, run round two on the new HEAD.
 It is narrow:
 its panel runs only the lenses whose findings you fixed, plus Systems when its
 trigger in [`PANEL.md`](PANEL.md) holds, and their briefs carry the fix diff,
@@ -209,7 +196,7 @@ Round two is the last planned panel. Fix what it finds and push. Every commit af
 the last reviewed one then gets a **final read**: one fresh reviewer from the
 review lane reads the fix diff since that commit,
 `git diff <last reviewed SHA>...HEAD`, in place of the full diff, with the
-lens brief of the findings those fixes close. With the `hedge` CLI, run it
+lens brief of the findings those fixes close. Run it
 with `hedge proof review ... --scope final --base <last reviewed SHA>`: the CLI
 runs the other family's reviewer on the fix diff, records its findings, and
 prints them; answer them with `hedge proof respond ... --round final-<n>`. A final read
@@ -244,7 +231,7 @@ that as a gap.
 Behavior that only production can show belongs to the post-deploy watch,
 which the handoff names. Done when the description carries the final
 evidence and gaps, a merge risk that matches the final diff, and the
-Decisions block. With the `hedge` CLI, `hedge proof gate` also exits 0 or 3,
+Decisions block. `hedge proof gate` also exits 0 or 3,
 and `hedge proof receipt` then exits 0 on HEAD.
 
 ## 5. Hand off
@@ -255,7 +242,7 @@ Report to the user, then stop:
   rejected on `<short sha>`, the lane gate is green locally, the full gate is
   green (in CI, or the full local gate when the repo has no CI), every owed
   proof has evidence or an accepted gap, and no Decision is open. Report them
-  in that order: lane gate, full gate, proofs. With the `hedge` CLI, quote the
+  in that order: lane gate, full gate, proofs. Quote the
   verdict line of `hedge proof gate` for the proofs, with its `judge` lines.
   A judge fail is a Fix item; `judge: unavailable` blocks until a rerun passes.
   **Blocked**: anything else, with what blocks it: the open

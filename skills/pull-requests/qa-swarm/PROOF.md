@@ -8,6 +8,10 @@ gap.
 
 ## Kinds
 
+For a Live run or a UI walk, follow the repo's verify skill when it has one,
+such as a recipe that the nearest `REVIEW.md` above the changed files links.
+The steps below are the fallback.
+
 ### Live run
 
 Owed by every PR that changes runtime behavior.
@@ -127,8 +131,8 @@ recorded as a standing rule, never as the user's words.
 
 ## Record
 
-When the `hedge` CLI is available (on `PATH` or at `~/.local/share/hedge/engine/hedge`), the
-proof storage enforces this file:
+The `hedge` CLI (on `PATH` or at `~/.local/share/hedge/engine/hedge`)
+enforces this file:
 
 - `hedge proof require --repo <owner/repo> --pr <number> --commit <full SHA> --kinds <kinds>`
   records the owed kinds: `live-run`, `ui-walk`, `prod-shape`,
@@ -182,12 +186,7 @@ proof storage enforces this file:
   `--words '<date> "<their words>"' --thread <T3 thread id>`. A standing rule of the agent instructions is recorded once
   with
   `hedge proof standing --kind <kind> --until <date> --rule "<the rule, word for word>"`.
-- `hedge proof gate ...` exits 0 when the owed proofs are recorded, each has
-  evidence or an accepted gap, HEAD is reviewed, CI on HEAD is green or has an
-  accepted `ci` gap, and then the **judge** passes HEAD. The judge is the
-  other model family: it weighs the evidence, the owed kinds, the review and
-  its responses, and the code against the user's coding preferences. A failed
-  question or a high quality finding fails the gate. Add `--landed` after the
-  merge. A handoff reports the lane gate and CI first.
-
-Otherwise, keep the owed kinds, evidence paths, and gaps in the ledger.
+- `hedge proof gate ...` checks the owed proofs, the review and its answers,
+  and CI on HEAD, then lets the **judge**, the other model family, weigh
+  them; `hedge proof gate --help` has its checks and exits. Add `--landed`
+  after the merge. A handoff reports the lane gate and CI first.

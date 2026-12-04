@@ -214,7 +214,7 @@ the map.
 ## Proof
 
 When the work ran proofs per [`PROOF.md`](../qa-swarm/PROOF.md) of the
-`qa-swarm` skill and the `hedge` CLI is available, do not list the proofs by
+`qa-swarm` skill, do not list the proofs by
 hand. After `hedge proof gate` on a new head, run
 `hedge proof receipt --repo <owner/repo> --pr <number> --commit <full SHA>`.
 It writes the receipt into the template's testing section, between its
@@ -252,13 +252,7 @@ body edit, never before.
 - Exit 3: the hub ledger cannot be reached, and nothing was written. Run the
   receipt again once the hub answers.
 
-Without the `hedge` CLI, put each owed proof in the "What was proven, and
-what not" list: a ✅ bullet with its evidence link, or a ❌ bullet with its
-gap. A receipt block already in the body stays as it is; the word count
-leaves it out. State CI as CI says.
-
-Store proof files outside the checkout, so they outlive the worktree. When
-the `hedge` CLI is available (on `PATH` or at `~/.local/share/hedge/engine/hedge`), save
+Store proof files outside the checkout, so they outlive the worktree: save
 them with
 `hedge proof save --repo <owner/repo> --pr <number> --commit <full SHA> <files>`.
 When the repository's skill names no upload route for images and videos,
@@ -313,7 +307,7 @@ comment, or reads `pending approval` until it is posted. A later line for
 the same question replaces the earlier one, and its row replaces the
 earlier row.
 
-When the `hedge` CLI is available, `hedge decisions <map URL>` collects a
+`hedge decisions <map URL>` collects a
 Wayfinder map's decision lines into the table, and
 `hedge decision list --pr <owner/repo#n>` prints the PR's decisions from the
 decision ledger as decision lines; add the rows for the PR comment's lines. A decision without a line gets one in the PR comment,
