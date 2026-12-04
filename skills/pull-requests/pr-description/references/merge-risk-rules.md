@@ -18,11 +18,10 @@ such as an else branch or shared code the flagged work changed. It is live on
 deploy for everyone the flag excludes.
 
 Impact small ✅ and Verification good ✅ each need the **safety fact**: the one
-fact the change is safe because of. Before you write either verdict, read
-`blast-radius/SKILL.md` and run its Steps on the diff: they find the safety
-fact and prove it. Look in every skills folder your agent reads:
-`~/.agents/skills/`, where Hedge links it, the repository's `.claude/skills/`
-and `.agents/skills/`, and `~/.claude/skills/`. When no folder has it, say so
+fact the change is safe because of. Before you write either verdict, read the
+`SKILL.md` of the `blast-radius` skill where your agent keeps its skills (Hedge
+links it at `~/.agents/skills/blast-radius/SKILL.md`), and run its Steps on the
+diff: they find the safety fact and prove it. When the file is missing, say so
 in the Verification bullet and grade with the steps below. A proof judge that
 grades saved evidence skips the skill. The steps number how far you proved the
 fact: 1, you said so; 2, you pointed at the line; 3, you walked the failure,
