@@ -2,9 +2,8 @@
 name: qa-swarm
 description: >-
   Take a PR to review-ready with a cross-model reviewer panel, and review
-  draft specs for overengineering. Use when the user asks for a QA swarm,
-  when the diff touches a merge-risk danger area, or before a spec is
-  published.
+  draft specs for overengineering. Use when a PR gets its review, when the
+  user asks for a QA swarm, or before a spec is published.
 metadata:
   requires: code-review tdd
   credits:
@@ -33,10 +32,10 @@ metadata:
 The swarm takes a branch to a draft PR that the user can merge after one read.
 The bar: the user finds nothing that a reviewer, a review bot, or CI would have
 found. Fresh reviewers review the change, you fix what holds, and a narrow
-read reviews your fixes. The review is sized to the PR: a **tier** sets the
-lenses and a **budget** caps the reviews, because a review loop past its
-budget mostly finds bugs in its own fixes. Only blockers and majors move the
-loop.
+read reviews your fixes. The PR's **review level** sizes the review: it sets
+the lenses, how many reads run, and when the loop ends, because a review loop
+past its budget mostly finds bugs in its own fixes. Only blockers and majors
+move the loop.
 
 For a draft spec, run the [spec pass](SPEC.md) instead of the steps below.
 
@@ -59,8 +58,8 @@ For a draft spec, run the [spec pass](SPEC.md) instead of the steps below.
 - **Comments.** Panel findings stay in the ledger. Every GitHub comment goes
   through the `leaving-pr-comments` skill.
 - **Hedge.** The `hedge` CLI is on `PATH` or at `~/.local/share/hedge/engine/hedge`. When it is
-  available, it holds the proof, counts the rounds, and runs the arbiter.
-  Otherwise, the ledger holds them.
+  available, it holds the proof, prints the review level, and counts the
+  reads. Otherwise, the ledger holds them.
 
 ## 1. Frame
 
@@ -131,14 +130,16 @@ the observed behavior and any verification gaps.
 
 A round works on one HEAD. Run its steps in order.
 
-1. **Review.** With the `hedge` CLI, start round one on HEAD without naming
-   lenses: `hedge proof review --repo <owner/repo> --pr <number> --commit <full SHA>`.
-   The CLI picks the [tier](PANEL.md#tiers) from the merge-risk grade in the
-   PR body and the authored production lines, prints `tier: <name> (<reason>)`,
-   and runs the tier's lenses. Add `--lens security` when the diff has a hunk
+1. **Review.** With the `hedge` CLI, run `hedge proof level` before round
+   one, and set another level now when the user's PR workflow says, since
+   the first read pins it. The user's own request for a QA swarm in the
+   thread takes level high. Then start round one on HEAD without naming lenses:
+   `hedge proof review --repo <owner/repo> --pr <number> --commit <full SHA>`.
+   The CLI prints the level line and runs the lenses of the
+   [level](PANEL.md#levels). Add `--lens security` when the diff has a hunk
    in a security danger area, and `--lens ui`, `--lens systems`, or a Team
    perspective when its trigger in [`PANEL.md`](PANEL.md) holds; never pick the
-   tier's lenses yourself. Round two and later add
+   level's lenses yourself. Round two and later add
    `--scope fixes --base <previous round's SHA>` and the lenses whose findings
    you fixed.
    The CLI reserves the round, so a resumed session cannot reset the count,
@@ -153,19 +154,14 @@ A round works on one HEAD. Run its steps in order.
    Without the CLI, write the round number, scope, and HEAD to the ledger,
    dispatch the panel per the Lanes of [`PANEL.md`](PANEL.md), mark the round
    finished after the panel, and count the rounds from the ledger on resume.
-   The **budget** is three reviews, panels and final reads together: the
-   panel, the read of its fixes, and a last read. The Read tier's budget is
-   two. Within the budget, `hedge proof review` asks the arbiter, a cheap
-   model, before a later review; it refuses when a later finding contradicts
-   an earlier one or the same finding keeps coming back after its fix. Decide
-   that refusal yourself under the user's agent instructions when they let
-   you, with `--agent "<reason>"`. At the budget, `hedge proof` asks nothing
-   and `--agent` no longer passes: revert the fix behind each open blocker or
-   major, or list it under `## Known issues` in the PR body and answer it
-   `known`. An open blocker holds the merge. Only the user's
-   `--override "<date> \"<their words>\""` with
-   `--thread <the T3 thread where they answered>` runs a review past the
-   budget. Without the CLI, keep the same budget in the ledger.
+   The level sets the **budget**: every read counts, panels and final reads,
+   clean reads too. When `hedge proof review` refuses a read, do what the
+   refusal prints. Where the thread's mode lets you decide, run the read with
+   `--agent "<reason>"` when the level allows one and it is worth it.
+   Otherwise revert the fix behind each open blocker or major, or list it
+   under `## Known issues` in the PR body and answer it `known`. An open
+   blocker holds the merge. Without the CLI, keep the level's budget in the
+   ledger.
    While the panel runs,
    wait at most 15 minutes until the review bots of the repo's recent PRs have
    reviewed HEAD and the **gating checks** on HEAD have finished. Record a bot
@@ -192,7 +188,9 @@ A round works on one HEAD. Run its steps in order.
 The round is clean when it produced no Fix or Call item. A clean first round
 ends the rounds.
 
-After a first round with fixes, run round two on the new HEAD. It is narrow:
+At level low, the fixes of round one get one final read, and no read runs
+after it. At medium and high, after a first round with fixes, run round two
+on the new HEAD. It is narrow:
 its panel runs only the lenses whose findings you fixed, plus Systems when its
 trigger in [`PANEL.md`](PANEL.md) holds, and their briefs carry the fix diff,
 `git diff <round 1 head>...HEAD`, in place of the full diff. When every fix

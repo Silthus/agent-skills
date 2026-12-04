@@ -168,8 +168,8 @@ Ask only when you cannot continue alone:
   leaves the gap to the user.
 - The merge gate cannot pass, and you cannot fix that yourself: the same check
   fails twice for the same cause (`hedge pr blockers --record` exits 3, see
-  **Progress** in `babysit-pr`), or the review arbiter refuses another round and the user's agent
-  instructions keep that decision.
+  **Progress** in `babysit-pr`), or `hedge proof review` refuses another read and the thread's mode
+  keeps that decision for the user.
 - `merge-risk` grades the PR high, or calls it a one-way door. Ask before the
   merge.
 - A person's comment holds the merge, per the merge gate. Name the comment,

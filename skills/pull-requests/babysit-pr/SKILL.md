@@ -131,9 +131,11 @@ one numbered item per finding as
 `hedge proof receipt` as `pr-description` says under Proof, so the body's
 receipt names HEAD.
 Record a `range-diff` check with `review-start` and `review-finish` in the
-same phase. Without the CLI, record both in the ledger. From the third final
-read, `hedge proof` asks its arbiter first, as in `qa-swarm`. Its refusal, or
-the ceiling of six final reads, stops the push and is a question for the user.
+same phase. Without the CLI, record both in the ledger. Each final read
+counts toward the PR's review level, as in `qa-swarm`. When
+`hedge proof review` refuses one, do what it prints: revert the fix or list
+its finding under `## Known issues`, or ask the question it prints where the
+thread's mode keeps that decision for the user.
 
 ## Progress
 

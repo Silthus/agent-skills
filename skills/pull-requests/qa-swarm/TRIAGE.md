@@ -102,11 +102,11 @@ A finding that is another case of a cause an earlier round or final read
 already fixed shows that the earlier fix sits in the wrong place. The fix is
 to move the rule into the module that owns the concept, such as the parser,
 the type, or the shared boundary, delete the local patches, and cover the
-cases through that module. It is a Fix, and the next review of it is a panel
-round that runs the Systems lens, past round two too. Spot repeat causes
+cases through that module. It is a Fix, and the next review of it, when the
+level allows one, is a panel round that runs the Systems lens. Spot repeat causes
 while you answer the round with `hedge proof respond`, or write the ledger
 without the CLI: name the finding a repeat cause and its fix a move to a new
-place there, so the arbiter reads the next round as progress. A sibling site a fix
+place there. A sibling site a fix
 missed reopens that fix's item as a Fix instead.
 
 ## Misses and review rules

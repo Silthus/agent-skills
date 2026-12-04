@@ -57,7 +57,7 @@ Write a ❌ line for:
 
 - an approach dropped after work went into it, and a prototype variant the
   human rejected, with the reason;
-- a review loop past its second round, an arbiter escalation, and a finding
+- a review loop past its second round, and a finding
   that came back after its fix;
 - a fix that did not fix, such as an exit 3 of `hedge pr blockers`;
 - a revert, a rollback, or a rollout hold;
@@ -87,7 +87,7 @@ start, so you read what other machines wrote.
 
 1. **Collect.** With the `hedge` CLI (on `PATH` or at `~/.local/share/hedge/engine/hedge`),
    run `hedge lessons <map URL>`. It lists every ❌ line of the map and its
-   tickets, and each stack PR's review rounds past two, arbiter escalations,
+   tickets, and each stack PR's review rounds past two,
    reviewer misses, holds, and rollbacks. Without the CLI, read the map body,
    the comments of the map and each ticket, and the review ledgers and the
    rollout log of the stack PRs. For a single PR, read its review ledger, its

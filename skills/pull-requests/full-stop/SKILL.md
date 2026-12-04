@@ -39,6 +39,12 @@ secret only per **Late puts** there. Once each PR exists, run
 one cannot be produced, ask about that gap in a question that names the PR,
 and record the answer with `--keep-owed`, per `PROOF.md` of `qa-swarm`.
 
+## Review level
+
+Review the PR at its review level, from `hedge proof level` before the first
+read, as the user's PR workflow and the **Rounds** of `qa-swarm` say. At
+level low, the review ends after the panel and one final read of its fixes.
+
 ## No merging
 
 You may commit, push, rebase, fix conflicts, and use `--force-with-lease` on
@@ -93,9 +99,9 @@ name the gate; it adds to the merge gate above and never replaces it.
 
 Ready is a check, not a claim. When the `hedge` CLI is available, the gate
 passes only when `hedge proof gate` exits 0 on the final head. That needs a
-finished panel round on the PR (`hedge proof review --lens ...`, as
-`qa-swarm` runs it), with the head covered by that panel or by a final read
-after it. A single-reviewer round does not count. After each
+finished panel round of the PR's review level (`hedge proof review` without
+`--single`, as `qa-swarm` runs it), with the head covered by that panel or by
+a final read after it. A `--single` round does not count. After each
 `hedge proof gate` on a new head, run `hedge proof receipt` as
 `pr-description` says under Proof. Ready also needs a receipt run on the
 final head that exits 0 and prints `receipt current` or `receipt written`,

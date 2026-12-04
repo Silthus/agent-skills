@@ -25,7 +25,8 @@ instructions already answer.
 
 - **All work**: the `impact` **Start** verdict line; the proof plan, with
   each proof the user names; the tier forecast (**Tier** of the merge-risk block, per `pr-description`); the
-  mode and merge route; the StampHog forecast, when the user's agent
+  review level of each PR (**Levels** in `PANEL.md` of `qa-swarm`), recommended as high for a critical tier
+  forecast, else medium, or low for a PR you expect `merge-risk` to grade low; the mode and merge route; the StampHog forecast, when the user's agent
   instructions name an approval bot.
 - **Mode**: **full send** once the gate passes, or **proof first**: the lane
   comes back once with the proof before the merge decision. Recommend full
@@ -80,6 +81,7 @@ decisions: ask each as its own question, not as an intake item.
 ## Intake
 - Proof plan: <proofs, and each proof the user named>
 - Tier forecast: <critical (letters) or non-critical>
+- Review level: <low, medium, or high, one per PR when they differ>; <why>
 - Mode: <full send or proof first>; merge route: <merge queue, merge word, conductor, or grant>
 - StampHog forecast: <likely approve, or likely refuse and why, or none>
 - Flag key: <key>

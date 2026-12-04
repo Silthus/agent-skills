@@ -194,20 +194,21 @@ files, with `git diff`.
   Decision row to the PR body with the count, the estimate, and the lines the
   kept hunks cite.
 
-## Tiers
+## Levels
 
-Round one runs the lenses of the PR's tier. With the `hedge` CLI, the CLI picks
-the tier from the merge-risk grade and the authored production lines, the
-lines outside tests, docs, lockfiles, and generated files. Without it, pick the
-tier by the same rule and name it in the ledger.
+Round one runs the lenses of the PR's review level. With the `hedge` CLI,
+`hedge proof level` prints the level, and `hedge proof review --help` has each
+level's budget and stop. Without it, derive the level and name it in the
+ledger: high when the merge-risk grade is high or the Tier is critical, low
+when the grade is low or none and the Tier is non-critical, else medium.
 
-| Tier | When | Round one | Budget |
-| --- | --- | --- | --- |
-| Read | Grade low or no grade, and under 50 authored lines, test-only and docs-only included | One combined Correctness and Risk lens on the Review lane | 2 |
-| Pair | Any other grade but high, or a grade you cannot read | Correctness and Risk on the Review lane, Fresh eyes on the Fresh-eyes lane | 3 |
-| Panel | Grade high | Fresh eyes, Correctness, Risk, Design, and Anti-Overengineering | 3 |
+| Level | Round one | Budget |
+| --- | --- | --- |
+| low | One combined Correctness and Risk lens on the Review lane | 2 reads: the panel and one final read of its fixes |
+| medium | Correctness and Risk on the Review lane, Fresh eyes on the Fresh-eyes lane | `pull-requests.reviewCeiling` reads (3), then at most 3 more: covered by a level the user set, or on an `--agent` reason; past those, only the user's `--override` |
+| high | Fresh eyes, Correctness, Risk, Design, Anti-Overengineering, and Security | none: done at the first read with no blocker or major the PR introduced |
 
-Every tier adds Security, UI, Systems, and Team when their triggers hold.
+Every level adds Security, UI, Systems, and Team when their triggers hold.
 Sweep runs only when the user asks for it.
 
 ## Lenses
