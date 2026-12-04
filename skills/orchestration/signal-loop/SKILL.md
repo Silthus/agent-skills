@@ -54,4 +54,4 @@ The run is done when every collected signal has a status, every kept signal has 
 
 ## Learn
 
-The `quality-loop` ritual covers this loop. It grades this loop's PRs, reads each fix's 14-day retro, reports the `needs decision` signals to the user, and sends the week's misses to the Inbox's makers, as `quality-loop/references/learn.md` says.
+The `quality-loop` ritual covers this loop. It grades this loop's PRs, reads each fix's 14-day impact reading, reports the `needs decision` signals to the user, and sends the week's misses to the Inbox's makers, as `quality-loop/references/learn.md` says.
