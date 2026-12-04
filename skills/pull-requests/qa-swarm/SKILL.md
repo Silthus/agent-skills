@@ -154,14 +154,19 @@ A round works on one HEAD. Run its steps in order.
    Without the CLI, write the round number, scope, and HEAD to the ledger,
    dispatch the panel per the Lanes of [`PANEL.md`](PANEL.md), mark the round
    finished after the panel, and count the rounds from the ledger on resume.
-   The level sets the **budget**: every read counts, panels and final reads,
-   clean reads too. When `hedge proof review` refuses a read, do what the
-   refusal prints. Where the thread's mode lets you decide, run the read with
-   `--agent "<reason>"` when the level allows one and it is worth it.
-   Otherwise revert the fix behind each open blocker or major, or list it
-   under `## Known issues` in the PR body and answer it `known`. An open
-   blocker holds the merge. Without the CLI, keep the level's budget in the
-   ledger.
+   The level sets the base **budget** (3 reads at low, 4 at medium, 5 at high):
+   every read counts, panels and final reads, clean reads too. When
+   `hedge proof review` refuses a read, do what the refusal prints. Past the
+   base budget, in mode auto or full, `--agent "<reason>"` runs up to 2 narrow
+   `--scope final` reads (for fixes from a review bot, StampHog, the judge, or
+   a proof failure) and never another full or fixes panel; three failing final
+   reads in a row trigger the scope-cut brake. In mode supervised or auto, the
+   user's `--override` runs a read past the ceiling. Otherwise list each
+   non-blocking major under `## Known issues` in the PR body and answer it
+   `known`; an open blocker still holds the merge. Never close and recreate a
+   PR or split a small fix into a stack to reset a spent read budget: recreate
+   or split only when the design itself changes. Without the CLI, keep the
+   level's budget in the ledger.
    While the panel runs,
    wait at most 15 minutes until the review bots of the repo's recent PRs have
    reviewed HEAD and the **gating checks** on HEAD have finished. Record a bot
@@ -176,8 +181,10 @@ A round works on one HEAD. Run its steps in order.
    item per finding in the findings' order, as [`PROOF.md`](PROOF.md) says:
    `1. fixed in <sha>: <how>`, `2. rejected: <why>`. Blockers, majors,
    findings without a severity, and `TESTS` items need an answer; minors and
-   nits are noted and need none, and fixing them triggers no new read. The
-   gate's judge checks each answer against HEAD.
+   nits are noted and need none. When round one returns zero blockers, zero
+   majors, and zero `TESTS` items, leave minor and nit findings unfixed and go
+   straight to proof refresh and `hedge proof gate` rather than spending a read
+   on optional polish. The gate's judge checks each answer against HEAD.
 3. **Fix** every Fix and Call item. Fix a bug red first with the `tdd` skill:
    a test that fails on the bug, then the fix. Close the sibling sites a
    finding names in the same commit. Run the lane gate, verify the behavior
@@ -188,9 +195,10 @@ A round works on one HEAD. Run its steps in order.
 The round is clean when it produced no Fix or Call item. A clean first round
 ends the rounds.
 
-At level low, the fixes of round one get one final read, and no read runs
-after it. At medium and high, after a first round with fixes, run round two
-on the new HEAD. It is narrow:
+At level low, fixes after round one get narrow final reads within the level's
+budget (3 base reads, plus up to 2 `--scope final` reads with `--agent`). At
+medium and high, after a first round with fixes, run round two on the new HEAD.
+It is narrow:
 its panel runs only the lenses whose findings you fixed, plus Systems when its
 trigger in [`PANEL.md`](PANEL.md) holds, and their briefs carry the fix diff,
 `git diff <round 1 head>...HEAD`, in place of the full diff. When every fix

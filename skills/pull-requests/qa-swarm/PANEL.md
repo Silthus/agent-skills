@@ -139,9 +139,12 @@ when the grade is low or none and the Tier is non-critical, else medium.
 
 | Level | Round one | Budget |
 | --- | --- | --- |
-| low | One combined Correctness and Risk lens on the Review lane | 2 reads: the panel and one final read of its fixes |
-| medium | Correctness and Risk on the Review lane, Fresh eyes on the Fresh-eyes lane | `pull-requests.reviewCeiling` reads (3), then at most 3 more: covered by a level the user set, or on an `--agent` reason; past those, only the user's `--override` |
-| high | Fresh eyes, Correctness, Risk, Design, Anti-Overengineering, and Security | none: done at the first read with no blocker or major the PR introduced |
+| low | One combined Correctness and Risk lens on the Review lane | 3 base reads (panel and up to 2 final reads), plus up to 2 narrow `--scope final` reads with `--agent` in mode auto/full (hard agent ceiling 5); the user's `--override` runs past it in mode supervised/auto |
+| medium | Correctness and Risk on the Review lane, Fresh eyes on the Fresh-eyes lane | 4 base reads, plus up to 2 narrow `--scope final` reads with `--agent` in mode auto/full (hard agent ceiling 6); the user's `--override` runs past it in mode supervised/auto |
+| high | Fresh eyes, Correctness, Risk, Design, Anti-Overengineering, and Security | 5 base reads, plus up to 2 narrow `--scope final` reads with `--agent` in mode auto/full (hard agent ceiling 7), or done at the first read with no blocker or major the PR introduced; the user's `--override` runs past it in mode supervised/auto |
+
+Three final reads in a row that each find a production blocker or major the PR
+introduced trigger the scope-cut brake before another non-override read runs.
 
 Every level adds Security, UI, Systems, and Team when their triggers hold.
 Sweep runs only when the user asks for it.

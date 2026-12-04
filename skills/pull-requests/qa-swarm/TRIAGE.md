@@ -6,7 +6,9 @@ these rules.
 
 Only blocker and major findings, and findings without a severity, need an
 answer. A minor or a nit is noted: it needs no response, no fix, and no new
-read. Make the smallest change that closes each blocker and major. Be careful
+read. When round one returns zero blockers, zero majors, and zero `TESTS`
+items, leave minor and nit items unfixed and go straight to `hedge proof gate`.
+Make the smallest change that closes each blocker and major. Be careful
 of scope creep and don't be scared to push back.
 
 A `TESTS:` block names tests that break the outside-in test rule. Its items
@@ -16,10 +18,11 @@ or deletes only test files, so the quiet-commit carry keeps the review and no
 new read runs.
 
 An answer `known` needs an item under `## Known issues` in the PR body,
-`- <blocker|major>: <file:line> <finding>`, with the finding's own file:line;
-the gate holds a `known` answer no item names. A blocker or major that the
-last read found in the fixes since the panel is a fix's regression: revert
-that fix, never list it.
+`- major: <file:line> <finding>`, with the finding's own file:line;
+the gate holds a `known` answer no item names, and an open blocker always holds
+the merge. Once the base review budget is spent, list non-blocking majors under
+`## Known issues` (or use a narrow `--scope final --agent` read to verify a
+fix) instead of reverting fixes blindly or closing and recreating the PR.
 
 ## Verify
 

@@ -134,9 +134,11 @@ receipt names HEAD.
 Record a `range-diff` check with `review-start` and `review-finish` in the
 same phase. Without the CLI, record both in the ledger. Each final read
 counts toward the PR's review level, as in `qa-swarm`. When
-`hedge proof review` refuses one, do what it prints: revert the fix or list
-its finding under `## Known issues`, or ask the question it prints where the
-thread's mode keeps that decision for the user.
+`hedge proof review` refuses one, do what it prints: run a narrow
+`--scope final --agent "<reason>"` read when post-stage delta reads remain in
+mode auto or full, ask the user's `--override` card where needed, or list a
+non-blocking major under `## Known issues` instead of reverting blindly or
+closing and recreating the PR.
 
 ## Progress
 
