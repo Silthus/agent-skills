@@ -89,6 +89,8 @@ Some skills need a value that is personal to you, such as your Slack channels or
 
 Some steps say "when the `fleet` CLI is available". Fleet is my private machine setup. Without it, those steps use their documented fallback.
 
+With the `hedge` CLI, `qa-swarm` needs a Hedge engine that has PostHog/hedge#505, which owns the panel's brief and lenses. On an older engine, `hedge proof review` stops with "PANEL.md lacks the Brief" before any reviewer starts. Run `hedge update`, or keep agent-skills on a version from before this change.
+
 ## Develop
 
 Skills live in `skills/<theme>/<skill>/`, and each needs a `SKILL.md` whose `name` matches its directory. A skill refers to a skill in another theme by name, never by a relative link, because plugin installs copy one theme at a time. A new theme also needs an entry in [`.claude-plugin/marketplace.json`](.claude-plugin/marketplace.json).
