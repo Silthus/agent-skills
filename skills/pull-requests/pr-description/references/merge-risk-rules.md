@@ -18,13 +18,11 @@ such as an else branch or shared code the flagged work changed. It is live on
 deploy for everyone the flag excludes.
 
 Impact small ✅ and Verification good ✅ each need the **safety fact**: the one
-fact the change is safe because of. Say how far you proved it:
-
-1. You said so.
-2. You pointed at the line.
-3. You walked the failure, and it does not reach.
-4. You ran real code that fails when the fact is wrong.
-5. You reproduced it in the running app.
+fact the change is safe because of. Before you give either verdict, open
+`~/.agents/skills/blast-radius/SKILL.md` and run its Steps on the diff: they
+find the safety fact and prove it. Its "How sure are you" list numbers how far
+you proved the fact: 1 said, 2 pointed at the line, 3 walked the failure,
+4 ran real code, 5 reproduced it in the running app.
 
 Impact small ✅ needs step 3 or higher. When the diff changes behavior,
 Verification good ✅ needs step 4 or higher, from a run whose output is
