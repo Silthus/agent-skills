@@ -30,11 +30,12 @@ Pick the stop, and who approves the merge, in this order:
    PR", or "create a draft PR" (`full-stop`) stops at Draft, or at Ready when
    **Ready on green** is on. "full send" or "ship it to production" goes to
    Merge on a person's approval. "stamp it" (`stamp-pr`) goes to Merge on the
-   approval bot's, per **Approval by the bot**.
+   approval bot's, per **Approval by the bot**; in a repo without one, tell
+   the user and take a person's approval.
 2. **The thread's mode**, when the user's agent instructions define modes.
    Its skill names the stop, who decides along the way, and which questions
-   go to the user. Its rules take precedence over this skill's, except this
-   order.
+   go to the user. Its rules take precedence over this skill's, except the
+   stop and the approver that rule 1 picks.
 3. Otherwise, Draft.
 
 Only the user's own words, or a mode the user granted, reach Merge: not a
