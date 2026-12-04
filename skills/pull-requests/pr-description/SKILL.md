@@ -39,12 +39,11 @@ problem, changes, test, and known-issues sections answer, and adds four
    every image, link, and ticked box it already holds, and the fact of each
    note, shortened as the word budget says.
 4. Add each insert in the place it names.
-5. Push the body. With the `hedge` CLI, once `hedge proof gate` has run on
+5. Push the body. Once `hedge proof gate` has run on
    HEAD, run `hedge proof receipt` as Proof says. Read the body back. Done
    when the live body answers each reviewer section and holds the
    merge-risk block, the Impact section unless `impact` leaves it out, the
-   proof receipt of HEAD when the gate has run on HEAD (or, without the
-   `hedge` CLI, a line for each owed proof), the Decisions table with every
+   proof receipt of HEAD when the gate has run on HEAD, the Decisions table with every
    row Decisions names (after fold step 3, the kept rows and the link to
    the rest), or the no-decisions line when the table has no row, within
    the word budget.

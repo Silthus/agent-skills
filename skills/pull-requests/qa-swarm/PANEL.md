@@ -27,9 +27,10 @@ picks the family. Pass the repo knowledge of a lens with
 `hedge proof review` casts each lens, runs Sweep last with the other
 lenses' findings, and applies the lane failure rules in its `--help`. When a
 lens stops on spent quota, rerun it with `:same` or
-`:other` to move it to the family that is up, keep that suffix on the lens in
-every later panel round while the outage lasts, and report the outage
-as a gap.
+`:other` to move it to the family that is up. While the outage lasts, give
+every lens of every later panel round that would run on the out family the
+same suffix, a lens added in that round too, and report the outage as a
+gap.
 
 ## Repo knowledge
 
