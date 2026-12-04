@@ -28,7 +28,7 @@ picks the family. Pass the repo knowledge of a lens with
 lenses' findings, and applies the lane failure rules in its `--help`. When a
 lens stops on spent quota, rerun it with `:same` or
 `:other` to move it to the family that is up, keep that suffix on the lens in
-every later round of the swarm while the outage lasts, and report the outage
+every later panel round while the outage lasts, and report the outage
 as a gap.
 
 ## Repo knowledge
@@ -60,10 +60,11 @@ it. Cast it on the Review lane and
 give it the brief above for the branch diff against the base: fill each
 `<placeholder>` yourself, with no Context block, and write it to a file next
 to the ledger. Start the reviewer read-only. From Claude Code, use one
-foreground `Agent` with `codex:codex-rescue`, which only forwards its prompt,
-so give it the path: `--fresh --wait Read-only review. Read <brief file> and
-follow it.` From Codex, run
-`claude -p --model <review model> --allowedTools "Read,Grep,Glob" < <brief file>`
+foreground `Agent` with `codex:codex-rescue` when the Codex plugin provides it,
+which only forwards its prompt, so give it the path: `--fresh --wait
+Read-only review. Read <brief file> and follow it.` Without the plugin, use one
+foreground `Agent` with the review model. From Codex, run
+`claude -p --model <review model> --tools "Read,Grep,Glob" < <brief file>`
 from the repo root. Triage each finding per [`TRIAGE.md`](TRIAGE.md), fix the Fix and Call
 items, and keep the findings in a ledger file outside the repository. When
 the PR opens, copy them into its ledger, so the first review sees them as
