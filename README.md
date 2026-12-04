@@ -14,7 +14,7 @@ Each skill that calls another skill lists it in `metadata.requires` in its `SKIL
 | Theme | Skills |
 | --- | --- |
 | [Orchestration](skills/orchestration/README.md) | `build`, `t3-kickoff`, `impact`, `usage-brief`, `lessons` |
-| [Pull requests](skills/pull-requests/README.md) | `pr-description`, `merge-risk`, `qa-swarm`, `full-stop`, `full-send`, `stamp-pr`, `babysit-pr`, `rollout`, `modernize-pr`, `leaving-pr-comments`, `review-pr`, `review-pr-setup`, `audit-prs`, `slack-pr-update` |
+| [Pull requests](skills/pull-requests/README.md) | `pr-description`, `merge-risk`, `qa-swarm`, `draft-pr`, `ship-it`, `stamp-pr`, `babysit-pr`, `rollout`, `modernize-pr`, `leaving-pr-comments`, `review-pr`, `review-pr-setup`, `audit-prs`, `slack-pr-update` |
 | [Communication](skills/communication/README.md) | `explain-diff`, `explainer`, `share-plan`, `share-preview`, `writing-voice`, `writing-runbooks`, `responding-to-alerts`, `incident` |
 
 Each theme README says what a skill does and what it needs.
@@ -104,4 +104,4 @@ Commit messages follow [Conventional Commits](https://www.conventionalcommits.or
 
 ## License
 
-[MIT](LICENSE). `pr-description` is based on Matt Pocock's `pr` skill, also MIT. `full-send`, `full-stop`, `babysit-pr`, and `modernize-pr` are based on Theo Browne's [tstack](https://github.com/t3dotgg/tstack) skills, MIT, Copyright (c) 2026 Theo Browne. Their credits are in their front matter.
+[MIT](LICENSE). `pr-description` is based on Matt Pocock's `pr` skill, also MIT. `ship-it` (his `full-send`), `draft-pr` (his `full-stop`), `babysit-pr`, and `modernize-pr` are based on Theo Browne's [tstack](https://github.com/t3dotgg/tstack) skills, MIT, Copyright (c) 2026 Theo Browne. Their credits are in their front matter.

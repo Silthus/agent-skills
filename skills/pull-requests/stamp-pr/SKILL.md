@@ -5,8 +5,9 @@ description: Trigger this if the user says 'stamp it'.
 
 # Stamp PR
 
-"stamp it" is the user's merge word for the named PR, with the repo's
-approval bot in place of a teammate's review. Run the delivery path in
-[full-send](../full-send/SKILL.md) to its **Merge** stop, approved per its
-**Approval by the bot**. The word grants everything that path grants at
-Merge.
+"stamp it" asks the repo's approval bot to stamp the named PR, in place of a
+teammate's review. It does not decide the merge. Run the delivery path in
+[ship-it](../ship-it/SKILL.md) as its **Stops** say for "stamp it": to at
+least its **Ready** stop with the bot asked per its **Approval by the bot**,
+and to **Merge** only when "ship it" comes with it or the thread's mode
+merges. "stamp it, ship it" stamps and ships.

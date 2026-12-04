@@ -3,7 +3,7 @@ name: rollout
 description: >-
   Merge a PR whose merge gate passed, watch its deploy, and roll its feature
   flags out in stages while you watch production. Use when the user says to
-  roll out a PR, when full-send or stamp-pr reaches the merge, or to watch a
+  roll out a PR, when ship-it reaches its Merge stop, or to watch a
   merged PR after its deploy.
 ---
 
@@ -13,14 +13,14 @@ You own the change from the merge until it runs for every user, or until a
 rollback hands it back to the user. Each stage waits for a clean check, not
 only for the clock.
 
-Merge only under a clear grant: `full-send`, `stamp-pr`, or the user's own
+Merge only under a clear grant: `ship-it` at its Merge stop, or the user's own
 words asking to roll out or merge this PR, such as "babysit and roll out the
 PR". When the user's agent instructions require an exact merge question
 before a direct merge (`gh pr merge`, the REST API, or an MCP or app merge
 tool), a typed word is not enough: ask that question and record the answer as
 they say before the merge; the word only makes you ask it. Without a grant,
 start at Deploy on a PR that is already merged, or stop. On a
-PR that is not ready, babysit it with `babysit-pr` until full-send's merge gate
+PR that is not ready, babysit it with `babysit-pr` until ship-it's merge gate
 passes. If it is a draft, or only approval remains and no grant covers marking
 it ready, stop and report what remains.
 
@@ -48,7 +48,7 @@ apply **Deploy order** below by hand.
 
 Right before the merge or queue entry, read the PR's comments and reviews
 once more. A **person's comment** the user has not answered holds it, per
-full-send's merge gate, even under a merge grant with every check green: ask
+ship-it's merge gate, even under a merge grant with every check green: ask
 the user first. For a stack, check every layer.
 
 Merge with the method the repo uses. Check the allowed methods and recent
@@ -69,7 +69,7 @@ triage it and queue the PR once more. Never use `--admin` or other bypasses.
 ### Merge a stack as one
 
 Merge approved layers with one queue entry, not one per layer. A layer is
-approved by a teammate's review or, under `stamp-pr`, a stamp. Post one bare
+approved by a teammate's review or, when the bot approves the merge, a stamp. Post one bare
 `/trunk merge` comment on the top approved layer. The queue collapses the
 layers below it and tests and merges them as one, which is much faster than
 queuing each layer in turn. Do not queue a layer while a layer below it
@@ -104,7 +104,7 @@ or not.
 In a stack, merge the layer that adds it, follow it to its production deploy,
 and only then merge the layer that reads what it adds. Never merge both in one
 go or one queue run. A layer that mixes a migration with a reader in another deploy
-unit goes back to the author to split, per full-send step 1. Never merge it.
+unit goes back to the author to split, per ship-it step 1. Never merge it.
 The user's agent instructions name the repo's deploy units.
 
 ## Flags
@@ -288,10 +288,10 @@ The user gets a finding with the evidence and a way out already prepared:
 2. Cite the triage bot's investigations of alerts in the window and the
    debug tool's findings.
 3. Start the fix in a new top-level thread from the default branch, in
-   `full-stop`, with the evidence and a link to this thread.
+   `draft-pr`, with the evidence and a link to this thread.
 4. Prepare the revert: a `git revert` of the merge commit on its own branch,
    and the revert PR's body. Open it only when the user says so.
-5. Ask with the question tool, per full-send's "Asking the user": the
+5. Ask with the question tool, per ship-it's "Asking the user": the
    notebook, the fix thread, the revert branch, and the options, with your
    recommendation first.
 
@@ -310,7 +310,7 @@ Done, or once the user decides the rollback.
    of `qa-swarm`. Exit 1 names a missing proof,
    an unreviewed head, CI not green on the head, or a failed judge: fix a
    missing proof, and record an unreviewed head on a merged PR as a gap.
-2. At Done, schedule a check two weeks after 100% that starts a `full-stop`
+2. At Done, schedule a check two weeks after 100% that starts a `draft-pr`
    thread to remove the flag from the code. When a merged PR removes a flag
    from the code, delete the flag at that PR's Done.
 3. Record a gap with `hedge proof gap ... --kind post-deploy-watch --reason

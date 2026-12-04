@@ -27,7 +27,7 @@ A preparation, review, or harvest worker without a ticket gets a short prompt of
 - Every claim is an artifact linked from the ticket: for a behavior change, the test failing before the change and the same test passing after it; the repository's gate green on the pull request head; for a browser UI change, the `ui-walk` proof of the `qa-swarm` skill. An artifact you cannot produce is a park.
 - Run every gate unpiped and read its exit code before you push.
 - Before a production action that fans out and cannot be undone, give the job a kill switch it checks before each unit, run it on one unit, and park.
-- Never merge, and hold no pull request watch. Open each pull request as a draft with `full-stop`, link it to the ticket, and hand over with the last line `PR <url>, head <full sha>, <state>` for each one. The thread that started you watches the pull request and wakes you.
+- Never merge, and hold no pull request watch. Open each pull request as a draft with `draft-pr`, link it to the ticket, and hand over with the last line `PR <url>, head <full sha>, <state>` for each one. The thread that started you watches the pull request and wakes you.
 - When **Done when** holds, post a resolution comment with your decision lines and links, and close the ticket. An `implement` ticket closes after its last merge and rollout. A `prototype` ticket stays open: the thread that started you closes it when the human accepts it.
 - Record each thing that did not work as a ❌ line in your ticket comments, per the `lessons` skill.
 - Wait for an event, never poll, and leave nothing running when your turn ends.

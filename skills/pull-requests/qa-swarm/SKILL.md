@@ -78,7 +78,7 @@ Fetch the base branch, then write down:
 - **Danger areas**: the hunks in the danger areas of the merge-risk rules in
   `pr-description`.
 - **Split**: the PR is one slice, cut before the build by step 1 of
-  `full-send` or by the map's stack ticket. A PR with mixed concerns or more
+  `ship-it` or by the map's stack ticket. A PR with mixed concerns or more
   than about 400 changed production lines, or a migration together with a
   reader in another deploy unit, goes to the user with a proposed
   split before the first round; do not restack it yourself. In a stack, run
@@ -270,5 +270,5 @@ Report to the user, then stop:
 
 When the user's agent instructions ask for a Slack message at the end of a
 PR, end with it, formatted by the `slack-pr-update` skill. When the user asks
-you to babysit the PR, the `babysit-pr` skill takes over; for "full send" or
+you to babysit the PR, the `babysit-pr` skill takes over; for "ship it" or
 "stamp it", that skill does.
