@@ -6,6 +6,7 @@ description: >-
   Review perspective. Use when asked for a review lens, persona, or
   perspective for a teammate, or to refresh one.
 metadata:
+  requires: grilling
   credits:
     - skill: paul-reviewer
       author: Paul D'Ambra

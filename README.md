@@ -7,6 +7,8 @@ The other skills take the pull requests from there to merged, and help me share 
 
 The skills build on [Matt Pocock's skills](https://github.com/mattpocock/skills), which you install separately and unchanged.
 
+Each skill that calls another skill lists it in `metadata.requires` in its `SKILL.md`, as a space-separated string of skill names. [Hedge](https://github.com/PostHog/hedge) reads that list and links the skills it names from your skill sources.
+
 ## Skills
 
 | Theme | Skills |

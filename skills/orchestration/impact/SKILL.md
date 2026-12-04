@@ -1,6 +1,8 @@
 ---
 name: impact
 description: Decide whether new work starts now or parks, decide whether a fix or performance change is worth its code, push back on work that pays into no goal, and link work to the metric that shows, after deploy, whether it worked. Use before you start a map, feature, prototype, research toward code, fix, or side fix, when the user voices an idea mid-task, when you open a PR, or when the user asks what a piece of work is worth.
+metadata:
+  requires: grilling
 ---
 
 # Impact

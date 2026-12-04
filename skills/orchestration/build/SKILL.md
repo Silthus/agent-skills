@@ -1,6 +1,8 @@
 ---
 name: build
 description: Size and run new work that changes code, docs, or config, from a one-line fix to a project of many pull requests, in the one thread the human talks to. Use at the start of every task that builds, fixes, or changes something, when running work outgrows its size, and when asked to conduct a map or take one over.
+metadata:
+  requires: wayfinder research prototype grilling
 ---
 
 # Build

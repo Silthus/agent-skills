@@ -1,6 +1,8 @@
 ---
 name: quality-loop
 description: Coordinate the quality loop, which improves one area of a codebase through small, self-proving PRs (tests first, then pruning, refactoring, and deeper modules), one lane per PR. Use when a scheduled task starts a quality-loop run, when a quality-loop lane ends, or when the user asks to start, tune, or report on the loop.
+metadata:
+  requires: codebase-design improve-codebase-architecture
 ---
 
 # Quality loop

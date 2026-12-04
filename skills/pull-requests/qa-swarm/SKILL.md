@@ -6,6 +6,7 @@ description: >-
   when the diff touches a merge-risk danger area, or before a spec is
   published.
 metadata:
+  requires: code-review tdd
   credits:
     - skill: qa-swarm and review-triage
       author: Paul D'Ambra

@@ -1,6 +1,8 @@
 ---
 name: t3-kickoff
 description: Start, watch, archive, or delete T3 Code threads from the command line, and move the current work to another machine as a new T3 thread. Use when asked to spawn, kick off, or hand work to a separate T3 thread or session, to wait for a T3 thread's turn to end, to archive or delete a T3 thread, or to hand off or move the current work to another machine, such as "hand this off to box 1".
+metadata:
+  requires: handoff
 ---
 
 # T3 kickoff
