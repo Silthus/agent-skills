@@ -5,7 +5,7 @@ The core is [`build`](skills/orchestration/build/SKILL.md).
 It takes a request of any size to reviewed pull requests in one thread: it sizes the work, shapes it with you in conversation, and builds a large change as a map with one agent per ticket.
 The other skills take the pull requests from there to merged, and help me share and explain the work.
 
-The skills build on [Matt Pocock's skills](https://github.com/mattpocock/skills), which you install separately and unchanged. The merge-risk rules in `pr-description` call `blast-radius` from poteto's pstack: install [its skill folder](https://github.com/cursor/plugins/tree/main/pstack/skills/blast-radius) beside these skills. Without it, the rules grade with their step key.
+The skills build on [Matt Pocock's skills](https://github.com/mattpocock/skills), which you install separately and unchanged. The merge-risk rules in `pr-description` call `blast-radius` from poteto's [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 
 Each skill that calls another skill lists it in `metadata.requires` in its `SKILL.md`, as a space-separated string of skill names. [Hedge](https://github.com/PostHog/hedge) reads that list and links the skills it names from your skill sources.
 
