@@ -15,8 +15,9 @@ metadata:
 # Draft PR
 
 "draft PR" and "create a draft PR" are the user's stop words for the named
-PR. Run the delivery path in [ship-it](../ship-it/SKILL.md) to its **Draft**
-stop, or to its **Ready** stop when **Ready on green** is on. Never merge it.
+PR. Run the delivery path in [ship-it](../ship-it/SKILL.md) to the stop its
+**Stops** pick: **Draft**, or **Ready** when **Ready on green** is on or
+"stamp it" comes with the word. Never merge it.
 The word, or the user's agent instructions making draft PR the default,
 grants the work and the testing of that path without a separate "ship it",
 even where a project file says to ask first.

@@ -35,7 +35,8 @@ Pick the stop, and who approves the merge, in this order:
    it, which keeps it unmerged at Ready, else from the mode, else not:
    "stamp it, ship it" goes to Merge on the bot's approval. In a repo
    without an approval bot, "stamp it" tells the user there is none and
-   leaves a draft a draft, and a merge takes a person's approval.
+   changes nothing else: the stop comes from the other words, else the mode,
+   else Draft, and a merge takes a person's approval.
 2. **The thread's mode**, when the user's agent instructions define modes.
    Its skill names the stop, who decides along the way, and which questions
    go to the user. Its rules take precedence over this skill's, except the
@@ -141,9 +142,8 @@ Stay active until the stop: a turn that ends while checks, bots, or
 reviewers are pending stops the work, because nobody prompts you again. Wait
 with the watcher from `babysit-pr` (`watch_pull_request` in T3 Code), and
 keep it until the PR merges or closes, also when you stop before the merge.
-When you learn that the PR merged after a Draft or Ready stop, by the
-user's hand or a merge card, run `rollout` from its Deploy step on the
-merged PR, whatever the mode. Its feature flags change only
+When you learn that the PR merged after a Draft or Ready stop, by anyone,
+run `rollout` from its Deploy step on the merged PR, whatever the mode. Its feature flags change only
 under a rollout grant, such as a merge card's "Merge"; else watch the deploy
 and report the flags as they stand. After the merge, send the
 step 8 report with the rollout state and the next check, and settle between
@@ -286,7 +286,8 @@ stamped, green, and safe to deploy without the layers above.
 
 At the Draft or Ready stop, fetch the target branch and check the live PR's
 head, base, checks, reviews, and mergeability: open, at its stop, and not set
-to merge without the user. If someone else merged it, report that instead.
+to merge without the user. If someone else merged it, report that instead, and watch its deploy as
+**Steps** says after the merge.
 When the gate cannot pass, explain what blocks it, what you tried, and what
 is needed, and ask per **Asking the user**.
 

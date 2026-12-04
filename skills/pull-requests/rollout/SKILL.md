@@ -19,7 +19,8 @@ PR". When the user's agent instructions require an exact merge question
 before a direct merge (`gh pr merge`, the REST API, or an MCP or app merge
 tool), a typed word is not enough: ask that question and record the answer as
 they say before the merge; the word only makes you ask it. Without a grant,
-start at Deploy on a PR that is already merged, or stop. On a
+start at Deploy on a PR that is already merged, or stop. That watch changes no
+flag: it watches the deploy and its checks only. On a
 PR that is not ready, babysit it with `babysit-pr` until ship-it's merge gate
 passes. If it is a draft, or only approval remains and no grant covers marking
 it ready, stop and report what remains.
@@ -269,7 +270,9 @@ could not run again on its retry an hour later, or a flag that waits on the
 user's word to advance.
 
 The woken turn may not read this skill, so each check's prompt names it and
-carries the rule: the PR, the flag, the stage, the check to run, and "Run the
+carries the rule: the PR, the flag, the stage, the check to run, whether a
+grant covers flag changes ("watch only, change no flag" when none does), and
+"Run the
 `rollout` Check. With nothing for the user and no question pending: record the
 check, schedule the next one, settle this thread, and end with the stage and
 the next check. Otherwise ask with the question tool."
