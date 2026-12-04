@@ -59,10 +59,7 @@ Before a PR opens, one reviewer reads the branch with the Design and
 Anti-Overengineering lenses, so the design is settled before a person reads
 it. Cast it on the Review lane and
 give it the brief above for the branch diff against the base: fill each
-`<placeholder>` yourself, with no Context block, and write it to a file next
-to the ledger. Start one read-only reviewer on the review row of the model
-table. When the runtime cannot reach that model, run the pass on the
-strongest model you have and report the substitution as a gap. Triage each finding per [`TRIAGE.md`](TRIAGE.md), fix the Fix and Call
+`<placeholder>` yourself, with no Context block. Triage each finding per [`TRIAGE.md`](TRIAGE.md), fix the Fix and Call
 items, and keep the findings in a ledger file outside the repository. When
 the PR opens, copy them into its ledger, so the first review sees them as
 settled. The pass runs once, before and outside the round count and
