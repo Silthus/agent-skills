@@ -31,10 +31,11 @@ Pick the stop, and who approves the merge, in this order:
    green** is on. "ship it" goes to Merge on a person's approval. "stamp it"
    (`stamp-pr`) only asks the approval bot for its stamp: the PR goes at
    least to Ready, and the bot is the approver if it merges. Whether it
-   merges comes from "ship it" or "draft PR" said with it, else from the
-   mode, else not: "stamp it, ship it" goes to Merge on the bot's approval.
-   In a repo without an approval bot, "stamp it" tells the user there is
-   none, and a merge takes a person's approval.
+   merges comes from "ship it" said with it, else from "draft PR" said with
+   it, which keeps it unmerged at Ready, else from the mode, else not:
+   "stamp it, ship it" goes to Merge on the bot's approval. In a repo
+   without an approval bot, "stamp it" tells the user there is none and
+   leaves a draft a draft, and a merge takes a person's approval.
 2. **The thread's mode**, when the user's agent instructions define modes.
    Its skill names the stop, who decides along the way, and which questions
    go to the user. Its rules take precedence over this skill's, except the
@@ -123,7 +124,8 @@ to 5 run at every stop.
    for each fix before you push it. Proof and review must cover the final
    diff. At the Draft stop, hand off per **Handoff**.
 6. **Mark it ready** once the **Ready gate** passes when **Ready on green**
-   is on, at any stop; else, at Merge or after "stamp it", once step 5 holds. Request no reviewers; the repo
+   is on, at any stop; else, once step 5 holds, at Merge or after "stamp it"
+   in a repo with an approval bot. Request no reviewers; the repo
    assigns them. Babysit it until every check and bot review that runs only
    on ready PRs has finished on the head, each failure is fixed, and each new
    finding is fixed or answered and resolved. When the repo has an approval
@@ -139,9 +141,9 @@ Stay active until the stop: a turn that ends while checks, bots, or
 reviewers are pending stops the work, because nobody prompts you again. Wait
 with the watcher from `babysit-pr` (`watch_pull_request` in T3 Code), and
 keep it until the PR merges or closes, also when you stop before the merge.
-Every merge gets its deploy watched, whatever the stop or mode. When the PR
-merges after a Draft or Ready stop, by the user's hand or a merge card, run
-`rollout` from its Deploy step on the merged PR. Its feature flags change only
+When you learn that the PR merged after a Draft or Ready stop, by the
+user's hand or a merge card, run `rollout` from its Deploy step on the
+merged PR, whatever the mode. Its feature flags change only
 under a rollout grant, such as a merge card's "Merge"; else watch the deploy
 and report the flags as they stand. After the merge, send the
 step 8 report with the rollout state and the next check, and settle between
