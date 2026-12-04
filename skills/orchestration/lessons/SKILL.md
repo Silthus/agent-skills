@@ -87,9 +87,9 @@ start, so you read what other machines wrote.
 
 1. **Collect.** With the `hedge` CLI (on `PATH` or at `~/.local/share/hedge/engine/hedge`),
    run `hedge lessons <map URL>`. It lists every ❌ line of the map and its
-   tickets, and each stack PR's review rounds past two,
-   reviewer misses, holds, and rollbacks. Without the CLI, read the map body,
-   the comments of the map and each ticket, and the review ledgers and the
+   tickets, and each stack PR's review rounds past two, holds, and
+   rollbacks. Without the CLI, read the map body, the comments of the map
+   and each ticket, and the review ledgers and the
    rollout log of the stack PRs. For a single PR, read its review ledger, its
    rollout log lines, and its own review threads.
 2. **Explain.** Read around each item until you know what happened and why:
