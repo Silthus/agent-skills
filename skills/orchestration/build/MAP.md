@@ -26,7 +26,7 @@ A ticket is its worker's whole brief. Its `wayfinder:<type>` label is one of:
 | `research` | finds a fact with the `research` skill | the finding is the resolution comment, each claim with its source |
 | `prototype` | builds a throwaway with the `prototype` skill on a `prototype/<name>` branch | the human accepted it in this thread; `main` keeps only the decision |
 | `task` | does prerequisite work, such as access or an insight on existing events | the work is done and the facts later tickets need are recorded |
-| `implement` | builds one stack with `full-stop` | every pull request is merged, and rolled out when `rollout` ran |
+| `implement` | builds one stack with `draft-pr` | every pull request is merged, and rolled out when `rollout` ran |
 
 A `research` ticket keeps Wayfinder's `## Question` body. Every other ticket has this body:
 
@@ -44,7 +44,7 @@ A `research` ticket keeps Wayfinder's `## Question` body. Every other ticket has
 <the checks that show it works, each one a worker can turn into an artifact>
 ```
 
-An `implement` ticket is one stack: at most 3 pull requests of at most about 400 changed production lines each, listed in merge order as a checklist. Slices that share a file go in one ticket. A shared hot file, such as a lockfile, an index file, or a migration folder, does not put two slices in one ticket. A ticket that needs another's slice is natively blocked by it. Prefer several short independent stacks over one long chain. Each `implement` ticket also carries an `## Intake` section, per `INTAKE.md` of the `full-stop` skill, with every item answered. Its review level is your floor for each PR: the lane raises a lower derived level to it with `hedge proof level set` before the PR's first read, as the user's PR workflow says, and in mode supervised you ask the user's level card when the lane comes back with the draft, and send the lane the answer's message id. When the human accepted a UI prototype, copy its element checklist into the `implement` ticket that builds it.
+An `implement` ticket is one stack: at most 3 pull requests of at most about 400 changed production lines each, listed in merge order as a checklist. Slices that share a file go in one ticket. A shared hot file, such as a lockfile, an index file, or a migration folder, does not put two slices in one ticket. A ticket that needs another's slice is natively blocked by it. Prefer several short independent stacks over one long chain. Each `implement` ticket also carries an `## Intake` section, per `INTAKE.md` of the `draft-pr` skill, with every item answered. Its review level is your floor for each PR: the lane raises a lower derived level to it with `hedge proof level set` before the PR's first read, as the user's PR workflow says, and in mode supervised you ask the user's level card when the lane comes back with the draft, and send the lane the answer's message id. When the human accepted a UI prototype, copy its element checklist into the `implement` ticket that builds it.
 
 When two tickets share an interface, a data shape, or a rollout rule, both carry the same `## Contract` section, per **Contract** in [SHAPE.md](SHAPE.md).
 
@@ -73,7 +73,7 @@ Done when every lane you started has a result you checked, per **When a lane com
 
 ### 3. Shape it together
 
-Before the pack, list the kickoff intake items of the stacks you expect, per `INTAKE.md` of the `full-stop` skill. Answer each with its recommended answer, and put each one that is an important question into the pack. Then run **Shape** in [SHAPE.md](SHAPE.md). After the go, close each `prototype` ticket the human accepted, turn the fog that is now sharp into tickets with their briefs, intake answers, and contracts, and wire the blocking. Ask each secret a stack needs on its own card.
+Before the pack, list the kickoff intake items of the stacks you expect, per `INTAKE.md` of the `draft-pr` skill. Answer each with its recommended answer, and put each one that is an important question into the pack. Then run **Shape** in [SHAPE.md](SHAPE.md). After the go, close each `prototype` ticket the human accepted, turn the fog that is now sharp into tickets with their briefs, intake answers, and contracts, and wire the blocking. Ask each secret a stack needs on its own card.
 
 Done when the go is on the map and every ticket on the frontier has its brief.
 

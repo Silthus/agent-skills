@@ -3,7 +3,7 @@
 Ask the user once, before work starts, for everything the lanes will need:
 one question card for the inputs, then one secret card per secret the store
 does not already hold. After intake, a lane asks again only per **Late
-puts** below. Full-send's **Asking the user** applies after the intake.
+puts** below. Ship-it's **Asking the user** applies after the intake.
 
 Who runs it, and the **lane key** that owns its lane secrets:
 
@@ -13,7 +13,7 @@ Who runs it, and the **lane key** that owns its lane secrets:
   `build`, joins its shaping round. The lane key is each stack ticket, `owner/repo#n`, since its lane
   does not exist yet.
 - **A lane started on its own**, or an `implement` ticket without a
-  `## Intake` section: the lane, at its kickoff (`full-stop`). The lane key
+  `## Intake` section: the lane, at its kickoff (`draft-pr`). The lane key
   is its ticket when it has one, else its own thread id; in T3 Code,
   `t3_thread_configuration` without a `threadId` returns it.
 
@@ -28,12 +28,12 @@ instructions already answer.
   review level of each PR (**Levels** in `PANEL.md` of `qa-swarm`), recommended as high for a critical tier
   forecast, else medium, or low for a PR you expect `merge-risk` to grade low; the mode and merge route; the StampHog forecast, when the user's agent
   instructions name an approval bot.
-- **Mode**: **full send** once the gate passes, or **proof first**: the lane
-  comes back once with the proof before the merge decision. Recommend full
-  send for a non-critical tier forecast and proof first for a critical one.
+- **Mode**: **ship it** once the gate passes, or **proof first**: the lane
+  comes back once with the proof before the merge decision. Recommend ship
+  it for a non-critical tier forecast and proof first for a critical one.
   Where the user's word counts only for a head it has seen, as in a repository
   whose agent docs demand approval in the current conversation for the named
-  PR, full send takes the PR straight to the user's merge decision, such as
+  PR, ship it takes the PR straight to the user's merge decision, such as
   their daily merge card or a map conductor's card, without a proof review. A
   map's stacks always merge through the thread that conducts it (**Merge**
   in `LANES.md` of `build`).
@@ -82,7 +82,7 @@ decisions: ask each as its own question, not as an intake item.
 - Proof plan: <proofs, and each proof the user named>
 - Tier forecast: <critical (letters) or non-critical>
 - Review level: <low, medium, or high, one per PR when they differ>; <why>
-- Mode: <full send or proof first>; merge route: <merge queue, merge word, conductor, or grant>
+- Mode: <ship it or proof first>; merge route: <merge queue, merge word, conductor, or grant>
 - StampHog forecast: <likely approve, or likely refuse and why, or none>
 - Flag key: <key>
 - First identities: <who sees it first>
