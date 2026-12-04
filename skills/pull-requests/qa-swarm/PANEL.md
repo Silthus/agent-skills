@@ -63,7 +63,8 @@ to the ledger. Start the reviewer read-only. From Claude Code, a GPT review
 model runs in one foreground `Agent` with `codex:codex-rescue`, which only
 forwards its prompt, so give it the path: `--fresh --wait Read-only review.
 Read <brief file> and follow it.` A Claude review model runs in one
-foreground `Agent` with that model. From Codex, run
+foreground `Agent` with that model. From Codex, a GPT review model runs in
+one native subagent, and a Claude review model in
 `claude -p --model <review model> --tools "Read,Grep,Glob" < <brief file>`
 from the repo root. When the runtime cannot reach the review model, run the
 pass on the strongest model you have and report the substitution as a gap. Triage each finding per [`TRIAGE.md`](TRIAGE.md), fix the Fix and Call
