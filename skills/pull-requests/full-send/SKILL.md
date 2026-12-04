@@ -118,13 +118,13 @@ to 5 run at every stop.
    passes except for approval. Fix real findings and CI failures. Get proof
    for each fix before you push it. Proof and review must cover the final
    diff. At the Draft stop, hand off per **Handoff**.
-6. **Mark it ready**: with **Ready on green** on, once the **Ready gate**
-   passes; at Merge, once step 5 holds. Request no reviewers; the repo
+6. **Mark it ready** once the **Ready gate** passes when **Ready on green**
+   is on, at any stop; else, at Merge, once step 5 holds. Request no reviewers; the repo
    assigns them. Babysit it until every check and bot review that runs only
    on ready PRs has finished on the head, each failure is fixed, and each new
-   finding is fixed or answered and resolved. Ask the approval bot for a run
-   per **Approval by the bot** at the Ready stop, or when the bot approves
-   the merge; never under "full send" alone. At the Ready stop, record its
+   finding is fixed or answered and resolved. When the repo has an approval
+   bot, ask it for a run per **Approval by the bot** at the Ready stop, or
+   when the bot approves the merge; never under "full send" alone. At the Ready stop, record its
    verdict, never merge on it, and hand off per **Handoff**. At Merge,
    babysit until the merge gate passes.
 7. **Merge and roll out** with the `rollout` skill.
@@ -214,8 +214,9 @@ The user's agent instructions name the approval bot and the label that asks
 for it, such as StampHog and the `stamphog` label. Without one, tell the
 user under "stamp it", and continue with a person's approval. At the Ready
 stop, a run only records the bot's verdict for the user: skip **Qualify** and
-**Other teams' code**, and hand off after a refusal. When the bot approves the
-merge, all of this section applies. Where it says to ask the user, the
+**Other teams' code**, and hand off with any verdict; the retry and fallback
+below are for Merge. When the bot approves the merge, all of this section
+applies. Where it says to ask the user, the
 thread's mode may decide instead, as its skill says.
 
 **Qualify.** "stamp it", or a mode that merges on the stamp, is the user's
@@ -258,7 +259,7 @@ every push, because a push dismisses its approval.
 
 - **Approved:** at Merge, continue at step 7. The approval does not clear a
   **person's comment** the user has not answered.
-- **Refused for a concrete issue:** fix it the smallest way, prove the fix,
+- **Refused for a concrete issue:** at Merge, fix it the smallest way, prove the fix,
   push, and ask once more.
 - **Refused again, or without a concrete issue:** at Merge, stop stamping,
   continue with a person's approval, and say why in the report. When the user's PR
