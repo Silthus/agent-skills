@@ -2,7 +2,7 @@
 
 The weekly **ritual** of both loops. It turns the week's ledger into lessons, re-ranks the work, and changes the limits by rule, so the loops improve without the user tuning them. The quality loop's coordinator runs it on the ritual day for both loops.
 
-1. **Read the week.** Read every `runs.jsonl` line since the last ritual, each lane PR's review findings and CI history, each deploy watch, and each 14-day `impact` reading of a `fix` PR that came due. When the PR links a saved Watch insight, and no reader wrote a reading or it reads `unread`, read that insight yourself over the 14 days on each side of the deploy, with the deploy time as the boundary.
+1. **Read the week.** Read every `runs.jsonl` line since the last ritual, each lane PR's review findings and CI history, each deploy watch, and each 14-day `impact` reading of a `fix` PR that came due.
 2. **Grade each PR** as one of these:
    - `clean`: merged with no real review finding, no failed CI run caused by the change, and a quiet deploy;
    - `rough`: merged after real findings or a failed run;
