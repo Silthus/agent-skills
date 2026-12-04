@@ -3,7 +3,7 @@
 A **one-off** is one change that one session finishes. The verdict line and the Start line are its plan, so it asks no plan question.
 
 1. With `research`, read the source first and cite it in the pull request.
-2. When it ends in a pull request, run the `full-stop` skill now, before the first change: it carries the build, the pull request, and its gate. Answer each item of its kickoff intake yourself with its recommended answer, and report the answers in the handoff. A secret it needs is still asked on its own card.
-3. Build the change test-first when it changes behavior. When the repository's agent instructions say to commit to the default branch, commit and push there with the repository's checks, in place of `full-stop`.
+2. When it ends in a pull request, run the `draft-pr` skill now, before the first change: it carries the build, the pull request, and its gate. Answer each item of its kickoff intake yourself with its recommended answer, and report the answers in the handoff. A secret it needs is still asked on its own card.
+3. Build the change test-first when it changes behavior. When the repository's agent instructions say to commit to the default branch, commit and push there with the repository's checks, in place of `draft-pr`.
 
-Done when the change is in a pull request that passed the gate of `full-stop`, or, without a pull request, when it is committed and pushed where the repository's agent instructions say and its checks pass. A change outside a repository is done when it is applied and its effect is seen.
+Done when the change is in a pull request that passed the gate of `draft-pr`, or, without a pull request, when it is committed and pushed where the repository's agent instructions say and its checks pass. A change outside a repository is done when it is applied and its effect is seen.
