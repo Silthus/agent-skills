@@ -203,7 +203,8 @@ says so, as it does for most fixes.
 
 A PR from a Wayfinder map copies the map's Impact section and narrows it to
 this change. When the map's metric breaks a rule of **Pick the metric** in
-`impact`, such as a month interval, pick one that keeps them. Pushback happened while the map was charted, so ask nothing.
+`impact`, such as a month interval, pick one that keeps them, or write the
+no-metric line that `impact` gives. Pushback happened while the map was charted, so ask nothing.
 When the map is private and this repository is public, everything copied
 from the map, its Impact section and its decision lines alike, keeps only
 public context: the numbers, customer data, and internal findings stay on
