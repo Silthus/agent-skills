@@ -8,6 +8,7 @@ description: >-
   `gh pr create` or `gh pr edit --body`, and when work continues on a PR: a
   follow-up request, review fixes, or a rebase.
 metadata:
+  requires: blast-radius
   credits:
     - skill: pr
       author: Matt Pocock

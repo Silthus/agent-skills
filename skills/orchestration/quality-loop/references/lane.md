@@ -4,8 +4,8 @@ A lane is one coordinator subthread (`delegate_task` with `isolation: "worktree"
 
 There are two kinds of lane:
 
-- A **normal lane** touches no critical path. It runs `full-send` with the approval bot, in its own worktree, and ends merged and deployed (or `stamped`, when the user's merge card handles the enqueue).
-- A **critical lane** touches a critical path. It runs `full-stop` as a coordinator subthread in its own worktree and ends with a reviewed, proven, green PR (`outcome ready`). It never asks the user directly: its PR goes on the user's daily merge card as its own row (and the coordinator holds `watch_pull_request` on it while it waits), and when the merge lands the coordinator wakes the subthread via `t3_thread_send` to run rollout.
+- A **normal lane** touches no critical path. It runs `ship-it` with the approval bot, in its own worktree, and ends merged and deployed (or `stamped`, when the user's merge card handles the enqueue).
+- A **critical lane** touches a critical path. It runs `draft-pr` as a coordinator subthread in its own worktree and ends with a reviewed, proven, green PR (`outcome ready`). It never asks the user directly: its PR goes on the user's daily merge card as its own row (and the coordinator holds `watch_pull_request` on it while it waits), and when the merge lands the coordinator wakes the subthread via `t3_thread_send` to run rollout.
 
 ## Start a lane
 
@@ -36,7 +36,7 @@ A change that needs two types becomes two lanes. Every PR stays inside the line 
 
 1. **Branch.** Fetch `origin` and create a branch from `origin/<default>` (`delegate_task` worktrees start from the parent commit). Before the first test, check each `predicted:` line of the brief with grep or a read on that branch, and list in your final reply each one that was wrong and what is true. When the work rests on a wrong one, re-plan from what you found, or end with outcome `abandoned: brief claim wrong`. Read the module from its callers inward, and write its seam into the PR body, one line per entry point. For a `fix`, reproduce the signal first. When you cannot reproduce it, end with outcome `abandoned: cannot reproduce` and list what you tried.
 2. **Change.** Make the change. Done when `git diff --stat` shows only the files the type allows and the type's proof passes.
-3. **Prove.** Prove the change as `full-send` defines proof, and record it with `hedge proof` when the Hedge CLI is installed. Each type adds its own proof:
+3. **Prove.** Prove the change as `ship-it` defines proof, and record it with `hedge proof` when the Hedge CLI is installed. Each type adds its own proof:
    - `test` and `refactor`: the output of the same test command on the base and on the head;
    - `prune` and `refactor`: mutation results before and after;
    - `fix`: the failing run before the fix and the passing run after it.
@@ -44,8 +44,8 @@ A change that needs two types becomes two lanes. Every PR stays inside the line 
    A UI change also needs a walk through the running app, with screenshots.
 4. **Review.** Get reviews from the other model family until a review finds nothing new. Add `qa-swarm` when `merge-risk` grades the PR medium or higher, and for every critical lane.
 5. **Ship.** Write the PR with `pr-description`, without production numbers. A `fix` links a metric for its signal in an Impact section, picked as the `impact` skill says, or leaves the section out when none fits. When the brief names an Inbox report, attach the PR to it as soon as the PR exists: `inbox-reports-claim` with the report id, the `claim_id`, and `pull_requests`. Then append a `note` artefact with the same `claim_id` that names the PR's type, its proof, and its review rounds. A merged PR resolves the report.
-   - **Normal lane:** `stamp-pr` (without calling `watch_pull_request`; link the PR and let the coordinator own any open-PR watch). The user gave "stamp it" for every normal lane. When the approval bot refuses twice, convert the PR to a draft and end with outcome `stamp-refused` and the bot's reason.
-   - **Critical lane:** `full-stop`. Link the PR (`link_pull_request`), run proofs and reviews, and end the turn once checks are green and every bot finding is fixed or answered, with `outcome ready` and a final reply the coordinator can put in its report: the problem, the change, the proof, the review rounds, the merge-risk grade, and what a teammate's review should check. Never call `watch_pull_request` in the subthread: the coordinator watches the PR, wakes this subthread via `t3_thread_send` if CI fails or a review arrives, and sends `merged <PR> <merge sha>` once the merge lands so this subthread runs step 6 from Deploy.
+   - **Normal lane:** `stamp-pr` and `ship-it` (without calling `watch_pull_request`; link the PR and let the coordinator own any open-PR watch). The user gave "stamp it, ship it" for every normal lane. When the approval bot refuses twice, convert the PR to a draft and end with outcome `stamp-refused` and the bot's reason.
+   - **Critical lane:** `draft-pr`. Link the PR (`link_pull_request`), run proofs and reviews, and end the turn once checks are green and every bot finding is fixed or answered, with `outcome ready` and a final reply the coordinator can put in its report: the problem, the change, the proof, the review rounds, the merge-risk grade, and what a teammate's review should check. Never call `watch_pull_request` in the subthread: the coordinator watches the PR, wakes this subthread via `t3_thread_send` if CI fails or a review arrives, and sends `merged <PR> <merge sha>` once the merge lands so this subthread runs step 6 from Deploy.
 6. **Roll out.** Merge and roll out with `rollout`, and watch the module's errors and latency through the deploy. When the rollout needs later stages, schedule them on the coordinator's machine before you end, because the lane's worktree goes away.
 7. **End.** Put the lane's record line for `runs.jsonl` in the final reply, in the format of `ledger.md`, with a ❌ line for each thing that did not work. The last line is `PR <url>, head <sha>, outcome <outcome>`.
 

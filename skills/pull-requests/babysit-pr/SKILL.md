@@ -16,7 +16,7 @@ metadata:
 Babysitting keeps a PR green and answered: fix real findings and CI failures,
 answer the review bots, keep the branch mergeable. It leaves the PR's draft
 or ready state as it found it, requests no reviewers, and never merges.
-`full-stop`, `full-send`, `stamp-pr`, and `rollout` decide those.
+`draft-pr`, `ship-it`, `stamp-pr`, and `rollout` decide those.
 
 Many repos have AI review bots. They're helpful, even if they are not always
 right.
@@ -63,8 +63,8 @@ Wait in one command that blocks until the checks finish:
 `gh pr checks <number> --watch`, with the shell tool's timeout near its
 maximum. Run it again when it times out first. When only a review is pending,
 end your turn and report who the PR waits on and since when, first in the
-report. Under `full-send` or
-`stamp-pr`, ask instead with the question tool, per full-send's "Asking the
+report. Under `ship-it` or
+`stamp-pr`, ask instead with the question tool, per ship-it's "Asking the
 user".
 
 With either watcher: when an event needs no action, end your turn without a
@@ -103,7 +103,7 @@ real findings and CI failures, tell repository failures from infrastructure
 flakes, and reply with a written reason when you dismiss a false positive. Use
 the `leaving-pr-comments` skill for every comment posted on the user's behalf.
 
-A **person's comment**, as full-send's merge gate defines it, holds the
+A **person's comment**, as ship-it's merge gate defines it, holds the
 merge. Check whether it holds, fix it if it does, and react 👍 per
 `leaving-pr-comments`. Report it to the skill that called you, which asks the
 user before any merge.
@@ -154,7 +154,7 @@ rebased.
 - Exit 3: the fix left the same failing checks and conflict as an earlier
   head. Read the failing log. A new cause under the same check is progress:
   fix it and say so. The same cause is the "same check fails twice for the
-  same cause" of `full-send`: stop and ask the user.
+  same cause" of `ship-it`: stop and ask the user.
 
 Without the CLI, compare the failing check names and the conflict state of
 each fixed head with the earlier ones yourself.
