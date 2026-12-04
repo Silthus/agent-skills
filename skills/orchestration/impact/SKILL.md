@@ -65,7 +65,7 @@ When the class is unclear, take the larger one.
 The metric moves when, and because, this change ships:
 
 - **Close to the change.** Pick the event, funnel step, error, or flag that the change touches, scoped to the users it reaches. One PR rarely shows on a goal-level metric. Name the goal metric it rolls up to when there is one.
-- **Readable after deploy.** Link a saved PostHog insight, never a one-off query or a dashboard in another tool. Its interval is a day or a week, never a month, and its range covers at least 28 days, so it holds the 14 days before deploy and the 14 after. It applies the filters the goals file requires, such as excluding internal users.
+- **Readable after deploy.** Link one saved PostHog insight, never a dashboard, a one-off query, or a chart in another tool. Its interval is a day or a week, never a month, and its range covers at least 28 days, so it holds the 14 days before deploy and the 14 after. It applies the filters the goals file requires, such as excluding internal users.
 - **Success stated.** One clause says which way the number goes, and for whom, when the change works. Leave out size guesses such as small, medium, or large: the reading measures the size.
 - **Split by flag.** For work behind a feature flag, break the insight down by the flag, so the reading also compares exposed and unexposed users.
 
