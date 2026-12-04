@@ -1,7 +1,7 @@
 # Spec pass
 
 Before a spec is published, one fresh reviewer reads the draft with the
-[Anti-Overengineering lens](PANEL.md#anti-overengineering), so the plan is
+[Anti-Overengineering lens](https://github.com/PostHog/hedge/tree/main/packs/pull-requests/lib/panel/anti-overengineering.md), so the plan is
 lean before anyone builds it. Cast it on the Review lane for the spec's
 author, per [`PANEL.md`](PANEL.md), and give it this brief:
 
