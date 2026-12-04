@@ -12,7 +12,7 @@ metadata:
 # Ship It
 
 The one delivery path for a pull request, from the work's current state to a
-merged PR that runs in production. `draft-pr`, `stamp-pr`, and the modes in
+merged PR that runs in production. `draft-pr`, `ready-pr`, `stamp-pr`, and the modes in
 the user's agent instructions run this path too. They only pick where it
 stops and who approves the merge.
 
@@ -26,17 +26,20 @@ stops and who approves the merge.
 
 Pick the stop, and who approves the merge, in this order:
 
-1. **The user's word for the named PR**, in any mode. "draft PR" or "create
-   a draft PR" (`draft-pr`) stops at Draft, or at Ready when **Ready on
-   green** is on. "ship it" goes to Merge on a person's approval. "stamp it"
-   (`stamp-pr`) only asks the approval bot for its stamp: the PR goes at
-   least to Ready, and the bot is the approver if it merges. Whether it
-   merges comes from "ship it" said with it, else from "draft PR" said with
-   it, which keeps it unmerged at Ready, else from the mode, else not:
-   "stamp it, ship it" goes to Merge on the bot's approval. In a repo
-   without an approval bot, "stamp it" tells the user there is none and
-   changes nothing else: the stop comes from the other words, else the mode,
-   else Draft, and a merge takes a person's approval.
+1. **The user's word for the named PR**, in any mode. Each stop has one
+   phrase. "draft PR" or "create a draft PR" (`draft-pr`) stops at Draft,
+   also where **Ready on green** is on. "ready PR" (`ready-pr`) stops at
+   Ready and asks the user to merge; it asks the approval bot only when
+   "stamp it" comes with it or the mode asks it at Ready. "ship it" goes to
+   Merge on a person's approval. "stamp it" (`stamp-pr`) only asks the
+   approval bot for its stamp: the PR goes at least to Ready, and the bot is
+   the approver if it merges. Whether it merges comes from "ship it" said
+   with it, else from "draft PR" or "ready PR" said with it, which keep it
+   unmerged at Ready, else from the mode, else not: "stamp it, ship it" goes
+   to Merge on the bot's approval. In a repo without an approval bot,
+   "stamp it" tells the user there is none and changes nothing else: the
+   stop comes from the other words, else the mode, else Draft, and a merge
+   takes a person's approval.
 2. **The thread's mode**, when the user's agent instructions define modes.
    Its skill names the stop, who decides along the way, and which questions
    go to the user. Its rules take precedence over this skill's, except the
@@ -124,14 +127,16 @@ to 5 run at every stop.
    passes except for approval. Fix real findings and CI failures. Get proof
    for each fix before you push it. Proof and review must cover the final
    diff. At the Draft stop, hand off per **Handoff**.
-6. **Mark it ready** once the **Ready gate** passes when **Ready on green**
-   is on, at any stop; else, once step 5 holds, at Merge or after "stamp it"
-   in a repo with an approval bot. Request no reviewers; the repo
+6. **Mark it ready** when **Stops** pick Ready or Merge, and at the Draft
+   stop when **Ready on green** is on and the user did not say "draft PR"
+   for it. Wait for the **Ready gate** when **Ready on green** is on, else
+   for step 5. Request no reviewers; the repo
    assigns them. Babysit it until every check and bot review that runs only
    on ready PRs has finished on the head, each failure is fixed, and each new
    finding is fixed or answered and resolved. When the repo has an approval
-   bot, ask it for a run per **Approval by the bot** at the Ready stop, or
-   when the bot approves the merge; never under "ship it" alone. At the Ready stop, record its
+   bot, ask it for a run per **Approval by the bot** at the Ready stop,
+   unless **Stops** says not, or when the bot approves the merge; never
+   under "ship it" alone. At the Ready stop, record its
    verdict, never merge on it, and hand off per **Handoff**. At Merge,
    babysit until the merge gate passes.
 7. **Merge and roll out** with the `rollout` skill.
@@ -190,8 +195,8 @@ report, or hand back a PR as ready before both.
 Every push after the flip goes back through the gate and the receipt. Keep
 the PR ready while you fix what lands after the flip: batch the fixes, push
 once, and gate the new head. Each flip starts every ready-only check and bot
-review again, so convert back to a draft only to abandon the PR or for rework
-that takes several pushes.
+review again, so convert back to a draft only to abandon the PR, for rework
+that takes several pushes, or when the user says "draft PR" for it.
 
 ## Merge gate
 
