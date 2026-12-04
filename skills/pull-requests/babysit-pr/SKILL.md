@@ -16,7 +16,8 @@ metadata:
 Babysitting keeps a PR green and answered: fix real findings and CI failures,
 answer the review bots, keep the branch mergeable. It leaves the PR's draft
 or ready state as it found it, requests no reviewers, and never merges.
-`draft-pr`, `ship-it`, `stamp-pr`, and `rollout` decide those.
+`draft-pr`, `ready-pr`, `ship-it`, `stamp-pr`, and `rollout` decide
+those.
 
 Many repos have AI review bots. They're helpful, even if they are not always
 right.

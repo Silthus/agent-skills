@@ -14,7 +14,7 @@ Each skill that calls another skill lists it in `metadata.requires` in its `SKIL
 | Theme | Skills |
 | --- | --- |
 | [Orchestration](skills/orchestration/README.md) | `build`, `t3-kickoff`, `impact`, `usage-brief`, `lessons` |
-| [Pull requests](skills/pull-requests/README.md) | `pr-description`, `merge-risk`, `qa-swarm`, `draft-pr`, `ship-it`, `stamp-pr`, `babysit-pr`, `rollout`, `modernize-pr`, `leaving-pr-comments`, `review-pr`, `review-pr-setup`, `audit-prs`, `slack-pr-update` |
+| [Pull requests](skills/pull-requests/README.md) | `pr-description`, `merge-risk`, `qa-swarm`, `draft-pr`, `ready-pr`, `ship-it`, `stamp-pr`, `babysit-pr`, `rollout`, `modernize-pr`, `leaving-pr-comments`, `review-pr`, `review-pr-setup`, `audit-prs`, `slack-pr-update` |
 | [Communication](skills/communication/README.md) | `explain-diff`, `explainer`, `share-plan`, `share-preview`, `writing-voice`, `writing-runbooks`, `responding-to-alerts`, `incident` |
 
 Each theme README says what a skill does and what it needs.
