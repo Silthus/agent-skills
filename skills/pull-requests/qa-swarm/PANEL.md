@@ -59,15 +59,9 @@ Anti-Overengineering lenses, so the design is settled before a person reads
 it. Cast it on the Review lane and
 give it the brief above for the branch diff against the base: fill each
 `<placeholder>` yourself, with no Context block, and write it to a file next
-to the ledger. Start the reviewer read-only. From Claude Code, a GPT review
-model runs in one foreground `Agent` with `codex:codex-rescue`, which only
-forwards its prompt, so give it the path: `--fresh --wait Read-only review.
-Read <brief file> and follow it.` A Claude review model runs in one
-foreground `Agent` with that model. From Codex, a GPT review model runs in
-one native subagent, and a Claude review model in
-`claude -p --model <review model> --tools "Read,Grep,Glob" < <brief file>`
-from the repo root. When the runtime cannot reach the review model, run the
-pass on the strongest model you have and report the substitution as a gap. Triage each finding per [`TRIAGE.md`](TRIAGE.md), fix the Fix and Call
+to the ledger. Start one read-only reviewer on the review row of the model
+table. When the runtime cannot reach that model, run the pass on the
+strongest model you have and report the substitution as a gap. Triage each finding per [`TRIAGE.md`](TRIAGE.md), fix the Fix and Call
 items, and keep the findings in a ledger file outside the repository. When
 the PR opens, copy them into its ledger, so the first review sees them as
 settled. The pass runs once, before and outside the round count and
