@@ -113,10 +113,7 @@ missed reopens that fix's item as a Fix instead.
 
 A Fix from a human thread, a bot thread, or a failed check is a **miss** when
 a finished `hedge proof review` round or final read had read the problem and
-not flagged it. Record each miss once:
-`hedge proof miss --commit <reviewed SHA> --source human|bot|ci --finding "<what the reviewer should have flagged>" --file <path> --line <n> --url <thread or run>`.
-Add `--introduced-by-fix` when a review fix brought the problem in, between
-the first panel commit and HEAD. A panel finding is never a miss. The misses are the reviewer's eval set.
+not flagged it. A panel finding is never a miss.
 
 A miss, or a Fix from a human thread, teaches the reviewers a rule. When a
 lint rule, a type, or a check can enforce it, add that check, per
