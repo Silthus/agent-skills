@@ -1,30 +1,28 @@
 # Build: shape and return
 
-The two moments where the thread and the human talk. **Shape** comes before the build and ends with the human's go. **Return** comes after it and ends with the human's steer. A **critical point** between them is a short shape round.
+The two moments where the thread and the human talk. **Shape** comes before production edits and settles the brief. **Return** comes after the build and ends with the human's steer. A **critical point** between them is a short shape round.
 
-Post each of them as the turn's final reply, so the human reads it in full. Where the user's agent instructions give a form for a round of questions, such as a question card, ask in that form.
-
-Shape is the conversation this flow exists for, not a plan question: a rule against plan questions does not skip it. Only a rule that says to ask the human nothing replaces it. Then decide each important question as that rule says, and open the return with the pack and those decisions.
+Send the brief or pack so the human reads it in full before answering: use `send_to_user` when the harness has it and you ask with a question card, or post it in the final reply when asking in prose. The thread's mode skill says who signs the brief: the human in supervised and auto, or the agent with council advice in full (which opens the return with the brief and those decisions).
 
 ## Shape
 
-One prepared conversation about the important questions. The human reacts to something concrete: bring the **pack** in one reply.
+One prepared conversation about the unsettled scope and architecture commitments from **Brief** in [SKILL.md](SKILL.md). Scale the pack to the work: 5 lines for a one-off, a picture or contract when structure moves, the full pack for a map.
 
-1. **Where this stands.** The destination in one sentence, why the work runs now, and what this conversation decides.
-2. **What the research found.** One line per finding, with its link and what it changes. Read each finding the pack rests on in the original, not in a worker's summary of it.
-3. **The shape.** A picture, when structure is at stake: the modules, the seams, and who calls whom, with today beside the proposal when the work moves something that exists. Draw it with the harness's inline visual tool; in T3 Code, `html_preview` then `html_render`. In a tracker comment, use a fenced `mermaid` block.
+1. **The brief.** Destination in one sentence, why it runs now, what is in and out of scope, and what this round settles.
+2. **What the research found**, when preparation ran. One line per finding, with its link and what it changes. Read each finding in the original, not in a worker's summary.
+3. **The shape**, when structure is at stake: modules, seams, and who calls whom, with today beside the proposal when moving existing code. Draw it with the harness's inline visual tool (`html_preview` then `html_render` in T3 Code); use a fenced `mermaid` block in tracker comments.
 4. **The prototype**, when one ran: its link and the one question it answers.
 5. **The proposed contract**, when one is needed, per **Contract** below.
-6. **The important questions**, all of them at once, numbered. Each has your recommended answer first and what each choice costs. Put every idea on the table under the name of the person who proposed it, the human's own first. A finding against the human's own idea goes in as a question with its evidence.
-7. **What you decide yourself**, as one line, so the human can pull a decision up.
+6. **The unsettled questions**, batched on one question card (at most 4 questions). Put your recommended answer first and state what each alternative changes. Whenever whether to build or how much to build is unsettled, make Question 1 `"Build this?"` with options for the pitched scope, a thinner slice, and park. Add up to 3 architectural or product forks. Put every idea on the table under the name of the person who proposed it, the human's own first; a finding against the human's idea goes in as a question with its evidence.
+7. **What you decide yourself**, as one line, so the human can pull a decision up if they care.
 
-Leave out every question that is not important, per **Important questions** in [SKILL.md](SKILL.md). The pack is ready when a reader who followed none of the work can say why each question is asked and what each option means without opening a link.
+Keep mechanical details (names, files, helpers, test shape, code-path rows) out of the brief and off the card unless the thread runs in mode supervised. The pack is ready when a cold reader can see why each question is asked and what each option changes without opening a link.
 
-Then iterate. Each reply of the human reshapes the work: redraw the picture, change the contract, send prototype feedback to its lane, and start the research a new question needs. Open each later round with what the last answers changed and what is still open. Write each answer onto the map or the issue as a decision line when it is given. Preparation lanes keep running through the conversation; no implementation lane starts before the go.
+When answers depend on one another, ask the answerable frontier first (`grilling` style) and run another round only if the answers open a new unsettled fork. Write each answer onto the map or issue as a decision line. Preparation lanes may keep running; no production edit or implementation lane starts before the go.
 
-The **go** is the human's words that the shape is good and the build can start, such as "build it". Write the go onto the map or the issue with its date.
+**The go.** When the original request authorized a build and the human answers the Shape card with a build option, that answer **is** the go — do not ask a second "build it" confirmation. Record the go and date on the issue or map (or thread for a one-off) and start building.
 
-Done when the human gave the go and every answer is a decision line.
+Done when the signer settled every unsettled commitment of the brief and each answer is recorded.
 
 ## Contract
 
@@ -44,7 +42,7 @@ After the go, have one review worker read the contract against the code on both 
 
 ## Critical point
 
-Come back during the build only for a **critical point** or a secret. Test each lane's park with **Important questions** in [SKILL.md](SKILL.md) first: answer one that is not important yourself, send the answer to the lane, and write the decision line. Keep every lane the question does not touch running. Bring each open question in one batch: what was found, the picture when the shape moves, your recommended answer first, and what waits on the answer. Relay each answer to its lane word for word, and write it down as a decision line.
+Come back during the build only for a **critical point** or a secret. Test each lane's park or newly discovered fork with the consent and rewrite test in [SKILL.md](SKILL.md) against the signed brief: answer anything inside the agreed brief yourself, send the answer to the lane, and write the decision line. Keep every slice the fork does not touch running. Bring unsettled forks in one batch: what changed, the redrawn picture when structure moved, your recommended answer first with the cost of alternatives, and what waits on the answer. Relay each answer to its lane word for word, and write it down as a decision line.
 
 ## Return
 
@@ -57,6 +55,6 @@ Come back once the build is done, with everything the human needs to steer in on
 5. **What is open.** Follow-ups, and fog that is left.
 6. **The steer.** Finish and merge, or adjust. The user's agent instructions decide who merges and on whose word.
 
-An adjustment becomes new slices or tickets; it opens a shape round only when it raises an important question.
+An adjustment becomes new slices or tickets; it opens a shape round only when it creates an unsettled scope or architecture commitment.
 
 Done when the human steered, and every adjustment is built or written down as a ticket.

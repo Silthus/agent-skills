@@ -1,16 +1,13 @@
 # Kickoff intake
 
-Ask the user once, before work starts, for everything the lanes will need:
-one question card for the inputs, then one secret card per secret the store
-does not already hold. After intake, a lane asks again only per **Late
-puts** below. Ship-it's **Asking the user** applies after the intake.
+Collect the operational inputs a lane needs once, before work starts. The thread's mode decides who answers routine intake items: in mode supervised, ask the user in one question card bundled with the plan; in mode auto and mode full, answer routine intake items yourself with their recommended answers and carry any item that fails the consent and rewrite test of `build` into the Brief/Shape round. A missing secret is always asked on its own `request_secret` card. After intake, a lane asks again only per **Late puts** below. Ship-it's **Asking the user** applies after the intake.
 
 Who runs it, and the **lane key** that owns its lane secrets:
 
 - **A map**: the thread that conducts it with `build`, when it writes each
-  stack's ticket. It takes step 2 itself: it answers each item with its
-  recommended answer, and an item that is an important question, per
-  `build`, joins its shaping round. The lane key is each stack ticket, `owner/repo#n`, since its lane
+  stack's ticket. It answers routine items with their recommended answers, and
+  carries any item that fails the consent and rewrite test of `build` into its
+  shaping round. The lane key is each stack ticket, `owner/repo#n`, since its lane
   does not exist yet.
 - **A lane started on its own**, or an `implement` ticket without a
   `## Intake` section: the lane, at its kickoff (`draft-pr`). The lane key
@@ -62,9 +59,7 @@ decisions: ask each as its own question, not as an intake item.
    an expiry of 7 days or less where the provider allows one, else its
    revoke link, and the settings link where the user creates it. A live
    handoff gets no card; it is asked at its use.
-2. **Ask the inputs.** One question card holds every non-secret item, each
-   with its recommended answer. For each standing secret to ask, it also
-   asks the expiry date the user will set (within 90 days), or none.
+2. **Answer or ask the inputs.** In mode supervised, put every non-secret item on one question card with its recommended answer. In mode auto and mode full, answer routine items yourself (writing them into `## Intake` or your plan) and carry any unsettled scope, architecture, or contract choice into the Brief/Shape card of `build`. For each standing secret to ask, also ask the expiry date the user will set (within 90 days), or none.
 3. **Ask each secret.** One `request_secret` card with `delivery: "file"` per
    secret from step 1, with its card text. After each answer, follow the card
    text; a `hedge secret put` gets `--expires <date>` from step 2 when the

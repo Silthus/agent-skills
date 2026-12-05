@@ -44,7 +44,7 @@ Before new work begins, decide **start now** or **park**. New work is a map, a f
 3. No focus list exists, the work pays into a goal with an incident, a report, or a count, and pressure is not high: start now.
 4. Everything else parks.
 
-A start that needs more than 2 reviews by people or more than 3 decisions starts as its thinnest slice within those counts, and the rest parks with the tripwire "slice merged". Exempt work skips all of this and starts; its verdict line still states the attention cost.
+A start that needs more than 2 reviews by people or more than 3 in-flight decisions starts as its thinnest slice within those counts, and the rest parks with the tripwire "slice merged" (upfront Brief and Shape questions in `build` do not count against this limit). Exempt work skips all of this and starts; its verdict line still states the attention cost.
 
 Tell the user the verdict in one line with its readings, the evidence class, and for a fix or performance change its **Worth** harm, such as `Park: off the focus list, metric only, harm 1 · 12 threads, 20 PRs waiting (high) · 2 reviews, 3 decisions, about 4 days open.` Every card that offers new work, a plan card or a map's scope card, carries this line, so the user calls the impact before the work starts. A park off the focus list that has an incident, a report, or a count goes to the user as a question, park recommended, when pressure is not high and their instructions do not let you decide it; every other park asks nothing, and the user's daily digest lists it. The verdict never blocks: the user overrules it in one word, either way. Record their word and the date on the park line, or as a decision line on the work (see `pr-description`), so a later retro can grade it.
 
@@ -97,7 +97,7 @@ Done when every fix and performance change has a worth line with its evidence cl
 
 ## Ask
 
-When a large feature has no way to show it works, ask the user with the question tool before the work goes on. Ask even when the calling skill says to ask nothing. Offer these choices, each with what it costs:
+When a large feature has no way to show it works, raise the measurement trade-off in the Brief/Shape round of `build` before the work goes on (or on its own card when `build` did not run). In mode full, the agent decides with the council and records the choice as a decision line. Offer these choices, each with what it costs:
 
 - Build the measurement first, and name the instrumentation and insight.
 - Measure another way: the user names how.

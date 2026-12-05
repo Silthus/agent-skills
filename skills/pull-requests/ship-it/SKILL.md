@@ -78,7 +78,10 @@ Start from the work's current state: no change yet, a local diff, a branch,
 or an open PR. Skip the steps that are already done, and check them. Steps 1
 to 5 run at every stop.
 
-1. **Slice, then finish the change.** At the Draft and Ready stops, a lane
+1. **Slice, then finish the change.** For genuinely new work that has not yet
+   passed **Brief** in `build`, run `build`'s **Brief** step first so unsettled
+   scope and architecture commitments are settled per the thread's mode before
+   the first edit. At the Draft and Ready stops, a lane
    that a map started reads its ticket's `## Intake` section; any other run
    takes the kickoff intake in [INTAKE.md](../draft-pr/INTAKE.md) before its
    first change, and puts a later secret only per its **Late puts**. A merge
