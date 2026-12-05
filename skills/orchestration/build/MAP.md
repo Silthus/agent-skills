@@ -73,7 +73,7 @@ Done when every lane you started has a result you checked, per **When a lane com
 
 ### 3. Shape it together
 
-Before the pack, list the kickoff intake items of the stacks you expect, per `INTAKE.md` of the `draft-pr` skill. Answer each with its recommended answer, and put each one that is an important question into the pack. Then run **Shape** in [SHAPE.md](SHAPE.md). After the go, close each `prototype` ticket the human accepted, turn the fog that is now sharp into tickets with their briefs, intake answers, and contracts, and wire the blocking. Ask each secret a stack needs on its own card.
+Before the pack, list the kickoff intake items of the stacks you expect, per `INTAKE.md` of the `draft-pr` skill. Answer each with its recommended answer, and put each one that is an important question into the pack. Run the plan pass in `SPEC.md` of the `qa-swarm` skill on the map and its tickets, unless `pull-requests.antiOverengineering` in the user's agent instructions is `off`: edit the map and the tickets with each Fix and Call item, and put each of its Decisions into the pack. Then run **Shape** in [SHAPE.md](SHAPE.md). After the go, close each `prototype` ticket the human accepted, turn the fog that is now sharp into tickets with their briefs, intake answers, and contracts, and wire the blocking. Ask each secret a stack needs on its own card.
 
 Done when the go is on the map and every ticket on the frontier has its brief.
 

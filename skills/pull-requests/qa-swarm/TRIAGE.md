@@ -79,10 +79,22 @@ before you bucket it, and Reject it when no such code exists.
 
 This rule comes before every other rule here. In the review of code that
 builds a spec, a finding from any source that cuts, replaces, or narrows a
-part that a **Complexity** reason of the [spec pass](SPEC.md) keeps is a
+part that a **Complexity** reason of the [plan pass](SPEC.md) keeps is a
 Reject, except for what the code builds beyond what the reason keeps. Triage
 a bug in a kept part as usual, and fix it inside the kept part; a fix that
 cuts, replaces, or narrows the part is a Decision.
+
+## Edge cases
+
+Review rounds drift toward edge cases, and each fix is new code that the next
+read reviews. Push back, in every round. A finding whose trigger needs an
+input or a state that no caller produces under intended use is a Reject, or
+a Park when the code is real and the PR did not touch it. Such triggers are
+a hand-edited file, a value that only this code writes, a race that one
+user's tool cannot hit, or a failure of the platform itself. Name the callers
+you checked in the reason. The exception is code where late incident bugs
+cluster: a guard, a redactor, secret handling, a parser of untrusted input,
+and a send, such as an email or a webhook. Triage findings there as usual.
 
 ## Design findings
 

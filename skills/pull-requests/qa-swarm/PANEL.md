@@ -57,7 +57,8 @@ settle it.
 
 Before a PR opens, one reviewer reads the branch with the Design and
 Anti-Overengineering lenses, so the design is settled before a person reads
-it. Cast it on the Review lane and
+it. When `pull-requests.antiOverengineering` in the user's agent
+instructions is `off`, it reads with the Design lens alone. Cast it on the Review lane and
 give it the brief above for the branch diff against the base: fill each
 `<placeholder>` yourself, with no Context block. When the runtime cannot
 reach the Review lane's model, run the pass on the strongest model you have
@@ -83,6 +84,27 @@ After the design pass, compare the branch with the Cost that its spec or
   the lane gate and the count again. When the branch is still over, add a
   Decision row to the PR body with the count, the estimate, and the lines the
   kept hunks cite.
+
+## Prune pass
+
+Review fixes add code. Some of it is a guard, a fallback, a retry, or a check
+for an edge case that the goal does not need, and each piece is new code for
+the next read. The prune pass cuts it. Run it once, right before the first
+final read, when the fixes since the first panel round,
+`git diff <round 1 head>...HEAD`, change production code. Skip it when
+`pull-requests.antiOverengineering` in the user's agent instructions is
+`off`, or when no read is left to cover its cuts.
+
+Cast it like the design pass, with the Anti-Overengineering lens narrowed to
+its **delete** rung. Give it the fix diff and the ledger's findings with their
+answers. Keep a hunk that closes a blocker or a major with a trigger that a
+real input reaches, and every hunk of the guard, redaction, secret,
+untrusted-input, and send code in **Edge cases** of
+[`TRIAGE.md`](TRIAGE.md#edge-cases). Cut each other hunk that the rung flags,
+without triage. Run the lane gate, commit the cuts, and note each one in the
+ledger with the finding whose fix it cuts. The pass runs outside the round
+count and `hedge proof`, and the final read reviews its cuts with the fixes.
+Done when every flagged hunk is cut or kept with its reason.
 
 ## Levels
 

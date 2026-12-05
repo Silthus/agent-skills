@@ -2,8 +2,9 @@
 name: qa-swarm
 description: >-
   Take a PR to review-ready with a cross-model reviewer panel, and review
-  draft specs for overengineering. Use when a PR gets its review, when the
-  user asks for a QA swarm, or before a spec is published.
+  draft plans for overengineering. Use when a PR gets its review, when the
+  user asks for a QA swarm, or before a spec, an issue, or a map is shaped
+  or published.
 metadata:
   requires: code-review tdd
   credits:
@@ -22,7 +23,7 @@ metadata:
     - skill: overengineering-review, the payoff ranking
       author: markoblogo
       url: "https://github.com/markoblogo/abvx-agent-skills"
-    - skill: spec-kit constitution gates, the gates of the spec pass
+    - skill: spec-kit constitution gates, the gates of the plan pass
       author: GitHub (MIT)
       url: "https://github.com/github/spec-kit"
 ---
@@ -37,7 +38,8 @@ the lenses, how many reads run, and when the loop ends, because a review loop
 past its budget mostly finds bugs in its own fixes. Only blockers and majors
 move the loop.
 
-For a draft spec, run the [spec pass](SPEC.md) instead of the steps below.
+For a draft plan, a spec or the issue or map of `build`, run the
+[plan pass](SPEC.md) instead of the steps below.
 
 ## Rules
 
@@ -203,7 +205,8 @@ prints them; answer them with `hedge proof respond ... --round final-<n>`. A fin
 counts toward the budget. A fix from a final read is a new commit, so it gets
 its own final read while the budget lasts; at the budget, the rule above
 applies. The last read of the review phase covers every fix since the first
-panel with the Correctness lens. Skip the final read when a review already
+panel with the Correctness lens. Run the [prune pass](PANEL.md#prune-pass)
+once, right before the first final read, so that read covers its cuts. Skip the final read when a review already
 covered HEAD. A Fix item you cannot
 close becomes a Decision, and the handoff is Blocked.
 
