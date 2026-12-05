@@ -73,7 +73,7 @@ Done when every lane you started has a result you checked, per **When a lane com
 
 ### 3. Shape it together
 
-Before the pack, list the kickoff intake items of the stacks you expect, per `INTAKE.md` of the `draft-pr` skill. Answer each with its recommended answer, and put each one that is an important question into the pack. Run the plan pass in `SPEC.md` of the `qa-swarm` skill on the map and its tickets, unless `pull-requests.antiOverengineering` in the user's agent instructions is `off`: edit the map and the tickets with each Fix and Call item, and put each of its Decisions into the pack. Then run **Shape** in [SHAPE.md](SHAPE.md). After the go, close each `prototype` ticket the human accepted, turn the fog that is now sharp into tickets with their briefs, intake answers, and contracts, and wire the blocking. Ask each secret a stack needs on its own card.
+Before the pack, list the kickoff intake items of the stacks you expect, per `INTAKE.md` of the `draft-pr` skill. Answer each with its recommended answer, and put each one that is an important question into the pack. Run the plan pass in `SPEC.md` of the `qa-swarm` skill on the map, its tickets, and the draft `implement` briefs and contracts that the pack proposes, unless `pull-requests.antiOverengineering` in the user's agent instructions is `off`: edit them with each Fix and Call item, and put each of its Decisions into the pack. Then run **Shape** in [SHAPE.md](SHAPE.md). After the go, close each `prototype` ticket the human accepted, turn the fog that is now sharp into tickets with their briefs, intake answers, and contracts, and wire the blocking. Ask each secret a stack needs on its own card.
 
 Done when the go is on the map and every ticket on the frontier has its brief.
 
@@ -81,7 +81,7 @@ Done when the go is on the map and every ticket on the frontier has its brief.
 
 Start one lane for every unblocked, unclaimed ticket, and again each time a ticket closes. When a lane comes back, read its ticket, check its done, and name the result in the thread as a link, per [LANES.md](LANES.md). A decision that is not important is the worker's: it writes a decision line on its ticket, and you collect those lines for the return. Send work on an open ticket's files to that ticket's lane. Chart each other follow-up as its own ticket. A follow-up that opens a new front runs `impact` **Worth** and **Start** first, and one past the destination goes to **Out of scope** and into the return.
 
-When a ticket closes, add its line to **Decisions so far** and graduate the fog its answer made sharp.
+When a ticket closes, add its line to **Decisions so far** and graduate the fog its answer made sharp. Run the plan pass on each `implement` ticket that graduates after the go, as in step 3, before its lane starts.
 
 Done when every `implement` ticket that can start has handed over its pull requests, and every other open ticket is closed or blocked by one of them.
 

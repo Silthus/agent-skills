@@ -89,11 +89,12 @@ After the design pass, compare the branch with the Cost that its spec or
 
 Review fixes add code. Some of it is a guard, a fallback, a retry, or a check
 for an edge case that the goal does not need, and each piece is new code for
-the next read. The prune pass cuts it. Run it once, right before the first
-final read, when the fixes since the first panel round,
-`git diff <round 1 head>...HEAD`, change production code. Skip it when
-`pull-requests.antiOverengineering` in the user's agent instructions is
-`off`, or when no read is left to cover its cuts.
+the next read. The prune pass cuts it. Run it once, after the fixes of the
+last planned panel round and before you decide on a final read, when the
+fixes since the first panel round, `git diff <round 1 head>...HEAD`, change
+production code. Skip it when `pull-requests.antiOverengineering` in the
+user's agent instructions is `off`, or when no read is left to cover its
+cuts.
 
 Cast it like the design pass, with the Anti-Overengineering lens narrowed to
 its **delete** rung. Give it the fix diff and the ledger's findings with their
@@ -102,9 +103,13 @@ real input reaches, and every hunk of the guard, redaction, secret,
 untrusted-input, and send code in **Edge cases** of
 [`TRIAGE.md`](TRIAGE.md#edge-cases). Cut each other hunk that the rung flags,
 without triage. Run the lane gate, commit the cuts, and note each one in the
-ledger with the finding whose fix it cuts. The pass runs outside the round
-count and `hedge proof`, and the final read reviews its cuts with the fixes.
-Done when every flagged hunk is cut or kept with its reason.
+ledger with the finding whose fix it cuts. When a cut removes a fix that a
+round answered `fixed in <sha>`, run `hedge proof respond` for that round
+again with that answer changed to `rejected: <why the finding needs no fix>,
+fix pruned in <sha>`. A cut moves HEAD, so a final read reviews the cuts
+with the fixes, even when a panel round covered the HEAD before them. The
+pass runs outside the round count and `hedge proof`. Done when every flagged
+hunk is cut or kept with its reason, and every answer matches HEAD.
 
 ## Levels
 

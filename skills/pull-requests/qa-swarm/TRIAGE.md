@@ -87,14 +87,16 @@ cuts, replaces, or narrows the part is a Decision.
 ## Edge cases
 
 Review rounds drift toward edge cases, and each fix is new code that the next
-read reviews. Push back, in every round. A finding whose trigger needs an
-input or a state that no caller produces under intended use is a Reject, or
-a Park when the code is real and the PR did not touch it. Such triggers are
-a hand-edited file, a value that only this code writes, a race that one
-user's tool cannot hit, or a failure of the platform itself. Name the callers
-you checked in the reason. The exception is code where late incident bugs
-cluster: a guard, a redactor, secret handling, a parser of untrusted input,
-and a send, such as an email or a webhook. Triage findings there as usual.
+read reviews. Push back, in every round, unless
+`pull-requests.antiOverengineering` in the user's agent instructions is
+`off`. A finding whose trigger needs an input or a state that no caller
+produces under intended use is a Reject, or a Park when the code is real and
+the PR did not touch it. Such triggers are a hand-edited file, a value that
+only this code writes, or a race that one user's tool cannot hit. Name the
+callers you checked in the reason. Loss of data is never such a case. The
+exception is code where late incident bugs cluster: a guard, a redactor,
+secret handling, a parser of untrusted input, and a send, such as an email
+or a webhook. Triage findings there as usual.
 
 ## Design findings
 
