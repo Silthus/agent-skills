@@ -77,11 +77,14 @@ After the design pass, compare the branch with the Cost that its spec or
 
 - Within 1.5 times the estimate, or no estimate: nothing runs. With no
   estimate, write `Size: no estimate` in the PR body.
-- Over 1.5 times the estimate: one delete pass runs. Cast it like the design
+- Over 1.5 times the estimate: one delete pass runs, unless
+  `pull-requests.antiOverengineering` in the user's agent instructions is
+  `off`. Cast it like the design
   pass, with the Anti-Overengineering lens narrowed to its **delete** rung, and
   give it the spec and the worth line. Each hunk that cites no spec line and
   no worth line is a delete finding. Cut each one without triage, then run
-  the lane gate and the count again. When the branch is still over, add a
+  the lane gate and the count again. When the branch is still over, or the
+  pass did not run, add a
   Decision row to the PR body with the count, the estimate, and the lines the
   kept hunks cite.
 
