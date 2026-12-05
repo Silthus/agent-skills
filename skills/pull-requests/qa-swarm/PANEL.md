@@ -108,8 +108,10 @@ without triage. Run the lane gate, commit the cuts, and note each one in the
 ledger with the finding whose fix it cuts. When a cut removes a fix that a
 round answered `fixed in <sha>`, run `hedge proof respond` for that round
 again with that answer changed to `rejected: <why the finding needs no fix>,
-fix pruned in <sha>`. A cut moves HEAD, so a final read runs, even when a
-panel round covered the HEAD before the cuts. The
+fix pruned in <sha>`. Cut a whole fix commit with `git revert <sha>`, so the
+review carries across it, as `hedge proof review --help` says. Any other cut
+moves HEAD, so a final read runs, even when a panel round covered the HEAD
+before the cuts. The
 pass runs outside the round count and `hedge proof`. Done when every flagged
 hunk is cut or kept with its reason, and every answer matches HEAD.
 
