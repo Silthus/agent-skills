@@ -83,8 +83,7 @@ After the design pass, compare the branch with the Cost that its spec or
   pass, with the Anti-Overengineering lens narrowed to its **delete** rung, and
   give it the spec and the worth line. Each hunk that cites no spec line and
   no worth line is a delete finding. Cut each one without triage, then run
-  the lane gate and the count again. When the branch is still over, or the
-  pass did not run, add a
+  the lane gate and the count again. When the branch is still over, add a
   Decision row to the PR body with the count, the estimate, and the lines the
   kept hunks cite.
 
@@ -109,8 +108,8 @@ without triage. Run the lane gate, commit the cuts, and note each one in the
 ledger with the finding whose fix it cuts. When a cut removes a fix that a
 round answered `fixed in <sha>`, run `hedge proof respond` for that round
 again with that answer changed to `rejected: <why the finding needs no fix>,
-fix pruned in <sha>`. A cut moves HEAD, so a final read reviews the cuts
-with the fixes, even when a panel round covered the HEAD before them. The
+fix pruned in <sha>`. A cut moves HEAD, so a final read runs, even when a
+panel round covered the HEAD before the cuts. The
 pass runs outside the round count and `hedge proof`. Done when every flagged
 hunk is cut or kept with its reason, and every answer matches HEAD.
 

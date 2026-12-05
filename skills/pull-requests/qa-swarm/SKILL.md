@@ -207,7 +207,7 @@ its own final read while the budget lasts; at the budget, the rule above
 applies. The last read of the review phase covers every fix since the first
 panel with the Correctness lens. Run the [prune pass](PANEL.md#prune-pass)
 once, after the fixes of the last planned panel round and before you decide
-on a final read, so a final read covers its cuts. Skip the final read when a review already
+on a final read. Skip the final read when a review already
 covered HEAD. A Fix item you cannot
 close becomes a Decision, and the handoff is Blocked.
 

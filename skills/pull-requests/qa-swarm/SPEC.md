@@ -55,10 +55,9 @@ Triage each finding per [`TRIAGE.md`](TRIAGE.md), with the plan in place of
 the diff. A Fix or Call item is an edit to the draft. A part that the
 author or the user keeps against a finding keeps a one-line reason under a
 **Complexity** heading: in a spec's **Further Notes**, or in the **Notes** of
-the issue or the map. Copy each reason into the description of the pull
-request that builds the kept part, under its Decisions, so that every panel
-brief for that code carries it on its `Kept by the spec:` line,
-per [`PANEL.md`](PANEL.md#brief), and triage protects them per
+the issue or the map. Copy each reason into the Decisions of the pull
+request that builds the kept part, where its reviewers read it, and triage
+protects them per
 [Kept by the spec](TRIAGE.md#kept-by-the-spec). Keep the findings in a
 ledger file outside the repository. The pass runs once, outside the round
 count and `hedge proof`.
