@@ -11,6 +11,7 @@ A lane's prompt is context pointers and the lane rules, never a restatement of t
 - the skill for its type, per **Tickets** in [MAP.md](MAP.md);
 - its model and effort, from the model selection policy in the user's agent instructions, when one exists;
 - the map's `Lessons:` line from **Notes**, when it has one;
+- its cap, when you set one, in active turns: time the lane waits on a card or on the human never counts;
 - for a `prototype` ticket that changes an existing UI, the order to run the `usage-brief` skill at element scope first;
 - the **lane rules** below, verbatim.
 
@@ -23,7 +24,7 @@ A preparation, review, or harvest worker without a ticket gets a short prompt of
 - Work in your own worktree. Fetch `origin` and branch from `origin/<default branch>`, or from the pushed branch you continue.
 - Check each fact marked `predicted:` with a read on your branch before your first test, and name each wrong one in your first ticket comment.
 - Ask the human nothing. Take each mechanical decision that stays inside the signed brief and ticket scope, and write it on the ticket as a decision line, per `pr-description`, with the option you rejected.
-- For any fork that changes a settled commitment of the brief, a contract, user-visible behavior, or scope, park: post a ticket comment with what you found, the question, and your recommended answer first, add the label `wayfinder:awaiting-human`, and make the last line of your final message `NEEDS_HUMAN: <the question>`. The thread that started you asks for you and sends you the answer. When the answer comes, write it on the ticket as a decision line, remove the label, and go on.
+- For any fork that changes a settled commitment of the brief, a contract, user-visible behavior, or scope, or that rests on the human's own idea, park: post a ticket comment with what you found, the question, and your recommended answer first, add the label `wayfinder:awaiting-human`, and make the last line of your final message `NEEDS_HUMAN: <the question>`. The thread that started you asks for you and sends you the answer. When the answer comes, write it on the ticket as a decision line, remove the label, and go on.
 - Every claim is an artifact linked from the ticket: for a behavior change, the test failing before the change and the same test passing after it; the repository's gate green on the pull request head; for a browser UI change, the `ui-walk` proof of the `qa-swarm` skill. An artifact you cannot produce is a park.
 - Run every gate unpiped and read its exit code before you push.
 - Before a production action that fans out and cannot be undone, give the job a kill switch it checks before each unit, run it on one unit, and park.
@@ -66,15 +67,17 @@ Read the ticket first, then check its **done** before you name the result in the
 Send a done that fails this check back to the same lane with what is missing. Then act on the ticket's state:
 
 - **Closed** → add its line to the map, and start the tickets it unblocked. For an `implement` ticket, run `hedge secret drop --lane <owner/repo#n>` when the `hedge` CLI is installed.
-- **Open, with a pull request** → link and watch the pull request from this thread; in T3 Code, `link_pull_request` and `watch_pull_request` with `until: "merged"`, since a subthread cannot hold a watch. Post the lane record again with a `PR:` line for each pull request you checked, and carry those lines into each later record of the ticket. When a watch wakes you with a failed check, a review, or a conflict, send the event with the head and the pull request link to the lane's child thread with `t3_thread_send`. A send to a finished child thread starts a new task in the same worktree.
+- **Open, with a pull request** → link and watch the pull request from this thread; in T3 Code, `link_pull_request` and `watch_pull_request` with `until: "merged"`, since a subthread cannot hold a watch. Post the lane record again with a `PR:` line for each pull request you checked, and carry those lines into each later record of the ticket. When a watch wakes you with a failed check, a review, or a conflict, send the event with the head and the pull request link to the lane's child thread with `t3_thread_send`. A send to a finished child thread starts a new task in the same worktree. An order to merge or restack names the pull request and its `baseRefName` that you read this turn, never a merge base: the lane computes the base from its own branch.
 - **Open, `wayfinder:awaiting-human`** → a **critical point**, per [SHAPE.md](SHAPE.md).
 - **Open, and the lane failed or is silent** → read it once with `task_status`. After a usage limit, send it `Continue where you left off.` once the provider is back. Stop a stalled lane with `task_cancel` and start a successor from its pushed branch and ticket comments. Write one ❌ line on the map for each lane you lose.
 
-A hung lane never comes back. On every wake and every message of the human, run `hedge lanes <map URL>` when the `hedge` CLI is installed, and act on each line it prints as above; a finished lane whose open pull requests you watch needs nothing, and a lane that needs the human goes through **Critical point** in [SHAPE.md](SHAPE.md) first. Read each worker without a ticket, and, without `hedge`, each lane, once with `task_status` after 30 silent minutes. When you end a turn with lanes running and no pull request watch armed, schedule one check of the lanes 30 minutes out; in T3 Code, one `schedule_task` bound to this thread. Send each message to a lane with `t3_thread_send` to its child thread.
+A hung lane never comes back. On every wake and every message of the human, run `hedge lanes <map URL>` when the `hedge` CLI is installed, and act on each line it prints as above; a finished lane whose open pull requests you watch needs nothing, and a lane that needs the human goes through **Critical point** in [SHAPE.md](SHAPE.md) first. Read each worker without a ticket, and, without `hedge`, each lane, once with `task_status` after 30 silent minutes. When you end a turn with lanes running and no pull request watch armed, schedule one check of the lanes 30 minutes out; in T3 Code, one `schedule_task` bound to this thread. Send each message to a lane with `t3_thread_send` to its child thread. An order that reverses an earlier one starts with `This replaces <the earlier order>`; first cancel or edit the earlier order while it is still queued (`t3_queue` in T3 Code).
 
 ## Merge
 
 This thread merges; a lane never does. Merge when the steer at the **Return**, or the user's agent instructions, allow it, per **Merge** in the `rollout` skill, for the pull requests at the heads the return named. A pull request whose head moved goes back to its lane. After each merge, send the lane `merged <owner/repo#n> <merge sha>`: it runs `rollout` from Deploy, resolves its ticket once the stack is done, and ends.
+
+A hunk that a pull request owes but cannot carry, such as a docs line, ships as its own pull request. Never move it onto another pull request that can still be parked.
 
 ## After a compaction or a restart
 

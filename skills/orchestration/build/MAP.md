@@ -15,7 +15,7 @@ The map and its tickets live in the **map tracker**: the tracker the user's agen
 
 The map body is Wayfinder's, with an `## Impact` section after **Destination** that holds the result of `impact`. **Notes** say that execution stays inside the map and name this thread. **Decisions so far** holds one line per closed ticket and one decision line, per `pr-description`, for each answer the human gave.
 
-Read the map's state with the frontier query of the tracker doc, per Wayfinder; `hedge frontier <map URL>`, when the `hedge` CLI is installed, returns every ticket's state in one call. The tracker is the truth. A lane, a worker's last message, and your own context are caches.
+Read the map's state with the frontier query of the tracker doc, per Wayfinder; `hedge frontier <map URL>`, when the `hedge` CLI is installed, returns every ticket's state in one call. The tracker is the truth. A lane, a worker's last message, and your own context are caches. Name a pull request's state, the slice that closes a ticket, or a code fact only after you read it this turn: the pull request itself, the design ticket's newest comment, or the file at its line. Mark a claim you carry from earlier as `predicted:`.
 
 ## Tickets
 
