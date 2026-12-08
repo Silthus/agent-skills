@@ -24,12 +24,24 @@ Headed sections, each a few short lines:
 - **What we are doing**: the fix, the alert, the recovery, each with its state.
 - **Next update**: when, or on what event.
 
+## Status page update
+
+For end users, on the public status page. A person publishes it; you draft it. Two to four sentences:
+
+1. What users experience now, in the product's terms, such as "Function tests return an error".
+2. What still works, such as "Live workflows and sends are not affected".
+3. What we are doing, and when the next update comes.
+
+Name no customer, no count, no internal system, and no cause you have not pinned. In a security incident, describe the symptom only, such as "temporarily unavailable due to maintenance", until Security clears a disclosure. Move the status forward only when the evidence does: investigating, identified, monitoring, then resolved.
+
+> Testing functions and workflows is temporarily unavailable due to maintenance. Live workflows, destinations, and sends are not affected. We will post an update when testing is available again.
+
 ## Impact canvas
 
 For customer comms. Copy the canvas the skill's settings name, or else an earlier incident canvas in the same workspace. Build it in this order, top to bottom:
 
 1. **TL;DR**: three to five lines that a reader stops after.
-2. **Handover**: keep it current from the first draft. What has run and what has not, and each open task with its owner and deadline, including when recoverable data expires.
+2. **Handover**: keep it current from the first draft. What has run and what has not, each open task with its owner and deadline, including when recoverable data expires, and the status page's state.
 3. **Summary**: the one-line update, and a timeline chart when the window has a shape worth seeing.
 4. **Breakdown**: one table per dimension of the impact checklist. Attach a CSV when a table runs long.
 5. **Customers**: one table per region. Columns: priority, customer, project, revenue, owner, items hit, items affected, wrong records, recoverable loss, permanent loss, what did not run on the customer's side, and who does what next.

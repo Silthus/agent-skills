@@ -13,12 +13,12 @@ Before your first query, read this skill's settings in the user's agent instruct
 
 **Update path.** For a new investigation, or when the lead asks to widen one, use the steps below. For an update or a customer draft on an incident already investigated:
 
-1. Give every open task and dated deadline its current state: from the canvas's Handover section, or from the incident channel when the canvas has none.
+1. Give every open task and dated deadline its current state: from the canvas's Handover section, or from the incident channel when the canvas has none. Include the status page: posted or not, and whether its last update still matches what customers see.
 2. Treat the canvas, posted numbers, and replies to customers as claims, as step 1 says.
 3. Reuse a count only from saved evidence that meets Pinned numbers, and give the time its query ran. Re-query every whole, every other count, and every fact that changes, such as recovery state and which fixes are live. While a query runs, call that number unknown.
 4. Draft in the format from [references/updates.md](references/updates.md).
 
-Done when every number in the draft has a saved query and its run time, and every Handover task, deadline, and reply already sent has a state you checked.
+Done when every number in the draft has a saved query and its run time, every Handover task, deadline, and reply already sent has a state you checked, and the status page reminder from Status page is in the update.
 
 ## Pinned numbers
 
@@ -37,6 +37,15 @@ Every number and every claim you report, such as "the emails were dropped" or th
 
 When a number or claim you sent changes, write the correction on its own line, before the new one: "Correction: 12,000 runs need a resume. The right count is 3 runs (0.03% of 12,000); the other 11,997 went on or stopped at their last step." Call a claim you cannot prove "unknown", and say what would prove it.
 
+## Status page
+
+End users read the status page, not the incident channel. When customers can see the failure or a mitigation, the status page needs a post, and only a person can publish one. Remind the lead in every status until the post matches what customers see:
+
+- Say whether customers can see the incident. A mitigation counts: a block, a kill switch, or a feature turned off, such as tests that now return an error.
+- When they can, say whether the status page is posted and current, and recommend the post or update it needs. Update it when what customers see changes: a new block, a feature back, the bleeding stopped, or the incident resolved.
+- Draft the post in the format from [references/updates.md](references/updates.md). When the incident tool can draft a status page update for a person to publish, draft it there. Never publish one yourself.
+- A security incident gets a post too. Describe only what customers see, such as "Function tests are temporarily unavailable due to maintenance". Leave out the vulnerability, the attack, and the cause until Security clears a disclosure. Tell the lead that a person must be awake to publish the post and its updates, for as long as the block holds.
+
 ## Steps
 
 1. **Size it before you judge it.**
@@ -50,8 +59,9 @@ When a number or claim you sent changes, write the correction on its own line, b
      - what is unknown, and the queries still running
      - the earliest deadline, such as recoverable data that expires within days
    - In the first status, recommend declaring an incident when customer data or messages were lost, sent twice, or sent wrongly, when more than one customer is hit, or when the failure was silent.
+   - In the first status, give the status page reminder from Status page.
 
-   Done when the first status is sent, names the span searched, and says whether to declare.
+   Done when the first status is sent, names the span searched, says whether to declare, and says whether the status page needs a post.
 
 2. **Run the workstreams.** Give each worker the signature, the window, the evidence folder, the skill's settings entry from the user's agent instructions, the Pinned numbers section, and its workstream's done line. Use the model and effort from the user's model table, with read-only access. When that model cannot start, run the worker on a model that can, and name the swap in the next status. Check their reports against each other, and send the lead a status whenever a headline number is pinned or changes. Done when every workstream meets its done line or names what blocks it. When you cannot start workers, run the workstreams yourself in this order: bleeding, impact, recovery, root cause, alerting.
    - **Bleeding**: is it still happening? Watch for the fix to land, and give the time of the last failure. The bleeding has stopped when the trigger has come back without failures. When failures follow a schedule, such as a weekly batch, the next scheduled run is the test. Done when you give the last failure and the clean trigger run, or name the run that is the next test.
@@ -60,7 +70,7 @@ When a number or claim you sent changes, write the correction on its own line, b
    - **Root cause**: keep the *mechanism* apart from the *cause*. The mechanism is how the failure happens, such as "the time budget counts paused time". The cause is why it happened then, such as "a batch job overloaded the workers". Keep a table of hypotheses with the evidence for and against each one, and drop one only on evidence that you name. Done when one cause has evidence and every competing one has a reason it was dropped, or when you can name what is unknown and the trace, metric, or log that would settle it.
    - **Alerting**: why nobody knew, and the alert that would have fired. Done when you name its query, its threshold set from the measured failure, and the time it would have fired.
 
-3. **Draft the updates.** Use the format the lead asks for from [references/updates.md](references/updates.md). For a full investigation, draft all three formats as the evidence comes in. A draft is ready when every number and claim in it is pinned.
+3. **Draft the updates.** Use the format the lead asks for from [references/updates.md](references/updates.md). For a full investigation, draft all four formats as the evidence comes in. A draft is ready when every number and claim in it is pinned.
 
 4. **Plan the recovery.** Recovery reaches customers a second time, so these rules hold:
    - Every message goes out once. Before you resume or replay anything, prove which messages already went out. Find out what a built-in rerun does to each item: whether it restarts at the send step and sends again, or starts past it and sends nothing.
@@ -71,7 +81,7 @@ When a number or claim you sent changes, write the correction on its own line, b
 
    Done when every affected item has a recovery path, evidence that it is lost, or an unknown with the check that would settle it. Give each recovery path the date its data expires, or say it is unknown.
 
-5. **Hand over and close.** When someone takes over, check that the Handover section is current, and add each script's purpose, whether it has run, and its exact commands. After the incident, log what went wrong with the `lessons` skill and offer the user a retro.
+5. **Hand over and close.** When someone takes over, check that the Handover section is current, and add each script's purpose, whether it has run, and its exact commands, and the status page's state with the next update it owes. Before close, the status page post is resolved, or the lead decided against a post. After the incident, log what went wrong with the `lessons` skill and offer the user a retro.
 
    Done when the Handover section lists what has run, each open task with its owner and deadline, and each script's commands, and the lesson is logged.
 
