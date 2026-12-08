@@ -44,8 +44,17 @@ instructions already answer.
   production shape; the switch-off path.
 - **UI**: the flag; the sandbox test user; the screens to prove.
 
+- **Delivery state**: a change to whether a persisted send is failed,
+  requeued, retried, or dropped owes `live-run`, `prod-shape`, and
+  `shadow-diff`, whatever its tests drive. Take its production count, per
+  **Worth** in `impact`, before the build starts.
+
 Delivery contracts, such as idempotency, retention, and retries, are critical
-decisions: ask each as its own question, not as an intake item.
+decisions: ask each as its own question, not as an intake item. When whether a
+request reached the provider decides fail or requeue, the design names the
+signal that shows it and proves that signal against a real loopback server
+(busy pool, reused keep-alive socket, abort during connect, abort after write)
+before the first review.
 
 ## Steps
 
