@@ -93,8 +93,7 @@ Done when all six are written down.
 
 ## 2. Open the draft
 
-1. Run the [design pass](PANEL.md#design-pass) when no PR exists yet, and fix
-   what holds before anything else.
+1. Before opening a PR, follow [Design pass](PANEL.md#design-pass) and its size check. Fix what holds.
 2. Run the **lane gate** that the user's agent instructions or the repo's
    agent docs name. When they name none, the repo's full local gate is the
    lane gate: the formatter, lint, typecheck, and tests that its agent docs,
@@ -134,7 +133,7 @@ A round works on one HEAD. Run its steps in order.
 1. **Review.** Run `hedge proof level` before round
    one, and set another level now when the user's PR workflow says, since
    the first read pins it. The user's own request for a QA swarm in the
-   thread takes level high. Then start round one on HEAD without naming lenses:
+   thread takes level high. If you deferred Design, recheck [Design pass](PANEL.md#design-pass) now. Start round one on HEAD with the default lenses:
    `hedge proof review --repo <owner/repo> --pr <number> --commit <full SHA>`.
    The CLI prints the level line and runs the lenses of the
    [level](PANEL.md#levels). Add `--lens security` when the diff has a hunk
@@ -148,7 +147,7 @@ A round works on one HEAD. Run its steps in order.
    one call with `hedge proof review --wait`, and call it again while it exits
    2. `hedge proof show` prints each lens with its model and raw answer. Exit 1
    names a lens that failed twice: run the same `review --lens` command, which
-   reruns only the failed lenses. The same command resumes an unfinished
+   reruns only the failed lenses. Repeat every `--knowledge` argument too. The same command resumes an unfinished
    round. The CLI saves the joined answers as the round's findings; keep your
    triage in the ledger. Do not edit the files under review while the panel
    runs. A timeout, an error, or no reply is not approval.

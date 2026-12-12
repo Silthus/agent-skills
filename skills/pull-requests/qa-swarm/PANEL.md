@@ -49,29 +49,46 @@ received.
 The brief is `brief.md` in the Hedge engine's [panel folder](https://github.com/PostHog/hedge/tree/main/packs/pull-requests/lib/panel), which is
 `~/.local/share/hedge/engine/packs/pull-requests/lib/panel` where Hedge is
 installed. Hedge owns it, and `hedge proof review --lens` fills it. The
-Design and Anti-Overengineering lenses get no Context block: they judge the
+standalone Design and Anti-Overengineering lenses get no Context block: they judge the
 design from the goal and the code alone, so the author's framing cannot
 settle it.
 
 ## Design pass
 
-Before a PR opens, one reviewer reads the branch with the Design and
-Anti-Overengineering lenses, so the design is settled before a person reads
-it. When `pull-requests.antiOverengineering` in the user's agent
-instructions is `off`, it reads with the Design lens alone. Cast it on the Review lane and
-give it the brief above for the branch diff against the base: fill each
-`<placeholder>` yourself, with no Context block. When the runtime cannot
-reach the Review lane's model, run the pass on the strongest model you have
-and report the substitution as a gap. Triage each finding per [`TRIAGE.md`](TRIAGE.md), fix the Fix and Call
-items, and keep the findings in a ledger file outside the repository. When
-the PR opens, copy them into its ledger, so the first review sees them as
-settled. The pass runs once, before and outside the round count and
-`hedge proof`; the review that follows reads its fixes. Done when every
-finding has a bucket and every Fix and Call item is committed.
+Before opening a PR, use the separate reviewer below unless your PR workflow
+explicitly allows a combined design check. Run the size check below either way.
+
+**Combined design check.** Defer Design to round one only for a settled,
+reversible one-off that follows an existing design and forecasts low risk and
+a non-critical tier. Use a separate reviewer for a new contract, boundary or
+durable state, a sensitive change, a specialist or explicitly requested pass,
+a size overrun, or any doubt.
+
+Confirm those conditions and an actual low level without danger before the
+first read. Add `--lens design` to the default panel. Unless
+`pull-requests.antiOverengineering` is off, also pass
+`--knowledge design=<panel-folder>/anti-overengineering.md` using the folder
+under **Brief**. This one reviewer sees the PR context. Fixes use the normal
+read budget.
+
+If a condition fails, the rubric is unavailable or a design choice surfaces
+later, run the separate reviewer and all required specialist checks. Keep
+the pinned limits. Stop if you cannot get the required coverage.
+
+**Separate reviewer.** Run once outside `hedge proof` and the read budget,
+before the draft or as soon as the combined check no longer applies. Cast one
+Review lane reviewer. Give it the branch diff against the base and the brief
+above with each placeholder filled and no Context block. Include Design and,
+unless disabled, Anti-Overengineering. If the Review lane is unavailable,
+use the strongest model available and report the substitution as a gap.
+
+Triage per [TRIAGE.md](TRIAGE.md). Commit each Fix and Call before the next
+read. Keep findings and answers outside the repository and copy them into
+the PR ledger as soon as it exists. The next read covers the fixes.
 
 ### Size contract
 
-After the design pass, compare the branch with the Cost that its spec or
+Before the draft, compare the branch with the Cost that its spec or
 `impact` worth line states: production lines and new concepts. Run
 `hedge pr size --base <base> --lines <n> --concepts <n>`.
 

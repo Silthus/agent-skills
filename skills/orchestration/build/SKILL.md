@@ -25,13 +25,13 @@ For everything else, read the request, the thread, and the code it touches, then
 
 Run the **consent and rewrite test** on every scope and architecture commitment in the brief:
 
-1. **Consent:** Did the user's request, an accepted prior decision, or an existing contract already settle this? An agent's own plausible default or recommendation is an option to offer, never proof that the choice is settled.
+1. **Consent:** Did the user's request, an accepted prior decision, or an existing contract already settle this? Check how the current product handles the same case before reopening it. An agent's own plausible default or recommendation is an option to offer, never proof that the choice is settled.
 2. **Rewrite:** Would a different defensible answer change what ships to a user or caller, how much we build, which module or team owns durable state or a contract, or force rewriting a pull request?
 
 Any commitment that fails **Consent** and triggers **Rewrite** is **unsettled**. Mechanical details (names, file layout, internal helpers, test seams, review fixes) stay out of the brief and belong to the agent unless the thread's mode keeps them for the human.
 
 - **Nothing unsettled** (every commitment traces to the user's request, a prior decision, or an existing contract): go straight to **Judge**.
-- **One or more unsettled commitments**: settle them with the signer before writing production code, per [SHAPE.md](SHAPE.md) (the human by default; the user's mode skill says when the agent and council settle them instead). Read-only research and throwaway prototypes may run first so the brief brings concrete facts. When the request is a `one-off`, ask the brief card right here before the first edit; when preparation (`research`, `prototype`, `contract`, or a map) is needed first, carry the brief into the Shape step of `ISSUE.md` or `MAP.md`.
+- **One or more unsettled commitments**: settle them with the signer before writing production code, per [SHAPE.md](SHAPE.md) (the thread's mode names the signer and when to consult the council). Read-only research and throwaway prototypes may run first so the brief brings concrete facts. When the request is a `one-off`, ask the brief card right here before the first edit; when preparation (`research`, `prototype`, `contract`, or a map) is needed first, carry the brief into the Shape step of `ISSUE.md` or `MAP.md`.
 
 Done when every scope and architecture commitment is either bypassed as trivial, traced to an existing source, or settled by the signer before the first production edit.
 
@@ -48,7 +48,7 @@ Read the request, the thread so far, and the code it touches. Size strictly by p
 
 Then add each **first step** whose test holds. A first step other than `research` makes the size at least `issue`.
 
-- `research`: a fact outside this repository decides the shape, such as a third-party API, a price, or a limit.
+- `research`: a fact outside the repository still decides the design after a direct check of the primary source or running system. Use the `research` skill for that investigation or when the user asks for it.
 - `prototype`: how it looks or behaves is open, such as a layout or a state model the human should see first.
 - `contract`: two slices or two workers will share an interface, a data shape, or a rollout rule, or the change moves a contract that a released client reads.
 

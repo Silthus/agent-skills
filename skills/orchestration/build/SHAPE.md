@@ -2,7 +2,7 @@
 
 The two moments where the thread and the human talk. **Shape** comes before production edits and settles the brief. **Return** comes after the build and ends with the human's steer. A **critical point** between them is a short shape round.
 
-Send the brief or pack so the human reads it in full before answering: use `send_to_user` when the harness has it and you ask with a question card, or post it in the final reply when asking in prose. The thread's mode skill says who signs the brief: the human in supervised and auto, or the agent with council advice in full (which opens the return with the brief and those decisions).
+Send the brief or pack so the human reads it in full before answering: use `send_to_user` when the harness has it and you ask with a question card, or post it in the final reply when asking in prose. The thread's mode skill says who signs the brief: the human in supervised and auto, or the agent in full. Follow the mode's council triggers. In full, open the return with the brief and the decisions.
 
 ## Shape
 
