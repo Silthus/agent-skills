@@ -166,6 +166,13 @@ and 24 hours after the deploy; a low one only the first. A PR with a flag-off
 hunk gets the same checks, and its one-hour check comes before any flag
 stage. A PR with no runtime change owes no watch.
 
+A flag on a **rare trigger**, such as a notice that shows only after an
+uncommon action, gathers too few showings at small stages to judge. At the
+one-hour Internal check, trigger it on purpose on the real path and save that
+trial as the Internal evidence. Once the trial proved what it shows, the later
+checks gate on errors and regressions: too few showings alone is no Hold.
+Offer the user a stage skip on that proof.
+
 Check one hour after each stage change, then every 24 hours, and right before
 the next stage. The last check before a stage is its gate. Schedule each check
 with the harness's scheduler: in T3 Code, one `schedule_task` bound to this
@@ -230,7 +237,8 @@ Each check ends in one verdict:
   - A support ticket clearly ties a breakage to the change.
   - Delivery failures, data loss, or a security problem that the change caused.
 - **Hold** when errors run 1.2 to 2 times the flag-off rate, a ticket might be
-  related, or too few events exist to judge.
+  related, or too few events exist to judge, except on a rare-trigger flag
+  whose trial passed, per **Stages**.
 - **Advance** otherwise.
 
 A roll-back signal must show in two checks at least 30 minutes apart. When a
