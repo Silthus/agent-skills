@@ -41,7 +41,9 @@ before you bucket it, and Reject it when no such code exists.
 
 - **Fix**: the problem is real, inside the goal, and has one sensible fix,
   and either the PR introduces it or it earns a build verdict under
-  **Worth** in the `impact` skill. Make the smallest honest fix and close every sibling site with it. Prefer
+  **Worth** in the `impact` skill. A base problem the PR makes easier to
+  reach counts as introduced by the PR, here and in every bucket below.
+  Make the smallest honest fix and close every sibling site with it. Prefer
   deleting an unneeded path to hardening it. A nit that breaks a named
   standard, such as a documented repo rule, is a Fix: it is cheap and it
   shortens the user's review. Copy that contradicts the decided design or its
