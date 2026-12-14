@@ -144,8 +144,8 @@ The default cadence, unless the user names another:
    `qa-swarm`. Then **mark the deploy** on each insight that the
    PR's Impact section links: in PostHog, an annotation at the deploy time
    that reads `<owner/repo>#<number> deployed`, scoped to that insight
-   (`dashboard_item`, the numeric ID behind the link's short ID), or for an
-   older link to a dashboard, to that dashboard. The impact reading compares
+   (`dashboard_item`, the numeric ID behind the link's short ID), or for any
+   link to a dashboard, to that dashboard. The impact reading compares
    the metric on both sides of this mark.
    Keep it off the whole project, where every chart would show it.
 2. **Sandbox**, only when `merge-risk` grades the PR high, calls it a one-way
