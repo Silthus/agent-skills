@@ -173,11 +173,13 @@ trial as the Internal evidence. Once the trial proved what it shows, the later
 checks gate on errors and regressions: too few showings alone is no Hold.
 Offer the user a stage skip on that proof.
 
-A check that saw no run of the changed path is not a clean check, and no
-stage widens on it. A path that runs only on a schedule, such as a weekly
-job, a Monday DM, or a weekly draw, holds at Internal until a check has read
-one real production run clean. Record a watch gap only where no run can come,
-never to skip that wait.
+A check on a changed path that has not run since the deploy, such as a cron
+job or a weekly digest, has nothing to judge. It holds the stage and does
+not count toward a second Hold in a row. Schedule the next check just after
+the path's next scheduled run, and advance only once a check has read one
+scheduled production run clean, with the flag on when it has one. A runtime
+change without a flag keeps its watch open until then. A rare-trigger flag
+whose trial passed follows the paragraph above instead.
 
 Check one hour after each stage change, then every 24 hours, and right before
 the next stage. The last check before a stage is its gate. Schedule each check
