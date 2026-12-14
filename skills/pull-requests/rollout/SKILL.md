@@ -173,6 +173,14 @@ trial as the Internal evidence. Once the trial proved what it shows, the later
 checks gate on errors and regressions: too few showings alone is no Hold.
 Offer the user a stage skip on that proof.
 
+A check on a changed path that has not run since the deploy, such as a cron
+job or a weekly digest, has nothing to judge. It holds the stage and does
+not count toward a second Hold in a row. Schedule the next check just after
+the path's next scheduled run, and advance only once a check has read one
+scheduled production run clean, with the flag on when it has one. A runtime
+change without a flag keeps its watch open until then. A rare-trigger flag
+whose trial passed follows the paragraph above instead.
+
 Check one hour after each stage change, then every 24 hours, and right before
 the next stage. The last check before a stage is its gate. Schedule each check
 with the harness's scheduler: in T3 Code, one `schedule_task` bound to this
