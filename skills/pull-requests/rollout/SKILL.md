@@ -173,6 +173,12 @@ trial as the Internal evidence. Once the trial proved what it shows, the later
 checks gate on errors and regressions: too few showings alone is no Hold.
 Offer the user a stage skip on that proof.
 
+A check that saw no run of the changed path is not a clean check, and no
+stage widens on it. A path that runs only on a schedule, such as a weekly
+job, a Monday DM, or a weekly draw, holds at Internal until a check has read
+one real production run clean. Record a watch gap only where no run can come,
+never to skip that wait.
+
 Check one hour after each stage change, then every 24 hours, and right before
 the next stage. The last check before a stage is its gate. Schedule each check
 with the harness's scheduler: in T3 Code, one `schedule_task` bound to this
