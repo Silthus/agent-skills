@@ -132,9 +132,11 @@ to 5 run at every stop.
    diff. At the Draft stop, hand off per **Handoff**.
 6. **Mark it ready** when **Stops** pick Ready or Merge, and at the Draft
    stop when **Ready on green** is on and the user did not say "draft PR"
-   for it. Wait for the **Ready gate** when **Ready on green** is on, else
-   for step 5. Request no reviewers; the repo
-   assigns them. Babysit it until every check and bot review that runs only
+   for it. Wait for the **Ready gate** before marking the PR ready at
+   every Ready stop and whenever **Ready on green** is on. Only at Merge
+   with **Ready on green** off can you mark it ready after step 5 alone.
+   Request no reviewers. The repo assigns them.
+   Babysit it until every check and bot review that runs only
    on ready PRs has finished on the head, each failure is fixed, and each new
    finding is fixed or answered and resolved. When the repo has an approval
    bot, ask it for a run per **Approval by the bot** at the Ready stop,
@@ -184,7 +186,8 @@ mode say that a PR passing their ready gate is marked ready by the agent. A
 draft then means agents are still working on it, and ready means ready for a
 person. Their gate adds to the merge gate and never replaces it.
 
-Then ready is a check, not a claim. When the `hedge` CLI is available, the gate
+The gate applies at every Ready stop and whenever **Ready on green** is on.
+When the `hedge` CLI is available, the gate
 passes only when `hedge proof gate` exits 0 on the final head. That needs a
 finished panel round of the PR's review level (`hedge proof review` without
 `--single`, as `qa-swarm` runs it), with the head covered by that panel or by
