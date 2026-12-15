@@ -2,6 +2,12 @@
 
 Write them with the user's writing voice skill when there is one.
 
+When containment is in progress, name the paths still open or unverified in every private incident update. Whenever coverage changes, include a fresh table for the lead to share in the incident channel. Keep these details out of customer updates.
+
+| Path and region | Expected behaviour | Observed result | Evidence and time | Owner and next check |
+| --- | --- | --- | --- | --- |
+| One row per path, including work that should continue | Stop or continue | Stopped, continued or unknown | Link to the check | Name and deadline for any gap |
+
 ## One-line update
 
 For the incident channel, when the lead asks for a quick status. One paragraph, in this order:
