@@ -222,10 +222,27 @@ errors and latency of each endpoint it touches. Read:
   investigations a triage bot posts there for alerts in the window.
 - The feature's own usage: its key events still fire.
 
+On any error or unexpected change, start authorized read-only triage at once,
+even before a Hold. Choose the order by impact and urgency. Never ask for
+permission to investigate within that scope or which trace to run first.
+Honor stop rules, paging, escalation and authorized emergency actions immediately.
+During an incident, report what you know and keep investigating where allowed.
+Never wait for certainty or a notebook before acting on a tripwire.
+
+Check access and AI processing rules before each read. Use only permitted
+aggregates when narrower reads are off limits. Start with PostHog MCP
+where available. Verify the project, environment and service,
+then correlate APM Logs, traces, error groups and metrics. Follow a failing
+request across services to the first failing step. Compare with successful
+requests and the baseline. Check exposure and timing, test competing causes
+and distinguish the original failure from retries and downstream symptoms.
+Prefer telemetry over direct production access. Missing telemetry grants
+no new access or approval to make changes.
+
 When the user's instructions name a production debug tool, run it on each
-Hold or roll-back signal: the deploy state of the changed services, and the
-metrics and logs behind the alert. When the tool is out of reach, record that
-as a gap and go on.
+Hold or roll-back signal within those limits. Check the deploy state of the
+changed services and the metrics and logs behind the alert. When the tool is
+out of reach, record that as a gap and go on.
 
 Save each check's queries and results with
 `hedge proof save ... --kind post-deploy-watch` when the `hedge` CLI is
@@ -279,18 +296,29 @@ check wakes the thread on its own, and settles it again when it is clean.
 Settle only while no question waits on the user; while one does, restate it in
 full instead.
 
-The thread stays unsettled and asks with the question tool for: a rollback or
-a second Hold ("Before you ask"), a gap only the user can accept, a check that
-could not run again on its retry an hour later, or a flag that waits on the
-user's word to advance.
+Keep the thread unsettled and escalate a rollback or a second Hold
+(**Before you ask**), a gap only the user can accept, a check that failed
+again on its retry an hour later, or a flag that needs the user's word to
+advance. Report as required even when no decision is due. Use the question
+tool only for a decision the user must make.
 
-The woken turn may not read this skill, so each check's prompt names it and
-carries the rule: the PR, the flag, the stage, the check to run, whether a
-grant covers flag changes ("watch only, change no flag" when none does), and
-"Run the
-`rollout` Check. With nothing for the user and no question pending: record the
-check, schedule the next one, settle this thread, and end with the stage and
-the next check. Otherwise ask with the question tool."
+The woken turn may not read this skill. In every new or updated prompt, give
+the PR, flag, stage, check, stop and escalation rules, and grant ("watch only,
+change no flag" when none covers flag changes). Include the following text.
+
+```text
+Run the rollout Check. Honor stop, page and escalation rules immediately.
+On errors, trace the root cause yourself with authorized read-only checks.
+Start with PostHog MCP and APM. Respect access, AI processing and change
+approval limits. A watch grants no new access or permission to make changes.
+Never ask whether to investigate or which trace to run. Report urgent findings
+without waiting for certainty and keep tracing where allowed. Ask only for a
+decision the user owns, via the question tool. Give evidence, likely cause,
+confidence, options and a recommendation. If telemetry falls short, name the
+exact gap and what to instrument to close it.
+With nothing for the user and no pending question, record the check, schedule
+the next one, settle this thread and end with the stage and next check.
+```
 
 A lane of a map settles the same way and reports its state to the thread that
 started it; for a problem it parks, per the lane rules in `LANES.md` of
@@ -298,20 +326,31 @@ started it; for a problem it parks, per the lane rules in `LANES.md` of
 
 ## Before you ask
 
-The user gets a finding with the evidence and a way out already prepared:
+Escalate on time with the evidence so far. Continue authorized investigation
+after reporting unless a stop rule applies. Each write still needs its grant.
 
 1. Write the investigation in a notebook in the internal project: the signal,
    the window, the queries, the flag-on and flag-off comparison, the affected
-   users, and the suspected cause with its file and line.
+   users, and the root cause with its file and line when known. Give the
+   evidence for and against a link to the rollout and your confidence.
+   If the cause remains uncertain, give the best supported diagnosis, the
+   exact missing observation and the metric, log or span to add in APM
+   that would distinguish the remaining explanations.
 2. Cite the triage bot's investigations of alerts in the window and the
    debug tool's findings.
-3. Start the fix in a new top-level thread from the default branch, in
-   `draft-pr`, with the evidence and a link to this thread.
+3. When the evidence supports a fix, start it in a new top-level thread from
+   the default branch, in `draft-pr`, with the evidence and a link to this thread.
 4. Prepare the revert: a `git revert` of the merge commit on its own branch,
    and the revert PR's body. Open it only when the user says so.
-5. Ask with the question tool, per ship-it's "Asking the user": the
-   notebook, the fix thread, the revert branch, and the options, with your
-   recommendation first.
+5. When the user must decide, ask per ship-it's "Asking the user". Give the
+   evidence, cause and confidence, remediation options and trade-offs, with
+   your recommendation first. Link the notebook and any prepared fix or revert.
+
+| Example | What to do |
+| --- | --- |
+| Thumbnail requests time out and retries spike. | Trace both without a card. Compare first attempts across decoder versions, then check whether retries amplify the failure. |
+| Traces end at the worker. Queue time is flat. | Slow decoding looks more likely than queueing, but remains unverified. Propose a span around decoding to measure its duration. |
+| Only the new decoder times out. A page is due and disabling it needs approval. | Page now. Recommend switching back to the working decoder, explain the cost of holding instead and ask for that decision. Keep tracing within the grant. |
 
 Numbers stay in the notebook and the proof storage. The revert PR and any
 other public text carry the conclusion only.
