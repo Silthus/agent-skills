@@ -4,6 +4,7 @@ description: >-
   Keep a pull request green and answered through CI and review. Never merges.
   Use when the user asks to monitor, watch, or babysit a PR.
 metadata:
+  requires: leaving-pr-comments modernize-pr pr-description qa-swarm ship-it
   credits:
     - skill: babysit-pr
       author: Theo Browne

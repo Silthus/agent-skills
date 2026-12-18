@@ -1,11 +1,13 @@
 ---
 name: t3-kickoff
-description: Start, watch, archive, or delete T3 Code threads from the command line, and move the current work to another machine as a new T3 thread. Use when asked to spawn, kick off, or hand work to a separate T3 thread or session, to wait for a T3 thread's turn to end, to archive or delete a T3 thread, or to hand off or move the current work to another machine, such as "hand this off to box 1".
+description: Manage T3 Code threads from the CLI outside T3. Start, watch, archive, delete or hand off work to another machine. Inside T3 use the host thread tools.
 metadata:
   requires: handoff
 ---
 
 # T3 kickoff
+
+Inside T3 Code, follow the host instructions for thread tools, delegation and handoff. Stop here. The commands below are for the standalone CLI workflow.
 
 `scripts/kickoff.ts` in this skill's directory does what the T3 web client does on the first message of a new thread: it creates the thread, the worktree, and the first turn in one command against the running T3 server. It reads the server address from `~/.t3/userdata/server-runtime.json`, issues a short bearer session with the server's own binary, and revokes the session when it exits. The token stays in memory. Never print it.
 

@@ -1,0 +1,5 @@
+interface:
+  display_name: "Explain Diff"
+  short_description: "Explore a change with a guided walkthrough and quiz"
+policy:
+  allow_implicit_invocation: false

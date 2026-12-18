@@ -1,0 +1,5 @@
+interface:
+  display_name: "RFC"
+  short_description: "Turn your dictation into an RFC with evidence"
+policy:
+  allow_implicit_invocation: false

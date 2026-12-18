@@ -1,6 +1,8 @@
 ---
 name: lessons
 description: Keep an incident-backed log of what did not work, and turn repeat lessons into rules that agents respect. Use when a map closes, when a rollout rolls back outside a map, before charting a map, or when the user asks to log a lesson or what went wrong before.
+metadata:
+  requires: qa-swarm
 ---
 
 # Lessons

@@ -1,6 +1,6 @@
 ---
 name: explain-diff
-description: Build a guided, interactive explainer for a PR or diff, with synchronized code excerpts and a quiz, using the current runtime's native artifact surface.
+description: On /explain-diff, teach a PR or diff with synchronized excerpts and a five-question quiz. Follow the user's sharing rules for the destination.
 disable-model-invocation: true
 argument-hint: "<PR number | git ref> (default: current branch vs main)"
 ---
@@ -11,20 +11,22 @@ Produce an **explainer** that teaches the reader a code change well enough to pa
 
 ## Runtime dispatch
 
-Before resolving the change, identify the host from the runtime and available tools, then **read exactly one** platform reference:
+Choose the audience and destination independently of the guide. Follow the user's sharing instructions first. When they specify a publisher, use its format, validation and handoff in place of the host defaults. Keep private material within its authorized audience. If that route fails, keep the result local and report the blocker. Never publish a second copy.
+
+Otherwise identify the host from the runtime and available tools and **read exactly one** platform reference:
 
 - Cursor IDE or Cursor Canvas tools available → [cursor.md](cursor.md)
 - Claude Code or a Claude Artifact tool available → [claude-code.md](claude-code.md)
 - Codex CLI or Codex app → [codex.md](codex.md)
 
-Do not infer the host from the model name alone. The selected reference owns the output format, file location, validation, publication, and handoff. This file owns the research and editorial contract.
+Do not infer the host from the model name alone. For the default destination, the selected reference owns the output format, file location, validation, publication and handoff. This file owns the research and editorial contract.
 
 ## Steps
 
 1. **Resolve the change.** PR number: fetch title, body, and full diff (`gh pr view <n>`, `gh pr diff <n>`), and make the working tree match the PR head (`gh pr checkout <n>`) unless it already does — otherwise step 2 reads the wrong versions. Any other input (or none): treat it as a git ref and use `git diff main...<ref>` (three-dot, so only the change's own commits), defaulting to the current branch. Done when you hold the complete diff plus whatever intent statement exists (PR body, linked issue, commit messages).
 2. **Explore the surrounding system.** Read the files the diff touches, plus their callers and the modules they call, until you can explain why the system looked the way it did *before* the change. Skip generated and vendored files. Done when the Background section can be written from understanding, not from the diff alone.
 3. **Design the guide.** Group the change into a short sequence of conceptual stops rather than file order. For every stop, choose the smallest useful real code or diff excerpt, its file path and line range, and optional pseudocode only when it makes the behavior clearer. Never include an entire file merely because it changed.
-4. **Build and publish** using the selected platform reference. The slug and title come from the PR title, or a short description when there is no PR. Done when every section exists, all checks pass, and the user receives the platform's artifact link or documented fallback.
+4. **Build and validate** for the selected destination. Publish only as authorized. The slug and title come from the PR title, or a short description when there is no PR. Done when every section exists, all checks pass, and the user receives the chosen destination's verified link or local fallback.
 
 ## Content
 

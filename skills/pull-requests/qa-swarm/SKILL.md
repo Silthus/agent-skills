@@ -6,7 +6,7 @@ description: >-
   user asks for a QA swarm, or before a spec, an issue, or a map is shaped
   or published.
 metadata:
-  requires: code-review tdd
+  requires: code-review tdd babysit-pr impact leaving-pr-comments merge-risk pr-description rollout share-preview ship-it slack-pr-update
   credits:
     - skill: qa-swarm and review-triage
       author: Paul D'Ambra
@@ -30,66 +30,41 @@ metadata:
 
 # QA swarm
 
-The swarm takes a branch to a draft PR that the user can merge after one read.
-The bar: the user finds nothing that a reviewer, a review bot, or CI would have
-found. Fresh reviewers review the change, you fix what holds, and a narrow
-read reviews your fixes. The PR's **review level** sizes the review: it sets
-the lenses, how many reads run, and when the loop ends, because a review loop
-past its budget mostly finds bugs in its own fixes. Only blockers and majors
-move the loop.
+For a draft plan, spec, issue or map, use [Plan pass](SPEC.md) and stop here.
 
-For a draft plan, a spec or the issue or map of `build`, run the
-[plan pass](SPEC.md) instead of the steps below.
+For a PR, frame the goal, prove the behavior and have independent reviewers
+check the diff. Fix verified issues and review the fixes. Leave the PR in
+draft for the user or calling delivery workflow.
 
 ## Rules
 
-- **Fresh eyes.** Every reviewer is a new agent that did not see the build.
-  You frame, triage, and fix. A fix you push is new code, and the next round
-  reviews it cold.
-- **Two model families.** Every panel runs the review lane on the other family
-  and the fresh-eyes lane on the author's family, because they miss different
-  things. A finding from both carries more weight.
-- **Claims are hypotheses.** Check every finding against the code at HEAD
-  before you act on it, whoever raised it.
-- **Observe.** A green test suite is test evidence. A proof is something you
-  ran and watched in the running system, per [`PROOF.md`](PROOF.md).
-- **Scope.** The PR's goal is the scope. A real problem outside it is a
-  Follow-up or a Park, by its **Worth** verdict in the `impact` skill.
-- **Draft.** The PR stays a draft. The user reads the code and marks it ready
-  for review.
-- **Comments.** Panel findings stay in the ledger. Every GitHub comment goes
-  through the `leaving-pr-comments` skill.
-- **Hedge.** The `hedge` CLI, on `PATH` or at
-  `~/.local/share/hedge/engine/hedge`, holds the proof, prints the review
-  level, and counts the reads. Its `--help` is the policy; this skill never
-  copies it.
+- Start fresh reviewers for every read. Review and Fresh eyes use different
+  model families, the latter the author's. You frame, triage and fix.
+- Verify claims at HEAD. Keep panel findings in the ledger and route every
+  GitHub comment through `leaving-pr-comments`. Apply `impact` **Worth** to
+  real problems outside the goal for Follow-up or Park.
+- Keep tests and observed behavior distinct. Run and save [proofs](PROOF.md).
+- Use `hedge` on `PATH` or at `~/.local/share/hedge/engine/hedge`.
+  `hedge proof review --help` owns the read limits and stop rules.
+  `hedge proof gate --help` owns gate checks and exit meanings.
 
 ## 1. Frame
 
-Fetch the base branch, then write down:
+Fetch the base and record all six items before review.
 
-- **Goal**: the outcome a user gets, in one or two sentences, and the issue it
-  closes. Say what a user can do after the change that they cannot do on the
-  base, and leave the design out. The goal is the oracle: behavior it does not
-  ask for gets extra scrutiny, and so does behavior that no user can observe
-  once the PR and the PRs below it merge, such as a parameter for a reader
-  that no PR in the stack adds.
-- **Approach**: the design the author chose, in a few bullets: the contracts
-  it adds or changes and where the logic lives. It is a claim for the panel to
-  judge, never a part of the goal.
-- **Base** and the diff, `git diff origin/<base>...HEAD`.
-- **Danger areas**: the hunks in the danger areas of the merge-risk rules in
-  `pr-description`.
-- **Split**: the PR is one slice, cut before the build by step 1 of
-  `ship-it` or by the map's stack ticket. A PR with mixed concerns or more
-  than about 400 changed production lines, or a migration together with a
-  reader in another deploy unit, goes to the user with a proposed
-  split before the first round; do not restack it yourself. In a stack, run
-  the swarm on each PR, bottom up.
-- **Proofs**: the proofs the PR owes per [`PROOF.md`](PROOF.md), with the
-  persisted inputs and boundary formats the changed path touches.
-
-Done when all six are written down.
+1. **Goal** in one or two sentences and the issue it closes. State what a
+   user can now do. Scrutinize unrequested behavior and work no caller
+   can observe even after lower layers merge.
+2. **Approach** separately, including contracts and where the logic lives.
+   The panel judges it against the goal.
+3. **Base** and `git diff origin/<base>...HEAD`.
+4. **Danger areas** from the merge-risk rules of `pr-description`.
+5. **Split** per `ship-it` step 1 or the map ticket. Propose a split to the
+   user before round one for mixed concerns, more than about 400 changed
+   production lines or a migration paired with a reader in another deploy
+   unit. Never restack it yourself. Review stacks bottom up, one PR at a time.
+6. **Proofs** owed under [Kinds](PROOF.md#kinds), including persisted inputs
+   and boundary formats the changed path touches.
 
 ## 2. Open the draft
 
@@ -128,93 +103,25 @@ the observed behavior and any verification gaps.
 
 ## 3. Rounds
 
-A round works on one HEAD. Run its steps in order.
+Follow [Rounds](ROUNDS.md) on each head. Run `hedge proof level` and set
+any required level before the first read pins it. A user's explicit QA
+swarm request takes high. Recheck deferred Design and apply the triggers
+in [Panel](PANEL.md). Let the CLI choose the default lenses.
 
-1. **Review.** Run `hedge proof level` before round
-   one, and set another level now when the user's PR workflow says, since
-   the first read pins it. The user's own request for a QA swarm in the
-   thread takes level high. If you deferred Design, recheck [Design pass](PANEL.md#design-pass) now. Start round one on HEAD with the default lenses:
-   `hedge proof review --repo <owner/repo> --pr <number> --commit <full SHA>`.
-   The CLI prints the level line and runs the lenses of the
-   [level](PANEL.md#levels). Add `--lens security` when the diff has a hunk
-   in a security danger area, and `--lens ui`, `--lens systems`, or a Team
-   perspective when its trigger in [`PANEL.md`](PANEL.md) holds; never pick the
-   level's lenses yourself. Round two and later add
-   `--scope fixes --base <previous round's SHA>` and the lenses whose findings
-   you fixed.
-   The CLI reserves the round, so a resumed session cannot reset the count,
-   starts one reviewer per lens in the background, and returns. Then wait in
-   one call with `hedge proof review --wait`, and call it again while it exits
-   2. `hedge proof show` prints each lens with its model and raw answer. Exit 1
-   names a lens that failed twice: run the same `review --lens` command, which
-   reruns only the failed lenses. Repeat every `--knowledge` argument too. The same command resumes an unfinished
-   round. The CLI saves the joined answers as the round's findings; keep your
-   triage in the ledger. Do not edit the files under review while the panel
-   runs. A timeout, an error, or no reply is not approval.
-   The level sets the read **budget**, and `hedge proof review --help` has
-   it: the base reads, the `--agent` and `--override` reads past them, and
-   the scope-cut brake. When `hedge proof review` refuses a read, do what
-   the refusal prints. When no read is left, list each non-blocking major
-   under `## Known issues` in the PR body and answer it `known`, per
-   [`TRIAGE.md`](TRIAGE.md). Never close and recreate a PR or split a small
-   fix into a stack to reset a spent read budget: recreate or split only
-   when the design itself changes.
-   While the panel runs,
-   wait at most 15 minutes until the review bots of the repo's recent PRs have
-   reviewed HEAD and the **gating checks** on HEAD have finished. Record a bot
-   that stays silent. The gating checks are the repo's **full gate** in CI:
-   the required checks (`gh pr checks --required`), or every check when the
-   repo marks none as required.
-2. **Triage** every panel finding, unresolved review thread, bot comment on
-   HEAD, and failed check per [`TRIAGE.md`](TRIAGE.md). Done when each one is
-   in the ledger with exactly one bucket. Also record
-   your answer to each finding of the round with
-   `hedge proof respond ... --round <number> <responses file>`, one numbered
-   item per finding in the findings' order, as [`PROOF.md`](PROOF.md) says:
-   `1. fixed in <sha>: <how>`, `2. rejected: <why>`. [`TRIAGE.md`](TRIAGE.md)
-   says which findings need an answer and when minors and nits stay unfixed.
-   The gate's judge checks each answer against HEAD.
-3. **Fix** every Fix and Call item. Fix a bug red first with the `tdd` skill:
-   a test that fails on the bug, then the fix. Close the sibling sites a
-   finding names in the same commit. Run the lane gate, verify the behavior
-   the fixes affect, commit, and push. Refresh the description with
-   `pr-description` before another panel reads it. Then answer the threads per
-   the Sources in [`TRIAGE.md`](TRIAGE.md).
+1. Review one HEAD at a time. Wait for the panel without editing the diff.
+   A silent or failed reviewer gives no approval.
+2. [Triage](TRIAGE.md) each finding, unresolved thread, bot comment and
+   failed check into one ledger bucket. Answer blockers, majors and ungraded
+   items including `TESTS` with `hedge proof respond`. Leave minors and nits
+   out of the review loop.
+3. Fix every Fix and Call, testing bugs red first with `tdd`. Verify and
+   complete any required pre-push read before pushing and updating the PR. Follow [Rounds](ROUNDS.md) for fixes, pruning and
+   final reads. A round that produced no Fix or Call is clean.
+   Never reset the budget by recreating a PR or splitting a fix. Obey a refused read. Open blockers
+   block handoff.
 
-The round is clean when it produced no Fix or Call item. A clean first round
-ends the rounds.
-
-At level low, fixes after round one get final reads within the level's
-budget. At medium and high, after a first round with fixes, run round two on the new HEAD.
-It is narrow:
-its panel runs only the lenses whose findings you fixed, plus Systems when its
-trigger in [`PANEL.md`](PANEL.md) holds, and their briefs carry the fix diff,
-`git diff <round 1 head>...HEAD`, in place of the full diff. When every fix
-only renamed, reworded, or reformatted code, round two skips the panel, waits
-for the bots and checks, and goes straight to the final read.
-
-Round two is the last planned panel. Fix what it finds and push. Every commit after
-the last reviewed one then gets a **final read**: one fresh reviewer from the
-review lane reads the fix diff since that commit,
-`git diff <last reviewed SHA>...HEAD`, in place of the full diff, with the
-lens brief of the findings those fixes close. Run it
-with `hedge proof review ... --scope final --base <last reviewed SHA>`: the CLI
-runs the other family's reviewer on the fix diff, records its findings, and
-prints them; answer them with `hedge proof respond ... --round final-<n>`. A final read
-counts toward the budget. A fix from a final read is a new commit, so it gets
-its own final read while the budget lasts; at the budget, the rule above
-applies. The last read of the review phase covers every fix since the first
-panel with the Correctness lens. Run the [prune pass](PANEL.md#prune-pass)
-once, after the fixes of the last planned panel round and before you decide
-on a final read. Skip the final read when a review already
-covered HEAD. A Fix item you cannot
-close becomes a Decision, and the handoff is Blocked.
-
-Done when every ledger item is fixed, rejected, or a Decision, and the full
-gate is green in CI on HEAD. A check that has not reported yet is not green.
-A check that waits for a maintainer to approve the run is a gap, not a
-failure. A repo without CI relies on its full local gate green on HEAD; name
-that as a gap.
+Require green gating checks at HEAD. Record a missing CI system or a run
+waiting for maintainer approval as a gap. A pending check is never green.
 
 ## 4. Refresh proof
 
@@ -234,8 +141,9 @@ that as a gap.
 Behavior that only production can show belongs to the post-deploy watch,
 which the handoff names. Done when the description carries the final
 evidence and gaps, a merge risk that matches the final diff, and the
-Decisions block. `hedge proof gate` also exits 0 or 3,
-and `hedge proof receipt` then exits 0 on HEAD.
+Decisions block. Run `hedge proof gate` on HEAD and follow its verdict and
+required actions. After a pass or pending gap decision run `hedge proof receipt`
+and require exit 0 on HEAD. A pending gap still blocks Ready.
 
 ## 5. Hand off
 

@@ -5,30 +5,26 @@ description: >-
   flags out in stages while you watch production. Use when the user says to
   roll out a PR, when ship-it reaches its Merge stop, or to watch a
   merged PR after its deploy.
+metadata:
+  requires: babysit-pr build draft-pr lessons merge-risk pr-description qa-swarm ship-it
 ---
 
 # Rollout
 
-You own the change from the merge until it runs for every user, or until a
-rollback hands it back to the user. Each stage waits for a clean check, not
-only for the clock.
+Follow the change through deployment and clean checks until Done or rollback.
+Check the user's settings for projects, sandbox and test user, alerts and
+rollout log. Ask for missing values only when needed.
 
-Merge only under a clear grant: `ship-it` at its Merge stop, or the user's own
-words asking to roll out or merge this PR, such as "babysit and roll out the
-PR". When the user's agent instructions require an exact merge question
-before a direct merge (`gh pr merge`, the REST API, or an MCP or app merge
-tool), a typed word is not enough: ask that question and record the answer as
-they say before the merge; the word only makes you ask it. Without a grant,
-start at Deploy on a PR that is already merged, or stop. That watch changes no
-flag: it watches the deploy and its checks only. On a
-PR that is not ready, babysit it with `babysit-pr` until ship-it's merge gate
-passes. If it is a draft, or only approval remains and no grant covers marking
-it ready, stop and report what remains.
+Merge only under `ship-it` at Merge or the user's explicit instruction to
+merge or roll out this PR. When an exact question is required for direct
+merge (`gh pr merge`, REST, MCP or app), ask and record the answer first.
+A typed instruction only triggers that question. Respect stricter repo rules.
 
-The user's agent instructions name the values this skill needs: the project
-that holds the flags and the internal project to watch, the sandbox project
-and its test user, the alert channels, and the rollout log. When a step needs
-a value they do not name, ask for it then.
+Without a grant, stop unless already merged. Then start at **Deploy** and
+watch only. Never change a flag without a rollout grant, even for rollback
+or cleanup. For an unready PR use `babysit-pr` until the `ship-it` merge gate
+passes. Stop and report if the PR is a draft, or if only approval remains and
+no grant covers marking it ready. Check **Flags** before merging.
 
 ## Merge
 
@@ -52,41 +48,16 @@ once more. A **person's comment** the user has not answered holds it, per
 ship-it's merge gate, even under a merge grant with every check green: ask
 the user first. For a stack, check every layer.
 
-Merge with the method the repo uses. Check the allowed methods and recent
-merged PRs. A direct merge waits for the recorded answer to the exact merge
-question when the user's instructions require one. In a repo with a merge queue, enter the queue, for example with a
-bare `/trunk merge` comment: `gh pr comment <number> --repo <owner/repo>
---body '/trunk merge'`, alone in its call and with nothing else in the body.
-Agent settings may allow exactly that form. Stay until GitHub reports the PR as merged. Push
-nothing while the queue holds the PR. Trunk reports queue state only by
-editing one comment, and an edit wakes no PR watch, so never report a PR as
-queued from one read of it. Right after `/trunk merge` in `PostHog/posthog`,
-run `hedge pr queue-wait --repo <owner/repo> --pr <number>` (on `PATH` or at
-`~/.local/share/hedge/engine/hedge`) in the background and wait on it. Exit 1 prints why the
-queue dropped the PR; for a merge conflict, merge the base forward. Exit 2 is
-a timeout: read the queue's comment and wait again. A failed queue run is a failed check:
-triage it and queue the PR once more. Never use `--admin` or other bypasses.
+Use the repo's allowed method and recent merged PRs. Never use `--admin` or
+another bypass. A direct merge still needs any required recorded answer.
+For a queue, follow [Queue entry](QUEUE.md) and wait for GitHub to confirm
+the merge. Push nothing while queued.
 
 ### Merge a stack as one
 
-Merge approved layers with one queue entry, not one per layer. A layer is
-approved by a teammate's review or, when the bot approves the merge, a stamp. Post one bare
-`/trunk merge` comment on the top approved layer. The queue collapses the
-layers below it and tests and merges them as one, which is much faster than
-queuing each layer in turn. Do not queue a layer while a layer below it
-still waits for approval; the queue drops a PR that stays not ready.
-
-Deploy order still wins. When a layer reads what a lower layer adds, collapse
-the layers up to and including the one that adds it, follow that merge to its
-production deploy, then collapse the rest.
-
-An **approved bottom** merges as soon as it is approved: the layers from the
-base up that are approved, green, and safe to deploy without the layers
-above. Do not wait for the layers above or for a review deadline. Under a
-merge grant that covers it, queue it on its top layer. Otherwise offer it to
-the user at once: in a map, through the thread that conducts it (**Merge** in
-`LANES.md` of `build`); elsewhere on the daily merge decision when the user's agent
-instructions have one. Merge the rest the same way once it is approved.
+[Queue the approved bottom](QUEUE.md#merge-a-stack-as-one) together as soon
+as it is green and safe on its own, under a grant covering every layer.
+Otherwise offer it to the user. Deploy order always wins.
 
 ### Deploy order
 
@@ -95,7 +66,7 @@ frontend, can go live before the migrations of a PR that merged at the same
 moment. A worker that reads a column before its migration runs fails every
 request until the migration lands.
 
-Before each merge, list each column, table, and API field that the diff reads
+Before each merge or queue entry, list each column, table, and API field that the diff reads
 or sends and that does not exist on the default branch's production
 deploy yet. For each one, find the PR that adds it. Merge this PR only when
 that PR's merge commit is deployed to production in every region, with its
@@ -110,68 +81,20 @@ The user's agent instructions name the repo's deploy units.
 
 ## Flags
 
-List every feature flag the PR introduces or depends on. A flag that does not
-exist evaluates as off. In `PostHog/posthog`, look for `feature_flag:` keys in
-`products/*/mcp/tools.yaml`, keys in `FEATURE_FLAGS` in
-`frontend/src/lib/constants.tsx`, and `posthog_feature_flag_enabled(...)` or
-`posthoganalytics.feature_enabled(...)` calls in the diff.
-
-Before the merge, create each missing flag in the project the user's
-instructions name, off for everyone. Check first that it does not exist. If
-creating it fails, stop and follow the user's instructions for a failed flag;
-without any, ask.
+List flags the PR adds, uses or removes. For flagged work follow
+[Before merge](FLAGS.md#before-merge). Create missing flags off before
+merging. Stop if creation fails. Report existing stages on a watch only.
 
 ## Stages
 
-The default cadence, unless the user names another:
-
-1. **Deploy.** Find when the merge commit reached production. In
-   `PostHog/posthog`, run `hedge deploy wait <pr>` (on `PATH` or at
-   `~/.local/share/hedge/engine/hedge`) as one background command whose timeout is longer than
-   its `--timeout`, 120 minutes by default. It blocks until the deploy bot's
-   PR comment shows prod-us and prod-eu deployed. It prints each region's
-   deploy time, the minutes since the merge, and the workflow links, and when
-   the one-hour check is due. It exits 0 when the PR is live. Exit 1 means a
-   failed row or a PR closed without a merge. Exit 2 is a timeout. The bot
-   writes no failure status, so a failed deploy usually shows as a timeout:
-   open the state-deploy runs it links. Do not poll Slack, Grafana, or image
-   builds for this. Its rows track the Django `posthog` release only. For a
-   change to a Node or Rust service, also confirm that service's own deploy,
-   as the PostHog deploy-signal memory describes. In other repos, wait on the
-   repo's deploy signal: a deploy workflow run with
-   `gh run watch <id> --exit-status`, or a release tag. When no deploy shows up within 24 hours,
-   record a gap and decide it or ask, per **Gaps** in `PROOF.md` of
-   `qa-swarm`. Then **mark the deploy** on each insight that the
-   PR's Impact section links: in PostHog, an annotation at the deploy time
-   that reads `<owner/repo>#<number> deployed`, scoped to that insight
-   (`dashboard_item`, the numeric ID behind the link's short ID), or for any
-   link to a dashboard, to that dashboard. The impact reading compares
-   the metric on both sides of this mark.
-   Keep it off the whole project, where every chart would show it.
-2. **Sandbox**, only when `merge-risk` grades the PR high, calls it a one-way
-   door, or names harm that nobody would see: enable the flag for the sandbox project and its
-   test user. Walk the changed journey in production as that user with the
-   `agent-browser` skill, and save the walk as proof. The walk is part of the
-   rollout grant.
-3. **Internal**: enable the flag for the internal project, after the check one
-   hour after the deploy is clean.
-4. **10%**: 24 hours after Internal.
-5. **50%**: 48 hours after 10%.
-6. **100%**: at least 3 days after 50%.
-7. **Done**: 24 hours after 100%.
-
-A PR that `merge-risk` grades low goes from Internal to 100% after a clean
-check 24 hours later. A runtime change without a flag gets checks one hour
-and 24 hours after the deploy; a low one only the first. A PR with a flag-off
-hunk gets the same checks, and its one-hour check comes before any flag
-stage. A PR with no runtime change owes no watch.
-
-A flag on a **rare trigger**, such as a notice that shows only after an
-uncommon action, gathers too few showings at small stages to judge. At the
-one-hour Internal check, trigger it on purpose on the real path and save that
-trial as the Internal evidence. Once the trial proved what it shows, the later
-checks gate on errors and regressions: too few showings alone is no Hold.
-Offer the user a stage skip on that proof.
+1. **Deploy.** Confirm the merge commit in production for every region and
+   affected service. Follow [Deploy signals](DEPLOY.md) for commands,
+   timeouts and scoped Impact annotations. No deploy within 24 hours is a gap.
+2. **Watch.** Skip the watch for non-runtime changes. Check unflagged runtime
+   changes one hour and 24 hours after deploy, low risk only at one hour.
+   Do the same for a flag-off hunk and run its one-hour check before any
+   flag stage. For flagged work follow [flag stages](FLAGS.md#stages).
+   Require a clean check before advancing.
 
 A check on a changed path that has not run since the deploy, such as a cron
 job or a weekly digest, has nothing to judge. It holds the stage and does
@@ -179,7 +102,7 @@ not count toward a second Hold in a row. Schedule the next check just after
 the path's next scheduled run, and advance only once a check has read one
 scheduled production run clean, with the flag on when it has one. A runtime
 change without a flag keeps its watch open until then. A rare-trigger flag
-whose trial passed follows the paragraph above instead.
+whose trial passed follows [flag stages](FLAGS.md#stages) instead.
 
 Check one hour after each stage change, then every 24 hours, and right before
 the next stage. The last check before a stage is its gate. Schedule each check
@@ -269,7 +192,7 @@ Each check ends in one verdict:
 A roll-back signal must show in two checks at least 30 minutes apart. When a
 check finds one, schedule the confirming check 30 minutes later. Delivery
 failures, data loss, and security problems roll back at once. To roll back,
-set the flag to its previous stage. A runtime change without a flag, a
+restore the previous stage under the rollout grant. Without one, escalate immediately. A runtime change without a flag, a
 flag-off hunk included, cannot roll back with the flag: prepare a revert and
 ask.
 
@@ -367,9 +290,7 @@ Done, or once the user decides the rollback.
    of `qa-swarm`. Exit 1 names a missing proof,
    an unreviewed head, CI not green on the head, or a failed judge: fix a
    missing proof, and record an unreviewed head on a merged PR as a gap.
-2. At Done, schedule a check two weeks after 100% that starts a `draft-pr`
-   thread to remove the flag from the code. When a merged PR removes a flag
-   from the code, delete the flag at that PR's Done.
+2. For flagged work follow [Cleanup](FLAGS.md#cleanup) at Done within the rollout grant.
 3. Record a gap with `hedge proof gap ... --kind post-deploy-watch --reason
    "<reason>"` when the deploy signal or a project is unreachable, or no
    deploy shows up in time. Then accept it yourself, as a `post-deploy-watch`

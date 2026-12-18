@@ -6,6 +6,8 @@ description: >-
   a fix, or a draft the user posts in their own voice. Replies to review bots
   and decision records go out without approval. Use before posting any
   comment or reaction from the user's account.
+metadata:
+  requires: pr-description
 ---
 
 # Leaving PR comments

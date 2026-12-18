@@ -1,6 +1,8 @@
 ---
 name: audit-prs
-description: Triage the author's open PRs into readiness groups with next actions, merge confidence, Jev hints, and changes since the last audit.
+description: Run a one-off audit of the signed-in author's open PRs. Group by readiness, show changes since the last audit and recommend next actions. Leave scheduled weekday decision lists to pr-digest.
+metadata:
+  requires: babysit-pr leaving-pr-comments modernize-pr slack-pr-update
 ---
 
 # Audit PRs

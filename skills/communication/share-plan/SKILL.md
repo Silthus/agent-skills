@@ -1,9 +1,11 @@
 ---
 name: share-plan
-description: Publish an HTML or Markdown plan, report, or page to an unlisted link through a secret GitHub gist. Use when asked to share, publish, or host a document for other people, or to update or delete a shared one.
+description: Publish, update or delete an unlisted HTML or Markdown document via a secret GitHub gist. Use for sharing a document when the user's instructions allow this destination.
 ---
 
 # Share a plan
+
+Check the user's sharing rules first. When another destination is the default, use it unless the user explicitly requests an unlisted link and the rules allow one. Never fall back to a gist when a private publisher fails. A running app needs a preview instead.
 
 A secret gist holds the file. For HTML, [gistpreview](https://gistpreview.github.io/) renders it: the page fetches the gist from the GitHub API in the viewer's browser and writes the file into itself. The link stays up until the gist is deleted, and no server runs on the user's machines.
 

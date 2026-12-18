@@ -1,6 +1,8 @@
 ---
 name: orchestration-wayfinder
 description: Bring a wayfinder map that was charted before `build` conducted maps into the new flow. Use when a map to conduct or take over has grilling or spec tickets, a Stacks board, or a `Conductor:` line.
+metadata:
+  requires: build
 ---
 
 # Orchestration Wayfinder

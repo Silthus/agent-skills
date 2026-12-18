@@ -6,6 +6,7 @@ import { createHash } from "node:crypto";
 const root = resolve(import.meta.dir, "..");
 const skillsRoot = join(root, "skills");
 const problems: string[] = [];
+const dependencies = new Map<string, Set<string>>();
 
 type Skill = { theme: string; name: string; dir: string };
 
@@ -19,31 +20,64 @@ function markdownFiles(path: string): string[] {
     .map((entry) => join(entry.parentPath, entry.name));
 }
 
-function frontmatterField(content: string, field: string): string | undefined {
-  const frontmatter = /^---\n([\s\S]*?)\n---\n/.exec(content)?.[1];
-  return frontmatter?.match(new RegExp(`^${field}:\\s*(.+)$`, "m"))?.[1]?.trim().replace(/^(["'])(.*)\1$/, "$2");
+type Header = {
+  name?: string;
+  description?: string;
+  "disable-model-invocation"?: boolean;
+  metadata?: { requires?: string };
+};
+
+function parseYaml<T>(file: string, content: string): T | undefined {
+  try {
+    return Bun.YAML.parse(content) as T;
+  } catch {
+    problems.push(`${relative(root, file)}: invalid YAML`);
+  }
 }
 
 function checkSkill(skill: Skill): void {
   const skillFile = join(skill.dir, "SKILL.md");
   if (!existsSync(skillFile)) return void problems.push(`${skill.theme}/${skill.name}: missing SKILL.md`);
   const content = readFileSync(skillFile, "utf8");
-  if (frontmatterField(content, "name") !== skill.name) problems.push(`${skill.theme}/${skill.name}: frontmatter name must be ${skill.name}`);
-  if (!frontmatterField(content, "description")) problems.push(`${skill.theme}/${skill.name}: frontmatter needs a description`);
+  const where = relative(root, skillFile);
+  const front = /^---\n([\s\S]*?)\n---\n/.exec(content)?.[1];
+  const header = front ? parseYaml<Header>(skillFile, front) : undefined;
+  if (header?.name !== skill.name) problems.push(`${where}: frontmatter name must be ${skill.name}`);
+  if (typeof header?.description !== "string" || !header.description.trim()) problems.push(`${where}: frontmatter needs a description`);
+  const file = join(skill.dir, "agents/openai.yaml");
+  const codex = existsSync(file)
+    ? parseYaml<{ policy?: { allow_implicit_invocation?: boolean } }>(file, readFileSync(file, "utf8"))
+    : undefined;
+  if ((header?.["disable-model-invocation"] === true) !== (codex?.policy?.allow_implicit_invocation === false)) {
+    problems.push(`${where}: match disable-model-invocation with policy.allow_implicit_invocation in agents/openai.yaml`);
+  }
+  const requires = header?.metadata?.requires ?? "";
+  if (typeof requires !== "string") return void problems.push(`${where}: metadata.requires must be a space-separated string`);
+  const names = new Set(requires.split(/\s+/).filter(Boolean));
+  for (const name of names) {
+    if (!/^[a-z0-9-]+$/.test(name) || name === skill.name) problems.push(`${where}: invalid dependency ${name}`);
+  }
+  dependencies.set(skill.name, names);
 }
 
 // A skill link that leaves its theme breaks for plugin installs, which copy one theme at a time.
 // The theme README is repository documentation, so it may link to other themes.
 function checkLinks(file: string, theme: string): void {
   const content = readFileSync(file, "utf8").replace(/```[\s\S]*?```/g, "").replace(/`[^`\n]*`/g, "");
-  const mayLeaveTheme = file === join(skillsRoot, theme, "README.md");
+  const themeDir = join(skillsRoot, theme);
+  const mayLeaveTheme = file === join(themeDir, "README.md");
+  const caller = relative(themeDir, file).split("/")[0]!;
   for (const match of content.matchAll(/\]\(([^)\s]+)\)/g)) {
     const target = match[1]!.split("#")[0]!;
     if (!target || /^[a-z]+:/.test(target) || target.startsWith("<")) continue;
     const resolved = resolve(dirname(file), target);
     const where = relative(root, file);
+    const name = relative(themeDir, resolved).split("/")[0]!;
     if (!existsSync(resolved)) problems.push(`${where}: broken link ${match[1]}`);
-    else if (!mayLeaveTheme && relative(join(skillsRoot, theme), resolved).startsWith("..")) problems.push(`${where}: link ${match[1]} leaves the ${theme} theme; name the skill instead`);
+    else if (!mayLeaveTheme && name === "..") problems.push(`${where}: link ${match[1]} leaves the ${theme} theme; name the skill instead`);
+    else if (!mayLeaveTheme && caller !== name && !file.endsWith("/UPSTREAM.md") && !dependencies.get(caller)?.has(name)) {
+      problems.push(`${where}: add ${name} to metadata.requires of ${caller}`);
+    }
   }
 }
 

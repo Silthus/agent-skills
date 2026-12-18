@@ -2,6 +2,8 @@
 name: review-pr-setup
 description: Set up or update your review-pr profile through a short interview.
 disable-model-invocation: true
+metadata:
+  requires: review-pr
 ---
 
 # Review PR setup

@@ -21,9 +21,10 @@ new read runs.
 An answer `known` needs an item under `## Known issues` in the PR body,
 `- major: <file:line> <finding>`, with the finding's own file:line;
 the gate holds a `known` answer no item names, and an open blocker always holds
-the merge. Once the base review budget is spent, list non-blocking majors under
-`## Known issues` (or use a narrow `--scope final --agent` read to verify a
-fix) instead of reverting fixes blindly or closing and recreating the PR.
+the merge. At the cap follow `hedge proof review --help` and the refusal.
+List open non-blocking majors under `## Known issues`. Use a narrow
+`--scope final --agent` read only on versions and in modes that explicitly
+permit it. Never close and recreate a PR to gain reads.
 Before you offer to hold a finding as `known`, read the approval bot's rule on
 deferred concerns, when the user's agent instructions name one: a bot that
 refuses an open concern turns the hold into a refusal.

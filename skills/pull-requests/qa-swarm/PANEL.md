@@ -139,6 +139,8 @@ prints the level and how it was derived, and `hedge proof review --help` has
 each level's lenses, budget, stop, and the scope-cut brake.
 
 Every level adds Security, UI, Systems, and Team when their triggers hold.
+For later reads follow `hedge proof review --help`. Apply lens triggers only
+when the CLI runs a panel. A verify read uses the delta and previous findings.
 Sweep runs only when the user asks for it.
 
 ## Lenses

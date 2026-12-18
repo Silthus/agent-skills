@@ -5,6 +5,7 @@ description: >-
   belongs, rebase, adapt the code to what changed, verify, and report. Use
   when the user asks to modernize, refresh, rebase, or update a stale PR.
 metadata:
+  requires: leaving-pr-comments pr-description
   credits:
     - skill: modernize
       author: Theo Browne

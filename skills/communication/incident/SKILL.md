@@ -1,6 +1,8 @@
 ---
 name: incident
 description: Investigate a production incident as the incident lead's analyst. Use when an incident is declared or might need declaring, when a support report or an error burst across pods or teams hints at a wider failure, or when the user asks for an incident's impact, update, or customer comms.
+metadata:
+  requires: lessons
 ---
 
 # Incident

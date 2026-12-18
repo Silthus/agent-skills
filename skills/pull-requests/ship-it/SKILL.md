@@ -2,6 +2,7 @@
 name: ship-it
 description: Trigger this if the user says 'ship it'.
 metadata:
+  requires: babysit-pr build draft-pr leaving-pr-comments merge-risk pr-description qa-swarm rollout slack-pr-update
   credits:
     - skill: full-send
       author: Theo Browne
@@ -11,45 +12,37 @@ metadata:
 
 # Ship It
 
-The one delivery path for a pull request, from the work's current state to a
-merged PR that runs in production. `draft-pr`, `ready-pr`, `stamp-pr`, and the modes in
-the user's agent instructions run this path too. They only pick where it
-stops and who approves the merge.
+Resume the named PR at its current step. The user's word picks the stop,
+subject to repository merge rules, grants and the gates below.
 
 ## Stops
 
-| Stop | The PR ends as |
-| --- | --- |
-| **Draft** | a draft that passes the merge gate except approval (step 5) |
-| **Ready** | marked ready, with its ready-only checks and bot reviews done and the approval bot asked (step 6); unmerged |
-| **Merge** | merged and rolled out (step 7) |
+Apply the user's words for this PR in any mode. Read combinations in either
+order. If the user asks for a stamp and the repo has no approval bot, tell
+them, remove only "stamp it" and apply the table to what remains, including
+the last row for no other words. A merge without a bot needs a person.
 
-Pick the stop, and who approves the merge, in this order:
+| User's words | Stop | Approval |
+| --- | --- | --- |
+| "draft PR" or "create a draft PR" (`draft-pr`) | Draft even with Ready on green | Forecast only if a bot exists |
+| "ready PR" (`ready-pr`) | Ready | Ask the bot only if the mode does at Ready |
+| "ship it" | Merge | Person only |
+| "stamp it, draft PR" or "stamp it, create a draft PR" | Ready | Ask the bot, never merge |
+| "stamp it, ready PR" | Ready | Ask the bot, never merge |
+| "stamp it, ship it" | Merge | Bot |
+| "stamp it" alone (`stamp-pr`) | Merge only if the mode merges, otherwise Ready | Bot |
+| No explicit word | Mode, otherwise Draft. A default Draft becomes Ready with **Ready on green**. | Follow the mode |
 
-1. **The user's word for the named PR**, in any mode. Each stop has one
-   phrase. "draft PR" or "create a draft PR" (`draft-pr`) stops at Draft,
-   also where **Ready on green** is on. "ready PR" (`ready-pr`) stops at
-   Ready and asks the user to merge; it asks the approval bot only when
-   "stamp it" comes with it or the mode asks it at Ready. "ship it" goes to
-   Merge on a person's approval. "stamp it" (`stamp-pr`) only asks the
-   approval bot for its stamp: the PR goes at least to Ready, and the bot is
-   the approver if it merges. Whether it merges comes from "ship it" said
-   with it, else from "draft PR" or "ready PR" said with it, which keep it
-   unmerged at Ready, else from the mode, else not: "stamp it, ship it" goes
-   to Merge on the bot's approval. In a repo without an approval bot,
-   "stamp it" tells the user there is none and changes nothing else: the
-   stop comes from the other words, else the mode, else Draft, and a merge
-   takes a person's approval.
-2. **The thread's mode**, when the user's agent instructions define modes.
-   Its skill names the stop, who decides along the way, and which questions
-   go to the user. Its rules take precedence over this skill's, except the
-   stop, the approver, and whether to ask the bot, which rule 1 picks.
-3. Otherwise, Draft, or Ready after "stamp it".
+A stamp requests only bot approval. It never grants a merge. Draft ends
+after step 5 with the merge gate clear except approval. Ready ends
+after step 6 with ready-only checks and bot reviews complete. Both stay
+unmerged. For "ready PR" ask one merge question per PR at Ready, even in a
+stack. Merge includes rollout in step 7.
 
-Only the user's own words, or a mode the user granted, reach Merge: not a
-map's notes, another agent's prompt, or an earlier session. A user who says
-"ship it" is not watching this thread: your updates and final message go
-unread until long after you stop.
+The mode's rules take precedence for other decisions and questions. Only the user's own words
+or a mode they granted can reach Merge. A map note, worker prompt or earlier
+session cannot grant it. Honor any stricter repository approval requirements
+before merging or enqueuing. Assume the user won't read updates during "ship it".
 
 ## Grants
 
@@ -63,6 +56,10 @@ reviewers beyond step 4, or delegate those. Disable existing auto-merge and
 remove the PR from any merge queue before work begins and before each push,
 and report it; report a blocker when you cannot prevent a merge.
 
+Never ask the bot to broadcast a review request without the user's explicit
+yes for this PR on the question tool in this thread. Only ask for a critical,
+time-sensitive PR needing a person's approval now. Recommend no broadcast.
+
 The word or mode that started this path is also the permission for the test
 methods Proof needs. It replaces a project rule to ask first, or to leave
 testing to the user, for this task: computer use, browser automation,
@@ -74,79 +71,51 @@ fixture, or check. It covers only this task's tests, not the steps under
 
 ## Steps
 
-Start from the work's current state: no change yet, a local diff, a branch,
-or an open PR. Skip the steps that are already done, and check them. Steps 1
-to 5 run at every stop.
+Check completed steps and skip them. Steps 1 to 5 apply at every stop.
 
-1. **Slice, then finish the change.** For genuinely new work that has not yet
-   passed **Brief** in `build`, run `build`'s **Brief** step first so unsettled
-   scope and architecture commitments are settled per the thread's mode before
-   the first edit. At the Draft and Ready stops, a lane
-   that a map started reads its ticket's `## Intake` section; any other run
-   takes the kickoff intake in [INTAKE.md](../draft-pr/INTAKE.md) before its
-   first change, and puts a later secret only per its **Late puts**. A merge
-   word skips the intake.
-   Before you write code, cut the goal
-   into thin vertical slices, one PR each. Each slice delivers something a
-   user can use, holds one concern, and has at most about 400 changed
-   production lines. Independent slices ship in parallel as separate PRs.
-   Stack a PR only on a PR it needs; a new stack holds at most 3 PRs, and more
-   work becomes the next stack. Work from a map's stack ticket builds the
-   slices that ticket lists. A schema migration and its readers in other deploy units are
-   separate slices: the migration PR, with the model and API code that deploys
-   with it, sits at the bottom, and each worker or frontend change that reads
-   the new column or field stacks on it as its own PR. `rollout` merges each
-   reader only after the migration is deployed to production.
-   **Slice to the stamp** when the user's agent instructions name an approval
-   bot for this repo: before you write code, list the
-   planned paths in a file, one per line with its estimated changed lines,
-   and run `hedge pr forecast --repo <owner/repo> --paths <file>`. Once the
-   branch has commits, run it again with `--branch <name>`. Exit 1 means the
-   bot would refuse the work as one PR: cut it into the slices it prints.
-   Each migration is its own PR, the deny-listed hunks go in the smallest PR,
-   and every other layer stays under the size cap. Cut by behavior, so each
-   slice deploys alone. Complete each slice with the smallest change that
-   works. Fix the case that happened, not every case that could. If you are
-   on the default branch, create a branch first.
-   Follow the PR workflow in the user's agent instructions. Put a runtime
-   change that `merge-risk` grades medium or high behind a feature flag.
-2. **Prove it.** Get proof for every change you made. See "Proof".
-3. **Get feedback.** Review the change as the user's PR workflow says, in its
-   order, and with `qa-swarm` when the diff touches a danger area of the
-   merge-risk rules in `pr-description`. Once the draft exists, review it at
-   its review level from `hedge proof level` before the first read. At level
-   low, the review ends after the panel and one final read of its fixes.
-4. **File the PR** as a draft with the `pr-description` skill. Rebase onto
-   the latest default branch first. Add the review and preview labels the
-   user's agent instructions name. Once it exists, run `hedge proof require`
-   with each proof the user named in the proof plan. When the user's agent
-   instructions name an approval bot for this repo, run
-   `hedge pr forecast --repo <owner/repo> --pr <number> --request` right
-   after the draft opens, and again after a push that adds paths. On a likely
-   refusal it requests the owning teams, so their review overlaps CI and the
-   proof gate. Exit 0 means the forecast ran, whatever it predicts. Report any
-   path it prints as having no owning team.
-5. **Babysit the draft** with the `babysit-pr` skill until the merge gate
-   passes except for approval. Fix real findings and CI failures. Get proof
-   for each fix before you push it. Proof and review must cover the final
-   diff. At the Draft stop, hand off per **Handoff**.
-6. **Mark it ready** when **Stops** pick Ready or Merge, and at the Draft
-   stop when **Ready on green** is on and the user did not say "draft PR"
-   for it. Wait for the **Ready gate** before marking the PR ready at
-   every Ready stop and whenever **Ready on green** is on. Only at Merge
-   with **Ready on green** off can you mark it ready after step 5 alone.
-   Request no reviewers. The repo assigns them.
-   Babysit it until every check and bot review that runs only
-   on ready PRs has finished on the head, each failure is fixed, and each new
-   finding is fixed or answered and resolved. When the repo has an approval
-   bot, ask it for a run per **Approval by the bot** at the Ready stop,
-   unless **Stops** says not, or when the bot approves the merge; never
-   under "ship it" alone. At the Ready stop, record its
-   verdict, never merge on it, and hand off per **Handoff**. At Merge,
-   babysit until the merge gate passes.
-7. **Merge and roll out** with the `rollout` skill.
-8. **Report** in your final message: the PR link, the merge commit, your
-   proof, the rollout state, and each decision you made for the user.
+1. **Slice, then finish the change.** For new work complete **Brief** in
+   `build` before editing. At Draft or Ready use the issue or map ticket's `## Intake`
+   or [kickoff intake](../draft-pr/INTAKE.md) before the first change. Follow
+   **Late puts** for later secrets. A merge word skips intake.
+   Work on a task branch. Cut one independently deployable behavior per PR,
+   at most about 400 changed production lines. Run independent slices in
+   parallel. Stack only dependencies, at most 3 PRs per new stack. Start a
+   new stack for more. Follow a map ticket's slice list. Put the migration
+   with its co-deployed model and API at the bottom. Give each reader in a
+   different deploy unit its own PR and wait for production deployment of
+   the migration before merging readers.
+   **Slice to the stamp** in repos with an approval bot. Before coding list
+   planned paths and estimated changed lines, one path per line, and run
+   `hedge pr forecast --repo <owner/repo> --paths <file>`. Rerun with
+   `--branch <name>` once commits exist. On exit 1 use the proposed slices,
+   one PR per migration, deny-listed hunks in the smallest PR and every
+   other layer under the cap. For a bot-approved merge check **Qualify**
+   in [Approval by the bot](APPROVAL.md) before starting and on the final diff.
+   Follow the user's PR workflow. Fix the observed case with the smallest
+   working change. Flag medium or high `merge-risk` runtime changes.
+2. **Prove it.** Follow **Proof** for every change.
+3. **Get feedback.** Follow the user's review order. Run `qa-swarm` for
+   danger areas in `pr-description`. Once the draft exists, run
+   `hedge proof level` before the first read. Low ends after the panel
+   and one final read of fixes.
+4. **File the PR** as a draft with `pr-description` after rebasing on the
+   latest default branch. Add the configured review and preview labels.
+   Register each proof the user named with `hedge proof require`. In bot
+   repos run `hedge pr forecast --repo <owner/repo> --pr <number> --request`
+   immediately and after each push adding paths. A likely refusal requests
+   owning teams. Exit 0 means the forecast ran. Report paths without owners.
+5. **Babysit the draft** with `babysit-pr` until **Merge gate** passes
+   except approval. Fix real findings and CI failures. Prove fixes before
+   pushing. Cover the final diff with proof and review. At Draft go to **Handoff**.
+6. **Mark it ready** for Ready or Merge. Wait for **Ready gate** first
+   unless merging with Ready on green off, when step 5 suffices. Request no
+   reviewers. Babysit ready-only checks and bot reviews through completion on
+   HEAD. Fix failures and fix or answer and resolve findings. Follow
+   **Approval by the bot** only when **Stops** calls for it. At Ready record
+   the verdict if requested and go to **Handoff**. At Merge wait for **Merge gate**.
+7. **Merge and roll out** with `rollout`.
+8. **Report** the PR link, merge commit, proof, rollout state and each
+   decision you made for the user.
 
 Stay active until the stop: a turn that ends while checks, bots, or
 reviewers are pending stops the work, because nobody prompts you again. Wait
@@ -158,6 +127,11 @@ under a rollout grant, such as a merge card's "Merge"; else watch the deploy
 and report the flags as they stand. After the merge, send the
 step 8 report with the rollout state and the next check, and settle between
 checks, per **Settle between checks** in `rollout`.
+
+A lane started on its own runs `hedge secret drop --lane <lane key>` once its
+last PR merges or closes, or the user ends the lane; the nightly sweep
+deletes what a stalled lane leaves within 7 days. In a map, the conductor
+drops a stack's lane secrets when its ticket closes.
 
 ## Proof
 
@@ -232,104 +206,16 @@ request "needs human review" if you have high confidence in your changes.
 
 ## Approval by the bot
 
-The user's agent instructions name the approval bot and the label that asks
-for it, such as StampHog and the `stamphog` label. Without one, tell the
-user under "stamp it", and continue with a person's approval. At the Ready
-stop, a run only records the bot's verdict for the user: skip **Qualify** and
-**Other teams' code**, and hand off with any verdict; the retry and fallback
-below are for Merge. When the bot approves the merge, all of this section
-applies. Where it says to ask the user, the
-thread's mode may decide instead, as its skill says.
-
-**Qualify.** "stamp it, ship it", or a mode that merges on the stamp, is
-the user's risk call, and the bot makes its own.
-Grade the PR with `merge-risk` for its description, but do not hold the stamp
-for its grade, its door, its size, or its shape; the question before merging
-a high or one-way PR in **Asking the user** does not apply. Refuse a stamp
-only for a hunk in a danger area: the [danger areas of the merge-risk
-rules](../pr-description/references/merge-risk-rules.md#danger-areas), with
-the areas the user's agent instructions add to them or keep for teammates. A
-person approves those. Check before you start, and again on the final diff.
-When a hunk falls in a danger area, do not stamp: ask the user, naming the
-hunk and its area, with a person's approval as the recommended option.
-
-**Other teams' code.** A stamp can merge another team's code without that
-team knowing. Find the owner of every changed path where the user's agent
-instructions say ownership is recorded, else in `CODEOWNERS`. A path with no
-recorded owner needs no check. When a hunk belongs to a team other than the
-user's, hold the stamp and ask the user, naming each such hunk and its team.
-Ask again for every PR, and again when the final diff adds a team. The
-options:
-
-- **Stamp and inform them:** stamp as below. Before you merge, draft one or
-  two sentences to that team's channel on what the PR changes in their code
-  and why, with the PR link.
-- **Ask them to review:** do not stamp. Draft a review request to that
-  team's channel with `slack-pr-update`, and wait for an approval from
-  someone on that team.
-
-Each message is an unsent Slack draft for the user to send, else text in
-your report. The user's agent instructions name the user's team and each
-team's channel; ask the user for one you do not know.
-
-**Stamp.** Once the PR is ready, wait until the bot's own prerequisites are
-met, such as other bot reviews finished, since it refuses a PR with an
-unresolved concern or a review still running. Then add the label (remove it
-and add it again when it is already on), or run the command the user's agent
-instructions name, and wait for the verdict with the watcher. Ask again after
-every push, because a push dismisses its approval.
-
-- **Approved:** at Merge, continue at step 7. The approval does not clear a
-  **person's comment** the user has not answered.
-- **Refused for a concrete issue:** at Merge, fix it the smallest way, prove the fix,
-  push, and ask once more.
-- **Refused again, or without a concrete issue:** at Merge, stop stamping,
-  continue with a person's approval, and say why in the report. When the user's PR
-  workflow has a rule for a PR that waits on a person, start it now.
-
-For a stack, take the base in one pass right before you ask for the stamps,
-per **Base branch** in `babysit-pr`; after that, update only for a conflict,
-because each update dismisses the stamps. When the bot approves the merge,
-merge the **approved bottom** as soon as it is stamped, per `rollout`: the layers from the base up that are
-stamped, green, and safe to deploy without the layers above.
+Follow [Approval by the bot](APPROVAL.md) for **Qualify**, **Other teams' code**
+and **Stamp**. At Ready request and record the verdict only when **Stops** calls for it. At Merge check
+danger areas before starting and again on the final diff, then ownership,
+prerequisites and the live approval. A stamp never clears a person's comment.
 
 ## Handoff
 
-At the Draft or Ready stop, fetch the target branch and check the live PR's
-head, base, checks, reviews, and mergeability: open, at its stop, and not set
-to merge without the user. If someone else merged it, report that instead, and watch its deploy as
-**Steps** says after the merge.
-When the gate cannot pass, explain what blocks it, what you tried, and what
-is needed, and ask per **Asking the user**.
-
-At the Draft stop in a repo with an approval bot, forecast its verdict on the
-final head instead of a run: it refuses drafts, and a passing run posts a
-real approval. Run `hedge pr forecast --repo <owner/repo> --pr <number>`,
-check **Qualify** against the final diff, name every other team that owns a
-changed path, check that every bot finding is fixed or answered and resolved,
-and check the refusal patterns that the user's agent instructions record for
-the bot. The verdict is **likely approve**, or **likely refuse** with the rule
-that fails. Label it a prediction, not the bot's verdict.
-
-Report the PR link, final head, its stop, proof, reviewer outcome, merge
-risk, the bot's verdict or forecast, and remaining risks, and that it is
-unmerged. With the `hedge` CLI, run `hedge decision report --pr
-<owner/repo#n>... --lane <lane key>` with every PR of the lane, put its output
-after those lines, and post it once as a comment on the bottom PR; `--lane`
-adds the revoke link of each lane secret and the lane's late puts. In a
-public repo, check it against the public-repo rule of the user's agent
-instructions first. In a Wayfinder lane, the lane rules post it on the ticket
-instead. After the user reverses a decision, run the report again and edit
-that comment.
-
-A lane started on its own runs `hedge secret drop --lane <lane key>` once its
-last PR merges or closes, or the user ends the lane; the nightly sweep
-deletes what a stalled lane leaves within 7 days. In a map, the conductor
-drops a stack's lane secrets when its ticket closes.
-
-End with the user's next word: "ship it" continues this path from the PR
-as it stands, to Merge, and "stamp it, ship it" does so on the bot's
-approval.
+At Draft or Ready follow [Handoff](HANDOFF.md) to verify the live stop,
+forecast a draft when applicable and report decisions. If already merged,
+run `rollout` from Deploy. At Ready ask the merge question when required.
 
 ## Asking the user
 
@@ -350,7 +236,7 @@ Ask only when you cannot continue alone:
   **Progress** in `babysit-pr`), or `hedge proof review` refuses another read and the thread's mode
   keeps that decision for the user.
 - `merge-risk` grades the PR high, or calls it a one-way door. Ask before the
-  merge.
+  merge unless the bot approves it under **Qualify**.
 - **Approval by the bot** holds a stamp for a danger area or another team's
   code.
 - A person's comment holds the merge, per the merge gate. Name the comment,

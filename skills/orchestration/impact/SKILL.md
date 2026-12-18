@@ -1,75 +1,30 @@
 ---
 name: impact
-description: Decide whether new work starts now or parks, decide whether a fix or performance change is worth its code, push back on work that pays into no goal, and link work to the metric that shows, after deploy, whether it worked. Use before you start a map, feature, prototype, research toward code, fix, or side fix, when the user voices an idea mid-task, when you open a PR, or when the user asks what a piece of work is worth.
+description: Decide whether work starts or parks, including new ideas raised mid-task. Weigh fixes and performance changes before the first commit. Check goal fit and choose a metric for a feature, map or PR.
 metadata:
-  requires: grilling
+  requires: grilling pr-description
 ---
 
 # Impact
 
-Every PR that can move a number links the insight that will show it. Fourteen days after deploy, the **reading** loads that insight, compares the 14 days after deploy with the 14 days before, and sees what actually changed. The reader is a recurring job, such as the user's daily digest, not the `retro` session review. Pick the metric for that read. A metric picked to justify the work fails the reading.
+For a fix or performance change run **Worth**, then **Start** for new work.
+For a PR or map, use **Class the work** and **Record**. Apply **Push back**
+before proceeding when goals cover the work and no exemption applies.
 
 ## Find the goals
 
-Use the goals, exemptions, analytics and pressure sources for this project. A team's goals still apply to off-focus work for that team. When no goals cover this project, including a personal project outside that team, follow **No goals yet**. Keep **Worth** for fixes and performance changes. The instructions may also name a **focus list**, the few items that count until a date, an **ideas list** for parked work, and where the **pressure** numbers come from.
+Read this project's goals, focus list, exemptions, pressure and analytics sources. Team goals cover off-focus work for that team. Keep private targets, usage and revenue in their sources. Link the insight without quoting numbers.
 
-- **Exempt** work skips the goal check and gets no Impact section.
-- **Pushback-exempt** work skips **Push back** and asks nothing.
-
-Targets and revenue or usage numbers from a private source stay in that source. The linked insight carries the numbers, so the Impact section never quotes them.
+- **Exempt** work starts with its attention cost and no Impact section. Keep **Worth** for fixes and performance changes.
+- **Pushback-exempt** work skips **Push back** and its questions.
 
 ### No goals yet
 
-Without project goals, ask nothing about goals and park nothing for that reason:
+Without project goals skip **Push back** and **Ask**. Never park for missing goals or borrow unrelated analytics. Give features of either size the no-metric line.
 
-- **Work the user asked for starts now.** Its verdict line is `Start: your request, no goals set`, with the attention cost. A fix the user asked for still gets its **Worth** line, as a record: its verdict does not park the request.
-- **Work you thought of yourself**, such as a side fix or a new front, runs **Worth** and **Start** as written. Without a goal, rule 3 of the verdict never holds; rules 1 and 2 still start it.
-- **Push back** and **Ask** are skipped. A feature or a large feature gets the no-metric line.
-- Without an ideas list or a worth log, a park line and a worth line go into your final reply.
-
-The verdict line is enough. Leave unrelated goals and analytics out of this work.
-
-## Start
-
-Before new work begins, decide **start now** or **park**. New work is a map, a feature, a prototype, research that will lead to code, a fix or side fix, an idea the user voices mid-task, or a map ticket that opens a **new front**: one off the map's original checklist, or one whose case is a watch metric missing its bar. The map's other tickets ran Start with the map. Take three readings, each from a source you can name. A reading without a source is `unknown`, and `unknown` never counts toward a start.
-
-1. **Fit and evidence.** Fit: on the focus list, paying into a goal (by **Push back**'s scope test), or neither. Evidence class: what shows users need it: an **incident**, a **user report**, a **count** (measured failures or users hit), **metric only** (an internal number, no user behind it), or **code reading** (a chat included). A watch metric missing its bar is metric only: a signal to investigate, never the case for building. A fix's evidence is its **Worth** line: a park verdict parks it, and a build verdict brings its evidence class.
-2. **Pressure.** What already waits on people: threads waiting on the user, the user's ready PRs waiting on a teammate's review, and focus-list work still open. It is **high** above 5 waiting threads or 10 waiting PRs, unless the instructions set other limits.
-3. **Attention cost.** The user's attention until the work is done, not agent run time, in counts: decisions and questions it brings back, PRs a person must review, days it stays open, whether it touches a hot path or an area where the user's lead asked for care, and whether it can be proven and merged without a person.
-
-**Verdict.** Take the first rule that holds:
-
-1. An **always-build** class (see **Worth**) with a path a real input can take: start now.
-2. On the focus list, with an incident, a report, or a count: start now. The focus item's own finish line counts as evidence for the work charted to reach it; a new front brings its own.
-3. No focus list exists, the work pays into a goal with an incident, a report, or a count, and pressure is not high: start now.
-4. Everything else parks.
-
-A start that needs more than 2 reviews by people or more than 3 in-flight decisions starts as its thinnest slice within those counts, and the rest parks with the tripwire "slice merged" (upfront Brief and Shape questions in `build` do not count against this limit). Exempt work skips all of this and starts; its verdict line still states the attention cost.
-
-Tell the user the verdict in one line with its readings, the evidence class, and for a fix or performance change its **Worth** harm, such as `Park: off the focus list, metric only, harm 1 · 12 threads, 20 PRs waiting (high) · 2 reviews, 3 decisions, about 4 days open.` Every card that offers new work, a plan card or a map's scope card, carries this line, so the user calls the impact before the work starts. A park off the focus list that has an incident, a report, or a count goes to the user as a question, park recommended, when pressure is not high and their instructions do not let you decide it; every other park asks nothing, and the user's daily digest lists it. The verdict never blocks: the user overrules it in one word, either way. Record their word and the date on the park line, or as a decision line on the work (see `pr-description`), so a later retro can grade it.
-
-A park writes one line, a fix's to the worth log and all other work's to the ideas list: what the work is, the reason with the three readings, and the **tripwire**, the observable event that reopens it: a date, a count crossing a number, a user report, or the focus item finishing. A parked item gets no branch, no thread, and no PR. When its tripwire fires, decide again.
-
-Done when every piece of new work has a verdict line with three sourced readings, each start rests on a rule, an exemption, or the user's word, and each park has its line and tripwire.
-
-## Class the work
-
-- **Fix**: bug fixes, refactors, tests, docs, dependency bumps, and internal tooling. Leave the Impact section out, unless an existing metric would show the fix: an error tracking issue, a failure or retry rate, a latency. Then record that metric. Bug fixes and performance changes also run **Worth** before their first commit.
-- **Feature**: a change to user-facing behavior that fits in one PR. Record a metric when an insight exists or one on existing events can show the change. Otherwise write the no-metric line.
-- **Large feature**: a map, a stack of several PRs, or a new capability behind its own flag. It must have a metric. Build the missing insight or instrumentation first, so a **baseline** collects before users reach the feature. When no metric can show that the feature works, **Ask**.
-
-When the class is unclear, take the larger one.
-
-## Pick the metric
-
-The metric moves when, and because, this change ships:
-
-- **Close to the change.** Pick the event, funnel step, error, or flag that the change touches, scoped to the users it reaches. One PR rarely shows on a goal-level metric. Name the goal metric it rolls up to when there is one.
-- **Readable after deploy.** Link one saved PostHog insight, never a dashboard, a one-off query, or a chart in another tool. Its interval is a day or a week, never a month, and its range covers at least 28 days, so it holds the 14 days before deploy and the 14 after. It applies the filters the goals file requires, such as excluding internal users.
-- **Success stated.** One clause says which way the number goes, and for whom, when the change works. Leave out size guesses such as small, medium, or large: the reading measures the size.
-- **Split by flag.** For work behind a feature flag, break the insight down by the flag, so the reading also compares exposed and unexposed users.
-
-Search for an existing insight first: in the goals file, then in the analytics project that the instructions name. When none fits, create one on existing events. When the events are missing, the instrumentation is part of the work. For a large feature, ship it in its own PR at the bottom of the stack, so the baseline collects before the feature ships. For a feature, add it when it is a few lines. Otherwise write the no-metric line and name the instrumentation.
+- On request write `Start: your request, no goals set` and the attention cost. Record Worth for fixes without parking the request.
+- For your own work run Worth and Start. Only rules 1 and 2 can start it.
+- Without the corresponding log, include worth and park lines in the final reply.
 
 ## Worth
 
@@ -95,16 +50,45 @@ Write the worth line to the **worth log** that the user's agent instructions nam
 
 Done when every fix and performance change has a worth line with its evidence class, a re-check for each review finding that added code, and its **Start** verdict.
 
+## Start
+
+Decide before starting a map, feature, prototype, research toward code, fix, side fix or idea raised mid-task. Recheck map tickets only for a **new front** outside the original checklist or prompted by a missed watch metric. For each reading name the source. Unsourced readings are `unknown` and cannot support a start.
+
+1. **Fit and evidence.** Name the focus item, in-scope goal or neither. Class evidence as incident, user report, count (failures or users hit), metric only or code reading (including chat). A missed watch metric prompts investigation only. For fixes use Worth's evidence class and honor its park verdict.
+2. **Pressure.** Count threads waiting on the user, their ready PRs waiting for teammate review and open focus work. High means above 5 waiting threads or 10 waiting PRs unless configured otherwise.
+3. **Attention cost.** Count user questions and decisions, human reviews and days open. Identify hot paths, areas the lead flagged for care and whether proof and merge can finish without a person.
+
+**Verdict.** Take the first rule that holds:
+
+1. An **always-build** class (see **Worth**) with a path a real input can take: start now.
+2. On the focus list, with an incident, a report, or a count: start now. The focus item's own finish line counts as evidence for the work charted to reach it; a new front brings its own.
+3. No focus list exists, the work pays into a goal with an incident, a report, or a count, and pressure is not high: start now.
+4. Everything else parks.
+
+A start that needs more than 2 reviews by people or more than 3 in-flight decisions starts as its thinnest slice within those counts, and the rest parks with the tripwire "slice merged" (upfront Brief and Shape questions in `build` do not count against this limit). Exempt work skips all of this and starts; its verdict line still states the attention cost.
+
+Report one line with the three readings, evidence class and any Worth harm. Include it on every card offering work, including plan and map scope cards. The user can override either verdict in one word. Record their word and date on the park line or as a decision line per `pr-description`.
+
+For an off-focus park backed by an incident, report or count, ask with park recommended only when pressure is not high and instructions leave the decision to the user. Other parks go to the daily digest without a question.
+
+Write one park line in the worth log for fixes or the ideas list otherwise. Include the work, reason, readings and observable **tripwire** (date, threshold, user report or focus item finishing). No branch, thread or PR until it fires and you decide again.
+
+## Class the work
+
+- **Fix**: bug fixes, refactors, tests, docs, dependency bumps, and internal tooling. Leave the Impact section out, unless an existing metric would show the fix: an error tracking issue, a failure or retry rate, a latency. Then record that metric. Bug fixes and performance changes also run **Worth** before their first commit.
+- **Feature**: a change to user-facing behavior that fits in one PR. Record a metric when an insight exists or one on existing events can show the change. Otherwise write the no-metric line.
+- **Large feature**: a map, a stack of several PRs, or a new capability behind its own flag. It must have a metric. Build the missing insight or instrumentation first, so a **baseline** collects before users reach the feature. When no metric can show that the feature works, **Ask**.
+
+When the class is unclear, take the larger one.
+
+## Pick the metric
+
+When a metric applies, follow [Pick the metric](METRICS.md#pick-the-metric)
+for the insight, baseline and instrumentation before shipping.
+
 ## Ask
 
-When a large feature has no way to show it works, raise the measurement trade-off in the Brief/Shape round of `build` before the work goes on (or on its own card when `build` did not run). In mode full, the agent decides with the council and records the choice as a decision line. Offer these choices, each with what it costs:
-
-- Build the measurement first, and name the instrumentation and insight.
-- Measure another way: the user names how.
-- Build without a metric. The reading cannot judge the feature.
-- Reshape or drop the feature.
-
-Record the answer as a decision line (see `pr-description`).
+If a large feature cannot be measured, resolve [Ask](METRICS.md#ask) before continuing.
 
 ## Push back
 
@@ -116,18 +100,5 @@ Put every question you cannot settle from the goals, the work, and the code to t
 
 ## Record
 
-Write the result as an Impact section. The calling skill decides where it goes.
-
-```markdown
-## Impact
-
-Watch [<metric>](<insight link>): <the change that shows this worked, and for whom>. Rolls up to <goal metric>.
-```
-
-Drop `Rolls up to` when no goal metric fits. Add `Run cost: <per unit, against the path it replaces>.` only when the work moves usage onto another path. When the baseline starts with this work, add `Baseline since <date>.`
-
-The `rollout` skill marks the deploy on each linked insight, and the reading loads the metric 14 days later from the PR's Impact section, so keep its format.
-
-A feature without a metric gets one line instead: `No metric: <why, and the instrumentation that would make one>.` A fix without a metric gets no Impact section.
-
-Done when the work has a class, and each feature or large feature links an insight that meets **Pick the metric**, or carries the no-metric line (feature) or the user's decision line (large feature). Each pushback choice is recorded as a decision line, unless the user chose to drop the work.
+For a metric or a feature, use [Record](METRICS.md#record) for the Impact
+section and the 14-day reading. Omit it for exempt work and fixes without a metric.

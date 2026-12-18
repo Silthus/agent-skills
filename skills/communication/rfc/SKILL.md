@@ -33,6 +33,8 @@ Done when every RFC passage of the dictation is in the file, line-edited, every 
 
 ## Evidence
 
+Follow the host's launch policy. When workers are unavailable or disallowed, do the same read-only research here and report any gaps. Keep the draft and evidence in the designated private locations.
+
 A claim needs evidence when data could confirm, refute, or size it. Send each new claim once, grouped by source, to read-only agents, and split a source too large for one agent to read in full. Brief each with its claims and the sources to exhaust. Have it read matching threads and tickets in full, and write its findings to the evidence location, with a link to each source, each number pinned to its query and window, and what it searched, read in full, and skipped. Send what an agent skipped to another agent before you reply.
 
 Sources, as the claims need them: the context library, earlier and open agent threads and sessions on the topic, Slack threads, support tickets, the code, open PRs and issues, production data, and metrics. For a claim about what customers say, keep three kinds apart: a customer's own words, staff relaying a customer, and a teammate's opinion.

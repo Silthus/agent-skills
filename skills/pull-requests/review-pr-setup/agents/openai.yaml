@@ -1,0 +1,5 @@
+interface:
+  display_name: "Review PR Setup"
+  short_description: "Set up your reviewer profile in a short interview"
+policy:
+  allow_implicit_invocation: false

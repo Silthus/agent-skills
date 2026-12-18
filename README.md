@@ -7,15 +7,15 @@ The other skills take the pull requests from there to merged, and help me share 
 
 The skills build on [Matt Pocock's skills](https://github.com/mattpocock/skills), which you install separately and unchanged. The merge-risk rules in `pr-description` call `blast-radius` from poteto's [pstack](https://github.com/cursor/plugins/tree/main/pstack).
 
-Each skill that calls another skill lists it in `metadata.requires` in its `SKILL.md`, as a space-separated string of skill names. [Hedge](https://github.com/PostHog/hedge) reads that list and links the skills it names from your skill sources.
+List dependencies in `SKILL.md` under `metadata.requires` as space-separated skill names. Include calls from supporting files. [Hedge](https://github.com/PostHog/hedge) reads that list and links the skills it names from your skill sources. Leave optional integrations, host tools and profile-provided skills out of that list.
 
 ## Skills
 
 | Theme | Skills |
 | --- | --- |
-| [Orchestration](skills/orchestration/README.md) | `build`, `t3-kickoff`, `impact`, `usage-brief`, `lessons` |
-| [Pull requests](skills/pull-requests/README.md) | `pr-description`, `merge-risk`, `qa-swarm`, `draft-pr`, `ready-pr`, `ship-it`, `stamp-pr`, `babysit-pr`, `rollout`, `modernize-pr`, `leaving-pr-comments`, `review-pr`, `review-pr-setup`, `audit-prs`, `slack-pr-update` |
-| [Communication](skills/communication/README.md) | `explain-diff`, `explainer`, `share-plan`, `share-preview`, `writing-voice`, `writing-runbooks`, `responding-to-alerts`, `incident` |
+| [Orchestration](skills/orchestration/README.md) | `build`, `t3-kickoff`, `impact`, `usage-brief`, `lessons`, `orchestration-wayfinder`, `quality-loop`, `signal-loop` |
+| [Pull requests](skills/pull-requests/README.md) | `pr-description`, `merge-risk`, `qa-swarm`, `draft-pr`, `ready-pr`, `ship-it`, `stamp-pr`, `babysit-pr`, `rollout`, `modernize-pr`, `leaving-pr-comments`, `review-pr`, `review-pr-setup`, `audit-prs`, `review-lens`, `slack-pr-update` |
+| [Communication](skills/communication/README.md) | `explain-diff`, `explainer`, `rfc`, `share-plan`, `share-preview`, `writing-voice`, `writing-runbooks`, `responding-to-alerts`, `incident` |
 
 Each theme README says what a skill does and what it needs.
 
@@ -98,7 +98,9 @@ bun install
 bun run check
 ```
 
-`bun run check` validates the layout and links, runs the tests, and typechecks the scripts.
+For a manual skill, set `disable-model-invocation: true` in its front matter and `policy.allow_implicit_invocation: false` in its `agents/openai.yaml`.
+
+`bun run check` validates the layout, invocation settings and links, runs the tests, and typechecks the scripts.
 
 Commit messages follow [Conventional Commits](https://www.conventionalcommits.org): `fix:` releases a patch, `feat:` a minor version, and `feat!:` a major version. [release-please](https://github.com/googleapis/release-please) keeps a release PR open with the next version and its changelog. Merging that PR tags the release.
 
