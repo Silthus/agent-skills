@@ -6,21 +6,23 @@ Send the brief or pack so the human reads it in full before answering: use `send
 
 ## Shape
 
-One prepared conversation about the unsettled scope and architecture commitments from **Brief** in [SKILL.md](SKILL.md). Scale the pack to the work: 5 lines for a one-off, a picture or contract when structure moves, the full pack for a map.
+In Auto and Supervised, run `grilling` with the user. In Full, answer the rounds yourself. Start with the earliest open decision in [Brief](SKILL.md#brief). If the goal changes the options, ask about it before proposing scope or architecture. Keep routine intake out of that round. For example, “Which decision should this dashboard help dispatchers make first, assigning uncovered jobs or investigating late ones?” Explain your recommendation. Wait for the answer before designing the view.
+
+Bring only what the current round needs. Use five lines for a one-off, a picture or contract when structure moves and the full pack for a map.
 
 1. **The brief.** Destination in one sentence, why it runs now, what is in and out of scope, and what this round settles.
 2. **What the research found**, when preparation ran. One line per finding, with its link and what it changes. Read each finding in the original, not in a worker's summary.
 3. **The shape**, when structure is at stake: modules, seams, and who calls whom, with today beside the proposal when moving existing code. Draw it with the harness's inline visual tool (`html_preview` then `html_render` in T3 Code); use a fenced `mermaid` block in tracker comments.
 4. **The prototype**, when one ran: its link and the one question it answers.
 5. **The proposed contract**, when one is needed, per **Contract** below.
-6. **The unsettled questions**, batched on one question card (at most 4 questions). Put your recommended answer first and state what each alternative changes. Whenever whether to build or how much to build is unsettled, make Question 1 `"Build this?"` with options for the pitched scope, a thinner slice, and park. Add up to 3 architectural or product forks. Put every idea on the table under the name of the person who proposed it, the human's own first; a finding against the human's idea goes in as a question with its evidence. Show the findings that bear on each fork before its round, and never record a fork on the human's own idea as locked from research alone.
+6. **The questions.** Ask concrete choices that can be answered together, up to four per card. Recommend one answer and explain what each option changes. When scope is ready to decide, offer the proposed slice, a thinner one and the option to park. Credit each idea to its author, the human's first. Bring evidence against their idea as a question for them to decide.
 7. **What you decide yourself**, as one line, so the human can pull a decision up if they care.
 
 Keep mechanical details (names, files, helpers, test shape, code-path rows) out of the brief and off the card unless the thread runs in mode supervised. The pack is ready when a cold reader can see why each question is asked and what each option changes without opening a link.
 
-When answers depend on one another, ask the answerable frontier first (`grilling` style) and run another round only if the answers open a new unsettled fork. Write each answer onto the map or issue as a decision line. Preparation lanes may keep running; no production edit or implementation lane starts before the go.
+After each answer, update the brief, say what changed and ask the next questions it unlocks. Record decisions in the thread, issue or map. Leave code and implementation lanes waiting until the signer settles the whole brief.
 
-**The go.** When the original request authorized a build and the human answers the Shape card with a build option, that answer **is** the go — do not ask a second "build it" confirmation. Record the go and date on the issue or map (or thread for a one-off) and start building.
+**The go.** When the user requested a build and their answers settle the brief, their choice to proceed with that scope is the go. Record the date and follow the mode’s intake rules without a second go. A choice to park ends the build. For exploration, return the agreed direction and stop.
 
 Done when the signer settled every unsettled commitment of the brief and each answer is recorded.
 
@@ -42,7 +44,7 @@ After the go, have one review worker read the contract against the code on both 
 
 ## Critical point
 
-Come back during the build only for a **critical point** or a secret. Test each lane's park or newly discovered fork with the consent and rewrite test in [SKILL.md](SKILL.md) against the signed brief: answer anything inside the agreed brief yourself, send the answer to the lane, and write the decision line. Keep every slice the fork does not touch running. Bring unsettled forks in one batch: what changed, the redrawn picture when structure moved, your recommended answer first with the cost of alternatives, and what waits on the answer. Relay each answer to its lane word for word, and write it down as a decision line.
+Come back during the build only for a **critical point** or a secret. Apply [Brief](SKILL.md#brief) to each new choice against the signed brief: answer anything inside the agreed brief yourself, send the answer to the lane, and write the decision line. Keep every slice the fork does not touch running. Bring unsettled forks in one batch: what changed, the redrawn picture when structure moved, your recommended answer first with the cost of alternatives, and what waits on the answer. Relay each answer to its lane word for word, and write it down as a decision line.
 
 ## Return
 

@@ -11,16 +11,21 @@ Keep scope, decisions and results in the thread the human wrote in. Bring back l
 
 ## Brief
 
-For work already covered by `none`, go to **Judge**. Before sizing or editing new work, check the request, thread and affected code. Use the **Trivial bypass** and skip to **Judge** for a typo, copy or formatting fix, revert, dependency bump, review fix on an open PR, single-cause bug whose cause and fix the request names, or unchanged work within an approved issue, map ticket or signed brief.
+If the user asks to explore a change, use the questions below and stop at shared understanding. Exploration alone never authorizes a build. For other work covered by `none`, go to **Judge**.
 
-Otherwise state the destination, scope and exclusions, architecture and seams. Use at most five lines for a small change and a picture or contract when structure moves. Apply the **consent and rewrite test** to each commitment.
+**Trivial bypass.** When the work introduces no new capability or material change of scope, skip to **Judge** for a typo, copy or formatting fix, revert, dependency bump, review fix on an open PR, single-cause bug whose cause and fix the request names, or unchanged work under an approved brief, including one on an issue or map ticket.
 
-1. **Consent.** Did the user, an accepted decision or an existing contract settle it? Check what the product already does. A plausible default never proves consent.
-2. **Rewrite.** Would another defensible answer change what ships, how much to build, ownership of durable state or a contract, or force a PR rewrite?
+**Grill before choosing a solution.** For a new capability or a substantial product or architecture change, even one PR, run [Shape](SHAPE.md#shape) with the user in Auto and Supervised. Skip grilling only when their request or an approved brief settles the outcome, scope and major trade-offs. Cite the source for each.
 
-A commitment without consent that triggers a rewrite is **unsettled**. Trace settled choices to their source. Decide mechanical details yourself unless the mode reserves them for the human.
+- **Outcome.** Who has the problem, why now and what would success look like? Ask even without a team metric when the purpose is unclear.
+- **Scope.** What is the smallest useful version? What stays out?
+- **Trade-offs.** Which choices change user behavior, coverage, contracts or who owns data? Show the consequences of credible alternatives.
 
-Settle every open commitment with the mode's signer per [Shape](SHAPE.md#shape) before production edits. For a one-off, do this before the first edit. When preparation is needed, carry the brief into Shape on the selected path. Read-only research and throwaway prototypes may come first.
+Look up facts yourself. A named solution, existing pattern or council recommendation can inform an option. None establishes the user's intent. If a constraint narrows or replaces the promised outcome, bring that choice back to the signer before proceeding. In Full the agent signs and follows the mode's council rules.
+
+For other changes, apply the **consent and rewrite test**. Is a choice settled by the request, an accepted decision or an existing contract? If it is open and another answer changes the outcome, scope, ownership or contract, or forces a PR rewrite, settle it in Shape. Decide mechanical details yourself unless the mode reserves them for the user.
+
+Settle the brief before production edits, including the first edit of a one-off. Use at most five lines for a small change and a picture or contract when structure moves. Research and throwaway prototypes may inform a round.
 
 ## Judge
 

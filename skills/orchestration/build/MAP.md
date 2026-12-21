@@ -52,13 +52,13 @@ When two tickets share an interface, a data shape, or a rollout rule, both carry
 
 ### 1. Open the map
 
-Name the destination from the request and the thread. Create the map: **Destination**, **Impact**, **Notes**, and the fog in **Not yet specified**. Create tickets only where the question is sharp now, usually `research` and `prototype` tickets. Ask nothing here: a wrong destination comes out in the shaping. Link the map to this thread where the harness can; in T3 Code, `link_issue`.
+Name the destination from the request and the thread. Create the map: **Destination**, **Impact**, **Notes**, and the fog in **Not yet specified**. Create tickets only where the question is sharp now, usually `research` and `prototype` tickets. If the destination is unclear, start the first [Shape](SHAPE.md#shape) round now. Keep preparation independent of unanswered choices. Link the map to this thread where the harness can; in T3 Code, `link_issue`.
 
 Done when the map exists and the thread shows its link.
 
 ### 2. Prepare the shaping
 
-Start, without asking, what the shaping conversation will need, scaled to the scope. Each one is a lane, per [LANES.md](LANES.md):
+Start the preparation the current round needs. Each one is a lane, per [LANES.md](LANES.md):
 
 - **Research**, one lane per open fact.
 - **Prior art**, when the idea is loose and others may have met the problem: one lane for the team's chat and one for the issue trackers of the organization. Each returns an inventory of links with date, author, and one line on how it relates. Search private chat only for a build the human asked for.
