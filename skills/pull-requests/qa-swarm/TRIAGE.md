@@ -12,11 +12,8 @@ and `hedge proof gate` rather than spending a read on optional polish.
 Make the smallest change that closes each blocker and major. Be careful
 of scope creep and don't be scared to push back.
 
-A `TESTS:` block names tests that break the outside-in test rule. Its items
-have no severity, and each needs an answer like a finding. Their fix is to
-rewrite the test through a public seam or delete it, in a commit that changes
-or deletes only test files, so the quiet-commit carry keeps the review and no
-new read runs.
+Older reviews can hold a `TESTS:` block. Answer each of its items in one line,
+and rewrite or delete the test only when it cannot catch a real bug.
 
 An answer `known` needs an item under `## Known issues` in the PR body,
 `- major: <file:line> <finding>`, with the finding's own file:line;
