@@ -84,7 +84,7 @@ never post it.
 ## Format
 
 Start every comment an agent posts with this callout. Put in the exact name
-of the model that writes the comment, for example `Claude Opus 5.5` or `GPT-5.6 Sol`:
+of the model that writes the comment.
 
 ```md
 > [!NOTE]

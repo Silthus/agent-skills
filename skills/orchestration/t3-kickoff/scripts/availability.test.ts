@@ -17,13 +17,13 @@ function report(checkedAt: string): string {
 
 test("a fresh report from the configured availability file blocks only the exhausted provider", () => {
   const availability = sharedAvailability({ availabilityFile: report(new Date().toISOString()) }, "/nonexistent");
-  expect(() => assertProviderAvailable("claude-opus-5-5", availability)).toThrow("claude has verified exhausted quota");
+  expect(() => assertProviderAvailable("claude-opus-5-6", availability)).toThrow("claude has verified exhausted quota");
   expect(() => assertProviderAvailable("gpt-6.1-sol", availability)).not.toThrow();
 });
 
 test("a stale or missing report blocks nothing", () => {
   const stale = sharedAvailability({ availabilityFile: report("2020-01-01T00:00:00.000Z") }, "/nonexistent");
-  expect(() => assertProviderAvailable("claude-opus-5-5", stale)).not.toThrow();
+  expect(() => assertProviderAvailable("claude-opus-5-6", stale)).not.toThrow();
   const missing = sharedAvailability({ availabilityFile: "/nonexistent/report.json" }, "/nonexistent");
   expect(missing.providers).toEqual({ claude: "unknown", codex: "unknown" });
 });

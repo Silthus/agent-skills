@@ -18,7 +18,7 @@ const thread = (id: string, worktreePath: string | null, state: string, projectI
   title: `Thread ${id}`,
   projectId,
   worktreePath,
-  modelSelection: { instanceId: "claudeAgent", model: "claude-opus-5-5" },
+  modelSelection: { instanceId: "claudeAgent", model: "claude-opus-5-6" },
   archivedAt: null,
   status: state,
 });
@@ -104,11 +104,11 @@ describe("modelFlags", () => {
   test("carries the provider, model, and options of the thread", () => {
     const selection = {
       instanceId: "claudeAgent",
-      model: "claude-opus-5-5",
+      model: "claude-opus-5-6",
       options: [{ id: "effort", value: "high" }, { id: "fastMode", value: false }, { id: "contextWindow", value: "1m" }],
     };
     expect(modelFlags(selection)).toEqual([
-      "--provider", "claudeAgent", "--model", "claude-opus-5-5", "--effort", "high", "--context-window", "1m",
+      "--provider", "claudeAgent", "--model", "claude-opus-5-6", "--effort", "high", "--context-window", "1m",
     ]);
   });
 
