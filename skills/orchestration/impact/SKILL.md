@@ -11,6 +11,10 @@ For a fix or performance change run **Worth**, then **Start** for new work.
 For a PR or map, use **Class the work** and **Record**. Apply **Push back**
 before proceeding when goals cover the work and no exemption applies.
 
+Before you build a PR that removes a dependency or a default behavior, list
+everything the component does by default (including what runs without an
+explicit call), count live use and get the owning team's view on the removal.
+
 ## Find the goals
 
 Read this project's goals, focus list, exemptions, pressure and analytics sources. Team goals cover off-focus work for that team. Keep private targets, usage and revenue in their sources. Link the insight without quoting numbers.
