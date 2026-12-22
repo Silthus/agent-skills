@@ -20,7 +20,7 @@ Pick the items for each lane's kinds of work, merge them across lanes, and
 ask each item once. Leave out what the map, the ticket, or the user's agent
 instructions already answer.
 
-- **All work**: the `impact` **Start** verdict line; the proof plan, with
+- **All work**: the `impact` **Start** verdict line for work the user did not ask for; the proof plan, with
   each proof the user names; the tier forecast (**Tier** of the merge-risk block, per `pr-description`); the
   review level of each PR (**Levels** in `PANEL.md` of `qa-swarm`), recommended as high for a critical tier
   forecast, else medium, or low for a PR you expect `merge-risk` to grade low; the mode and merge route; the StampHog forecast, when the user's agent

@@ -48,7 +48,7 @@ Break ties toward the smaller size only after scope is settled. For every size e
 
 ## Start
 
-Immediately after the verdict line run `impact` when installed. Run **Worth** first for fixes and performance changes, then **Start**. A park ends the build with its park line. Otherwise follow the selected path. A map records the result in its body.
+What the user asked for starts now. For an idea they only voiced, or work you add yourself, run `impact` when installed right after the verdict line: **Worth** first for fixes and performance changes, then **Start**. A park ends the build with its park line. Otherwise follow the selected path. A map records the result in its body.
 
 ## Critical point
 

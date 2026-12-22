@@ -1,13 +1,18 @@
 ---
 name: impact
-description: Decide whether work starts or parks, including new ideas raised mid-task. Weigh fixes and performance changes before the first commit. Check goal fit and choose a metric for a feature, map or PR.
+description: Decide whether work starts or parks, including new ideas raised mid-task. Weigh fixes and performance changes the agent adds before the first commit. Work the user asked for starts without it. Check goal fit and choose a metric for a feature, map or PR.
 metadata:
   requires: grilling pr-description
 ---
 
 # Impact
 
-For a fix or performance change run **Worth**, then **Start** for new work.
+**What the user asks for starts.** Skip **Worth**, **Start** and **Push back**
+for it, fixes included. When it pushes aside work on their focus list, say so
+in one line. A metric for a feature, a map or a PR still applies.
+
+For a fix or performance change you add yourself, run **Worth**, then **Start**
+for new work. Do the same for an idea the user only voiced.
 For a PR or map, use **Class the work** and **Record**. Apply **Push back**
 before proceeding when goals cover the work and no exemption applies.
 
@@ -26,13 +31,12 @@ Read this project's goals, focus list, exemptions, pressure and analytics source
 
 Without project goals skip **Push back** and **Ask**. Never park for missing goals or borrow unrelated analytics. Give features of either size the no-metric line.
 
-- On request write `Start: your request, no goals set` and the attention cost. Record Worth for fixes without parking the request.
 - For your own work run Worth and Start. Only rules 1 and 2 can start it.
 - Without the corresponding log, include worth and park lines in the final reply.
 
 ## Worth
 
-A fix or performance change earns its code only when it changes what users meet. Before the first commit of any of them, including a side fix, a review follow-up, a new-front map ticket, a bug a test found, and the user's own request, write its **worth line**. An exempt area still runs Worth.
+A fix or performance change earns its code only when it changes what users meet. Before the first commit of any of them, including a side fix, a review follow-up, a new-front map ticket, and a bug a test found, write its **worth line**. The user's own request needs none. An exempt area still runs Worth.
 
 1. **Reach.** Read the evidence that already exists first: the signal, the error tracking issue, the logs, the PR's own prod-shape read. Count in this order and stop at the first that answers:
    - **failures**: how often the exact failure happened, and to how many users or teams, over a window that says so (up to 90 days; count an outage as one incident);
