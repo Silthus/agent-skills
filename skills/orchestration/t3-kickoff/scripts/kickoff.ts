@@ -17,6 +17,7 @@ import { shellThreadStatus, turnEndedAfter, turnStarted, type ThreadStatus } fro
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
 type Flags = Record<string, string | true>;
 
+const defaultModel = "claude-opus-5-6";
 const USAGE = `usage:
   kickoff --project <name|id> --title <title> --prompt-file <path|-> [options]
   kickoff --scratch --title <title> --prompt-file <path|-> [options]
@@ -47,7 +48,7 @@ create options:
   --project <name|id|repo>  a project title or id, or a repository such as github.com/owner/name
   --clone <git-url>         if no project matches, clone into ~/dev/<name> and add it to T3
   --scratch                 instead of --project: a No project thread in its own scratch folder
-  --model <slug>            model slug (default claude-opus-5-5)
+  --model <slug>            model slug (default ${defaultModel})
   --provider <instanceId>   provider instance (default claudeAgent = Claude Code)
   --effort <level>          reasoning effort option (default high; "none" to omit)
   --service-tier <tier>     Codex service tier, such as fast or ultrafast (default: the standard tier)
@@ -235,7 +236,7 @@ async function create(flags: Flags): Promise<void> {
   const projectArg = scratch ? "" : str(flags, "project") ?? die(`--project or --scratch is required\n${USAGE}`);
   const title = str(flags, "title") ?? die(`--title is required\n${USAGE}`);
   const promptFile = str(flags, "prompt-file") ?? die(`--prompt-file is required\n${USAGE}`);
-  const model = str(flags, "model", "claude-opus-5-5")!;
+  const model = str(flags, "model", defaultModel)!;
   const provider = str(flags, "provider", "claudeAgent")!;
   const effort = str(flags, "effort", "high")!;
   const contextWindow = str(flags, "context-window", "1m")!;
