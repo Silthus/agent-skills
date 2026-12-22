@@ -12,7 +12,7 @@ Use Cursor Canvas as the explainer surface. Do not create an HTML artifact.
    - explanation and optional callout or diagram data
    - relevant file IDs
    - one or more excerpts with path, line range, language, and view type
-5. Use component state to synchronize the selected guide stop, relevant-file highlight, code excerpt, optional view tabs, previous/next controls, and quiz score.
+5. Use component state to synchronize the selected guide stop, relevant-file highlight, code excerpt, optional view tabs, previous/next controls, and any quiz score.
 
 ## Layout
 

@@ -105,8 +105,7 @@ the observed behavior and any verification gaps.
 
 Follow [Rounds](ROUNDS.md) on each head. Run `hedge proof level` and set
 any required level before the first read pins it. A user's explicit QA
-swarm request takes high. Recheck deferred Design and apply the triggers
-in [Panel](PANEL.md). Let the CLI choose the default lenses.
+swarm request takes high. Apply the triggers in [Panel](PANEL.md). Let the CLI choose the default lenses.
 
 1. Review one HEAD at a time. Wait for the panel without editing the diff.
    A silent or failed reviewer gives no approval.
@@ -135,8 +134,7 @@ waiting for maintainer approval as a gap. A pending check is never green.
    like any other. An unresolved proof blocks the handoff.
 3. Update the description with `pr-description`. Its evidence and gaps
    describe the final behavior, its merge risk matches the final diff, and its
-   Decisions block carries the same decisions and calls as the handoff, with
-   the rounds and bots on its Involvement line.
+   Decisions block carries the same decisions and calls as the handoff.
 
 Behavior that only production can show belongs to the post-deploy watch,
 which the handoff names. Done when the description carries the final

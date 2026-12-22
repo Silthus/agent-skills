@@ -23,6 +23,6 @@ Use a Claude Artifact as the explainer surface.
 ## Validate
 
 - Confirm the document works with networking disabled.
-- Click through every guide stop and all five quiz questions.
+- Click through every guide stop, and the quiz when there is one.
 - Confirm the active file, excerpt, and explanation stay synchronized.
 - Verify both light and dark color schemes remain legible.

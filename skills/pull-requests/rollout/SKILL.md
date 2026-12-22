@@ -16,9 +16,9 @@ Check the user's settings for projects, sandbox and test user, alerts and
 rollout log. Ask for missing values only when needed.
 
 Merge only under `ship-it` at Merge or the user's explicit instruction to
-merge or roll out this PR. When an exact question is required for direct
-merge (`gh pr merge`, REST, MCP or app), ask and record the answer first.
-A typed instruction only triggers that question. Respect stricter repo rules.
+merge or roll out this PR. The user's PR guide says when that typed word is
+the merge answer and when a direct merge (`gh pr merge`, REST, MCP or app)
+still needs a question. Respect stricter repo rules.
 
 Without a grant, stop unless already merged. Then start at **Deploy** and
 watch only. Never change a flag without a rollout grant, even for rollback
@@ -28,9 +28,10 @@ no grant covers marking it ready. Check **Flags** before merging.
 
 ## Merge
 
-Right before the merge, run `git fetch` and check the PR again. Never merge
-when it is BEHIND or DIRTY, or when base commits that landed after the last
-green run touch this PR's files. Rebase, push, and wait for green again.
+Right before the merge, run `git fetch` and check the PR again. Update
+the branch and wait for green again when it has a conflict, when the
+repository requires an up-to-date branch, or when base commits that landed
+after the last green run touch this PR's files.
 
 Right before every merge or queue entry, run the **deploy-order check** when
 the `hedge` CLI is available:
@@ -252,10 +253,11 @@ started it; for a problem it parks, per the lane rules in `LANES.md` of
 Escalate on time with the evidence so far. Continue authorized investigation
 after reporting unless a stop rule applies. Each write still needs its grant.
 
-1. Write the investigation in a notebook in the internal project: the signal,
-   the window, the queries, the flag-on and flag-off comparison, the affected
-   users, and the root cause with its file and line when known. Give the
-   evidence for and against a link to the rollout and your confidence.
+1. Write the investigation down: the signal, the window, the flag-on and
+   flag-off comparison, the affected users, and the root cause with its file
+   and line when known. Give the evidence for and against a link to the
+   rollout and your confidence. Use a notebook in the internal project when
+   the evidence needs queries or charts, otherwise the ledger.
    If the cause remains uncertain, give the best supported diagnosis, the
    exact missing observation and the metric, log or span to add in APM
    that would distinguish the remaining explanations.
@@ -267,7 +269,7 @@ after reporting unless a stop rule applies. Each write still needs its grant.
    and the revert PR's body. Open it only when the user says so.
 5. When the user must decide, ask per ship-it's "Asking the user". Give the
    evidence, cause and confidence, remediation options and trade-offs, with
-   your recommendation first. Link the notebook and any prepared fix or revert.
+   your recommendation first. Link the investigation and any prepared fix or revert.
 
 | Example | What to do |
 | --- | --- |
@@ -275,7 +277,7 @@ after reporting unless a stop rule applies. Each write still needs its grant.
 | Traces end at the worker. Queue time is flat. | Slow decoding looks more likely than queueing, but remains unverified. Propose a span around decoding to measure its duration. |
 | Only the new decoder times out. A page is due and disabling it needs approval. | Page now. Recommend switching back to the working decoder, explain the cost of holding instead and ask for that decision. Keep tracing within the grant. |
 
-Numbers stay in the notebook and the proof storage. The revert PR and any
+Numbers stay in the notebook, the ledger and the proof storage. The revert PR and any
 other public text carry the conclusion only.
 
 Record the rollback or the second Hold as a ❌ line, per the `lessons` skill:

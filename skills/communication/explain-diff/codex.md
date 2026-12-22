@@ -32,6 +32,6 @@ Write `YYYY-MM-DD-explainer-<slug>.html` to the system temporary directory as on
 
 ## Validate
 
-- Open the local or published result and click through every guide stop and all five quiz questions.
+- Open the local or published result and click through every guide stop, and the quiz when there is one.
 - Confirm the active file, excerpt, and explanation stay synchronized.
 - Confirm the artifact works with networking disabled and remains legible in light and dark color schemes.

@@ -1,7 +1,6 @@
 ---
 name: writing-runbooks
-description: >-
-  Write an alert runbook with a quick plain-language top for the paged person and a precise body for their agent, with every step tested. Use when adding or changing an alert, when writing, fixing, re-testing, or reviewing a runbook, or when an alert has no runbook. Use it alongside a repository's own alert or runbook format or skill, such as `create-alert`: it writes to the shape of that repository's mature runbooks.
+description: Write, test or review an alert runbook. Use when you add or change an alert, or when an alert has no runbook. Works alongside the repository's own runbook format.
 ---
 
 # Writing runbooks

@@ -1,13 +1,13 @@
 ---
 name: explain-diff
-description: On /explain-diff, teach a PR or diff with synchronized excerpts and a five-question quiz. Follow the user's sharing rules for the destination.
+description: On /explain-diff, teach a PR or diff with synchronized excerpts. Follow the user's sharing rules for the destination.
 disable-model-invocation: true
 argument-hint: "<PR number | git ref> (default: current branch vs main)"
 ---
 
 # Explain Diff
 
-Produce an **explainer** that teaches the reader a code change well enough to pass a quiz on it.
+Produce an **explainer** that teaches the reader a code change well enough to explain it to someone else.
 
 ## Runtime dispatch
 
@@ -35,7 +35,7 @@ Write with the clarity and flow of Martin Kleppmann: concrete before abstract, w
 - **Background** — the existing system relevant to this change. Two layers: a deep beginner-friendly primer (marked skippable for the familiar), then a narrow layer directly relevant to the change.
 - **Intuition** — the essence of the change, not the details. Concrete examples with toy data; diagrams liberally.
 - **Code** — high-level walkthrough of the diff, grouped and ordered for understanding rather than file order.
-- **Quiz** — five interactive multiple-choice questions, medium difficulty: answerable only by someone who understood the substance, but no gotchas. The first click locks the question and immediately shows correct/incorrect with a one-sentence explanation — a tight feedback loop. Track and show the running score.
+- **Quiz**, only when the user asks for one — five interactive multiple-choice questions, medium difficulty: answerable only by someone who understood the substance, but no gotchas. The first click locks the question and immediately shows correct/incorrect with a one-sentence explanation — a tight feedback loop. Track and show the running score.
 
 ## Guide experience
 
@@ -50,8 +50,7 @@ Write with the clarity and flow of Martin Kleppmann: concrete before abstract, w
 
 ## Shared pre-save checks
 
-- Exactly five quiz questions; each has exactly one correct answer and matching feedback.
-- First answer locks each question; score updates once per question.
+- With a quiz: exactly five questions, each with one correct answer and matching feedback. The first answer locks the question, and the score updates once per question.
 - Every guide stop has an explanation and at least one real excerpt, except a deliberately labeled conceptual primer.
 - File paths and line ranges match the checked-out code or diff.
 - Code preserves newlines and horizontal scrolling.

@@ -6,8 +6,7 @@ description skill nor a PR template. Then add the inserts from the
 
 ## Steps
 
-1. Write the prose with the `writing-voice` skill when it is installed. Use
-   the domain terms from `GLOSSARY.md` when it exists.
+1. Use the domain terms from `GLOSSARY.md` when it exists.
 2. Fill the headings below as the reviewer sections of the `pr-description`
    skill say.
 3. Put each proof beside the behavior it demonstrates: for a change without
@@ -32,13 +31,7 @@ description skill nor a PR template. Then add the inserts from the
 
 ## Changes
 
-<the new behavior, the shape, and its Rejected: line>
-
-<the picture slot>
-
-- <other changes a person can notice>
-
-**Read yourself:** <one to three links with their questions, or No code reading needed: <reason>.>
+<the new behavior and the shape of the change, and what else helps the reviewer>
 
 ## Merge Danger
 
@@ -66,8 +59,6 @@ description skill nor a PR template. Then add the inserts from the
 | <the question> | <the call and its alternative> | 🤖 Agent | <link to the comment> |
 
 Open: <each unanswered question, with its recommendation and link>, when any
-
-Involvement: <grilling rounds answered, prototypes iterated with their round counts, reviews run, proof captured>
 ```
 
 ## Preserve evidence

@@ -1,6 +1,6 @@
 ---
 name: responding-to-alerts
-description: Respond to a firing alert as an agent. Confirm it, run the runbook's read-only checks, and hand every production change to a person with the exact command to run. Use when an alert, a page, or an incident message starts your session, or when you are asked to handle an alert.
+description: "Respond to a firing alert: confirm it, run the runbook's read-only checks, and hand every production change to a person."
 ---
 
 # Responding to alerts

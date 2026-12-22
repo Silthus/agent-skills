@@ -196,8 +196,8 @@ Full confidence means all of these are true on the latest commit:
   it holds, fix it if it does, and react 👍 per `leaving-pr-comments`. An
   approval that only approves, confirms, or praises is no hold. Bot comments
   and bot reviews follow the review-bot line above.
-- The branch is up to date with the default branch, and GitHub reports it as
-  mergeable.
+- GitHub reports the PR as mergeable. Update the branch only for a conflict, a
+  repository rule, or a newer base commit that touches this PR's files.
 - The deploy-order check of `rollout` passes right before the merge or queue
   entry.
 

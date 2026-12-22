@@ -2,7 +2,7 @@
 
 ## Panel
 
-Use [Design pass](PANEL.md#design-pass) for deferred Design and
+Use [Design pass](PANEL.md#design-pass) for the Design lens and
 [Levels](PANEL.md#levels) for the default panel. Run
 `hedge proof review --repo <owner/repo> --pr <number> --commit <full SHA>`.
 Add `--lens security` for security danger areas and `--lens ui`,
@@ -44,7 +44,7 @@ small fix to reset its count.
   and go to final read. Round two is the last planned panel. The CLI decides
   which lenses apply to a fix diff.
 - After the last planned panel's fixes, run [Prune pass](PANEL.md#prune-pass)
-  once before deciding on a final read. Skip the final read when review already covers HEAD.
+  once when its growth threshold is met. Skip the final read when review already covers HEAD.
   For uncovered fixes use `git diff <last reviewed SHA>...HEAD` and
   `hedge proof review ... --scope final --base <last reviewed SHA>`.
   Use a fresh reviewer from the other family. Answer with

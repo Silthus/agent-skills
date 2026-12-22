@@ -55,32 +55,19 @@ settle it.
 
 ## Design pass
 
-Before opening a PR, use the separate reviewer below unless your PR workflow
-explicitly allows a combined design check. Run the size check below either way.
+The Design lens of the panel's first round covers the design of most PRs. Add
+`--lens design` when the level's default panel leaves it out. Run the size
+check below before the draft either way.
 
-**Combined design check.** Defer Design to round one only for a settled,
-reversible one-off that follows an existing design and forecasts low risk and
-a non-critical tier. Use a separate reviewer for a new contract, boundary or
-durable state, a sensitive change, a specialist or explicitly requested pass,
-a size overrun, or any doubt.
-
-Confirm those conditions and an actual low level without danger before the
-first read. Add `--lens design` to the default panel. Unless
-`pull-requests.antiOverengineering` is off, also pass
-`--knowledge design=<panel-folder>/anti-overengineering.md` using the folder
-under **Brief**. This one reviewer sees the PR context. Fixes use the normal
-read budget.
-
-If a condition fails, the rubric is unavailable or a design choice surfaces
-later, run the separate reviewer and all required specialist checks. Keep
-the pinned limits. Stop if you cannot get the required coverage.
-
-**Separate reviewer.** Run once outside `hedge proof` and the read budget,
-before the draft or as soon as the combined check no longer applies. Cast one
-Review lane reviewer. Give it the branch diff against the base and the brief
-above with each placeholder filled and no Context block. Include Design and,
-unless disabled, Anti-Overengineering. If the Review lane is unavailable,
-use the strongest model available and report the substitution as a gap.
+**Separate reviewer.** A PR that adds a contract or durable state, or makes a
+sensitive change such as access, money or deletion, gets one design read
+before the draft, because a finding there can change the whole diff. So does
+a PR for which the user asks it. Run it once outside `hedge proof` and the
+read budget. Cast one Review lane reviewer. Give it the branch diff against
+the base and the brief above with each placeholder filled and no Context
+block. Include Design and, unless `pull-requests.antiOverengineering` is off,
+Anti-Overengineering. If the Review lane is unavailable, use the strongest
+model available and report the substitution as a gap.
 
 Triage per [TRIAGE.md](TRIAGE.md). Commit each Fix and Call before the next
 read. Keep findings and answers outside the repository and copy them into
@@ -106,14 +93,11 @@ Before the draft, compare the branch with the Cost that its spec or
 
 ## Prune pass
 
-Review fixes add code. Some of it is a guard, a fallback, a retry, or a check
-for an edge case that the goal does not need, and each piece is new code for
-the next read. The prune pass cuts it. Run it once, after the fixes of the
-last planned panel round and before you decide on a final read, when the
-fixes since the first panel round, `git diff <round 1 head>...HEAD`, change
-production code. Skip it when `pull-requests.antiOverengineering` in the
-user's agent instructions is `off`, or when no read is left to cover its
-cuts.
+Review fixes add code, and some of it guards an edge case that the goal does
+not need. Run one prune pass after the last planned panel round when the
+production lines the PR adds grew to at least 1.3 times those at round one,
+from 50 lines or more. Skip it when `pull-requests.antiOverengineering` in the
+user's agent instructions is `off`, or when no read is left to cover its cuts.
 
 Cast it like the design pass, with the Anti-Overengineering lens narrowed to
 its **delete** rung. Give it the fix diff and the ledger's findings with their

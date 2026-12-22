@@ -1,5 +1,5 @@
 interface:
   display_name: "Explain Diff"
-  short_description: "Explore a change with a guided walkthrough and quiz"
+  short_description: "Explore a change with a guided walkthrough"
 policy:
   allow_implicit_invocation: false

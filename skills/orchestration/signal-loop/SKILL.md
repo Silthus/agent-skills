@@ -1,6 +1,6 @@
 ---
 name: signal-loop
-description: Coordinate the signal loop, which turns production signals that nobody handles yet (errors, slow paths, session replay friction, papercuts) into small, proven fix PRs, one lane per fix. Use when a scheduled task starts a signal-loop run, when a signal-loop lane ends, or when the user asks what users hit that nobody is fixing.
+description: Turn production signals that nobody handles yet into small fix PRs. Use when a signal-loop run or lane calls for it, or when the user asks what users hit that nobody is fixing.
 metadata:
   requires: impact quality-loop
 ---

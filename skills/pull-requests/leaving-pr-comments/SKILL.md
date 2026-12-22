@@ -1,11 +1,6 @@
 ---
 name: leaving-pr-comments
-description: >-
-  Draft and format every GitHub comment, review reply, or issue comment an
-  agent posts on the user's behalf. A person's comment gets a 👍 reaction for
-  a fix, or a draft the user posts in their own voice. Replies to review bots
-  and decision records go out without approval. Use before posting any
-  comment or reaction from the user's account.
+description: Use before you post any GitHub comment, review reply or reaction from the user's account. It says what needs their approval.
 metadata:
   requires: pr-description
 ---

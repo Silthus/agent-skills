@@ -6,7 +6,7 @@ Send the brief or pack so the human reads it in full before answering: use `send
 
 ## Shape
 
-In Auto and Supervised, run `grilling` with the user. In Full, answer the rounds yourself. Start with the earliest open decision in [Brief](SKILL.md#brief). If the goal changes the options, ask about it before proposing scope or architecture. Keep routine intake out of that round. For example, “Which decision should this dashboard help dispatchers make first, assigning uncovered jobs or investigating late ones?” Explain your recommendation. Wait for the answer before designing the view.
+In Auto and Supervised, ask the user. Use `grilling` when many choices depend on each other. In Full, answer the rounds yourself. Start with the earliest open decision in [Brief](SKILL.md#brief). If the goal changes the options, ask about it before proposing scope or architecture. Keep routine intake out of that round. For example, “Which decision should this dashboard help dispatchers make first, assigning uncovered jobs or investigating late ones?” Explain your recommendation. Wait for the answer before designing the view.
 
 Bring only what the current round needs. Use five lines for a one-off, a picture or contract when structure moves and the full pack for a map.
 

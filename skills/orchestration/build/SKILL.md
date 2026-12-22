@@ -15,15 +15,13 @@ If the user asks to explore a change, use the questions below and stop at shared
 
 **Trivial bypass.** When the work introduces no new capability or material change of scope, skip to **Judge** for a typo, copy or formatting fix, revert, dependency bump, review fix on an open PR, single-cause bug whose cause and fix the request names, or unchanged work under an approved brief, including one on an issue or map ticket.
 
-**Grill before choosing a solution.** For a new capability or a substantial product or architecture change, even one PR, run [Shape](SHAPE.md#shape) with the user in Auto and Supervised. Skip grilling only when their request or an approved brief settles the outcome, scope and major trade-offs. Cite the source for each.
+**Settle open choices first.** A choice is open when the request, an accepted decision or an existing contract does not settle it, and another answer would change the outcome, scope, ownership or a contract. Run [Shape](SHAPE.md#shape) with the user for those in Auto and Supervised. In Full you sign the brief and follow the mode's council rules. When nothing is open, say in one line what you take as settled and start.
 
-- **Outcome.** Who has the problem, why now and what would success look like? Ask even without a team metric when the purpose is unclear.
+- **Outcome.** Who has the problem, and what would success look like?
 - **Scope.** What is the smallest useful version? What stays out?
-- **Trade-offs.** Which choices change user behavior, coverage, contracts or who owns data? Show the consequences of credible alternatives.
+- **Trade-offs.** Which choices change user behavior, contracts or who owns data?
 
-Look up facts yourself. A named solution, existing pattern or council recommendation can inform an option. None establishes the user's intent. If a constraint narrows or replaces the promised outcome, bring that choice back to the signer before proceeding. In Full the agent signs and follows the mode's council rules.
-
-For other changes, apply the **consent and rewrite test**. Is a choice settled by the request, an accepted decision or an existing contract? If it is open and another answer changes the outcome, scope, ownership or contract, or forces a PR rewrite, settle it in Shape. Decide mechanical details yourself unless the mode reserves them for the user.
+Look up facts yourself. A pattern in the code or a council's advice informs an option and does not show what the user wants. If a constraint narrows the promised outcome, bring that back before you go on. Decide mechanical details yourself unless the mode reserves them for the user.
 
 Settle the brief before production edits, including the first edit of a one-off. Use at most five lines for a small change and a picture or contract when structure moves. Research and throwaway prototypes may inform a round.
 
@@ -44,11 +42,11 @@ Add every applicable **first step**. Prototype and contract require at least an 
 - `prototype` for open questions about appearance or behavior.
 - `contract` for an interface, data shape or rollout rule shared by slices or workers, or a changing contract a released client reads.
 
-Break ties toward the smaller size only after scope is settled. For every size except `none`, before the first change state the **verdict line** and continue in the same turn, e.g. `Build: issue + research. <one reason>.`
+Break ties toward the smaller size once scope is settled. For an issue or a map, state the **verdict line** before the first change and continue in the same turn, e.g. `Build: issue + research. <one reason>.`
 
 ## Start
 
-What the user asked for starts now. For an idea they only voiced, or work you add yourself, run `impact` when installed right after the verdict line: **Worth** first for fixes and performance changes, then **Start**. A park ends the build with its park line. Otherwise follow the selected path. A map records the result in its body.
+What the user asked for starts now. For an idea they only voiced, or work you add yourself, run `impact` when installed: **Worth** first for fixes and performance changes, then **Start**. A park ends the build with its park line. Otherwise follow the selected path. A map records the result in its body.
 
 ## Critical point
 
